@@ -22,6 +22,7 @@ const SERIES = [
       "factur-x-ubl-cii-formats-facture-electronique",
       "facture-electronique-rejetee",
       "logiciel-facturation-format-incompatible",
+      "norme-en-16931-facture-electronique",
     ],
   },
 ];

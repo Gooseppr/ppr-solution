@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 760" width="400" height="760" role="img" aria-labelledby="t d" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">La norme EN 16931 : un modèle, plusieurs fichiers, des contrôles successifs</title>
+  <desc id="d">En haut, le modèle de la norme EN 16931 : la liste des informations d'une facture, avec leurs identifiants (BT pour une information, BG pour un groupe), et les règles qu'elles doivent respecter. Ce modèle est traduit en fichiers UBL ou CII ; Factur-X contient du CII. Un fichier est ensuite contrôlé en cinq étapes : il est lisible ; sa structure respecte le format ; les règles de la norme sont respectées ; les règles françaises complémentaires aussi ; la plateforme peut l'acheminer.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#171717" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="400" height="760" rx="28" fill="#F8F7F3"/>
+
+  <!-- Modèle -->
+  <rect x="24" y="24" width="352" height="132" rx="20" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <text x="44" y="52" font-size="14.5" font-weight="600" fill="#171717">Le modèle EN 16931</text>
+  <text x="44" y="71" font-size="11.5" fill="#5C5B56">ce que contient une facture, et ses règles</text>
+  <rect x="44" y="84" width="150" height="26" rx="13" fill="#F8F7F3" stroke="#8A8983"/>
+  <text x="119" y="101" font-size="11" fill="#171717" text-anchor="middle">BT-1 · numéro</text>
+  <rect x="206" y="84" width="150" height="26" rx="13" fill="#F8F7F3" stroke="#8A8983"/>
+  <text x="281" y="101" font-size="11" fill="#171717" text-anchor="middle">BT-112 · total TTC</text>
+  <rect x="44" y="118" width="150" height="26" rx="13" fill="#F8F7F3" stroke="#8A8983"/>
+  <text x="119" y="135" font-size="11" fill="#171717" text-anchor="middle">BG-4 · vendeur</text>
+  <rect x="206" y="118" width="150" height="26" rx="13" fill="#F8F7F3" stroke="#8A8983"/>
+  <text x="281" y="135" font-size="11" fill="#171717" text-anchor="middle">règle : TTC = HT + TVA</text>
+
+  <path d="M140 160L110 196" stroke="#171717" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M260 160L290 196" stroke="#171717" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="200" y="186" font-size="11" fill="#5C5B56" text-anchor="middle">traduit en</text>
+
+  <!-- Syntaxes -->
+  <rect x="24" y="202" width="168" height="58" rx="16" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <text x="108" y="227" font-size="13" font-weight="600" fill="#171717" text-anchor="middle">UBL</text>
+  <text x="108" y="246" font-size="11" fill="#5C5B56" text-anchor="middle">fichier XML</text>
+  <rect x="208" y="202" width="168" height="58" rx="16" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <text x="292" y="227" font-size="13" font-weight="600" fill="#171717" text-anchor="middle">CII</text>
+  <text x="292" y="246" font-size="11" fill="#5C5B56" text-anchor="middle">fichier XML (et Factur-X)</text>
+
+  <path d="M108 264V290H292V264" fill="none" stroke="#171717" stroke-width="1.5"/>
+  <path d="M200 290V314" stroke="#171717" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Contrôles -->
+  <text x="200" y="338" font-size="13" font-weight="600" fill="#171717" text-anchor="middle">Les contrôles, dans l'ordre</text>
+
+  <rect x="24" y="352" width="352" height="54" rx="14" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <circle cx="50" cy="379" r="12" fill="#F8F7F3" stroke="#171717" stroke-width="1.5"/>
+  <text x="50" y="383" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">1</text>
+  <text x="72" y="375" font-size="12.5" font-weight="600" fill="#171717">Le fichier est lisible</text>
+  <text x="72" y="393" font-size="11" fill="#5C5B56">balises fermées, caractères bien encodés</text>
+
+  <rect x="24" y="414" width="352" height="54" rx="14" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <circle cx="50" cy="441" r="12" fill="#F8F7F3" stroke="#171717" stroke-width="1.5"/>
+  <text x="50" y="445" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">2</text>
+  <text x="72" y="437" font-size="12.5" font-weight="600" fill="#171717">La structure respecte le format</text>
+  <text x="72" y="455" font-size="11" fill="#5C5B56">bonnes balises, au bon endroit, bon type</text>
+
+  <rect x="24" y="476" width="352" height="54" rx="14" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <circle cx="50" cy="503" r="12" fill="#F8F7F3" stroke="#171717" stroke-width="1.5"/>
+  <text x="50" y="507" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">3</text>
+  <text x="72" y="499" font-size="12.5" font-weight="600" fill="#171717">Les règles de la norme sont respectées</text>
+  <text x="72" y="517" font-size="11" fill="#5C5B56">informations obligatoires, calculs, codes</text>
+
+  <rect x="24" y="538" width="352" height="54" rx="14" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <circle cx="50" cy="565" r="12" fill="#F8F7F3" stroke="#171717" stroke-width="1.5"/>
+  <text x="50" y="569" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">4</text>
+  <text x="72" y="561" font-size="12.5" font-weight="600" fill="#171717">Les règles françaises aussi</text>
+  <text x="72" y="579" font-size="11" fill="#5C5B56">mentions et exigences propres à la réforme</text>
+
+  <rect x="24" y="600" width="352" height="54" rx="14" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <circle cx="50" cy="627" r="12" fill="#F8F7F3" stroke="#171717" stroke-width="1.5"/>
+  <text x="50" y="631" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">5</text>
+  <text x="72" y="623" font-size="12.5" font-weight="600" fill="#171717">La plateforme peut l'acheminer</text>
+  <text x="72" y="641" font-size="11" fill="#5C5B56">client trouvé dans l'annuaire, numéro non réutilisé</text>
+
+  <rect x="24" y="672" width="352" height="64" rx="16" fill="#EFEDE6"/>
+  <text x="200" y="698" font-size="11.5" fill="#3A3A37" text-anchor="middle">Un échec à l'étape 3 ou 4 : le fichier est lisible</text>
+  <text x="200" y="716" font-size="11.5" fill="#3A3A37" text-anchor="middle">et bien construit, mais ses informations sont fausses.</text>
+</svg>

@@ -13,6 +13,7 @@ Spécification de rédaction de cinq articles du blog sur la facturation électr
 7. Ce cahier sert de spécification ; il est tenu à jour quand une décision ou une version change.
 8. **Article 2 sans numéros de version (décision du 20 novembre 2026, « option 3 »)** : les sources officielles (spécifications DGFiP, FNFE-MPE, artefacts de validation) n'étant pas consultables depuis l'environnement de rédaction, l'article 2 est rédigé sans numéro de version de format, de profil ni de règle. Les extraits sont annoncés comme illustratifs et incomplets, et un encadré « Limite » renvoie aux spécifications officielles. À réviser dès que les sources sont accessibles : ajout des versions de référence et validation d'exemples complets.
 
+9. **Article 3 rédigé en mode pédagogique (4 décembre 2026)**, comme l'article 2 : sans identifiant de règle ni version précise des formats ou des règles appliquées en France. Il cite seulement des éléments stables de la norme (BT-1, BT-2, BT-3 et le code 380, BT-5, BT-27, BT-44, BT-47, BT-109, BT-110, BT-112 ; BG-4, BG-7, BG-22, BG-25) et les années 2017 et 2026 de la partie 1. À réviser avec les artefacts officiels dès qu'ils sont accessibles.
 ## 2. Principes communs aux cinq articles
 
 ### Trois fonctions

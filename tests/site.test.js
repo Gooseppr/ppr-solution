@@ -151,7 +151,7 @@ test("série facturation électronique : précédent et suivant dans l'ordre de 
   const middle = series("facture-electronique-rejetee");
   assert.match(middle, /Article précédent<\/span><a href="\.\.\/\.\.\/blog\/factur-x-ubl-cii-formats-facture-electronique\/"/);
   assert.match(middle, /Article suivant<\/span><a href="\.\.\/\.\.\/blog\/logiciel-facturation-format-incompatible\/"/);
-  const last = series("logiciel-facturation-format-incompatible");
+  const last = series("norme-en-16931-facture-electronique");
   assert.match(last, /Article précédent/);
   assert.doesNotMatch(last, /Article suivant/);
   for (const block of [first, middle, last]) assert.doesNotMatch(block, /\b\d+\s*(sur|\/)\s*\d+\b|article\s+\d/i);

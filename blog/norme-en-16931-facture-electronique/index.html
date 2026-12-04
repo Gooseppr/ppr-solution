@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tlTtfpdsMQSdcfX3DLM1fgx/y++BLw+48vFj+5cTJa0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Norme EN 16931 : les règles derrière la facture électronique, expliquées simplement · PPR-Solution</title>
+  <meta name="description" content="Norme EN 16931 expliquée simplement : modèle de la facture, termes BT et groupes BG, règles de gestion, contrôles successifs, règles françaises, versions 2017 et 2026.">
+  <link rel="canonical" href="https://ppr-solution.fr/blog/norme-en-16931-facture-electronique/">
+  <meta name="theme-color" content="#F8F7F3">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PPR-Solution">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Norme EN 16931 : les règles derrière la facture électronique, expliquées simplement · PPR-Solution">
+  <meta property="og:description" content="Norme EN 16931 expliquée simplement : modèle de la facture, termes BT et groupes BG, règles de gestion, contrôles successifs, règles françaises, versions 2017 et 2026.">
+  <meta property="og:url" content="https://ppr-solution.fr/blog/norme-en-16931-facture-electronique/">
+  <meta property="og:image" content="https://ppr-solution.fr/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PPR-Solution — assistance technique pour votre site et son hébergement">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ppr-solution.fr/assets/img/og-default.png">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="article:modified_time" content="2026-12-04">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Norme EN 16931 : les règles derrière la facture électronique, expliquées simplement","description":"Norme EN 16931 expliquée simplement : modèle de la facture, termes BT et groupes BG, règles de gestion, contrôles successifs, règles françaises, versions 2017 et 2026.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"fr-FR","mainEntityOfPage":"https://ppr-solution.fr/blog/norme-en-16931-facture-electronique/","author":{"@id":"https://ppr-solution.fr/#organisation","@type":"Organization","name":"PPR-Solution","url":"https://ppr-solution.fr/"},"publisher":{"@id":"https://ppr-solution.fr/#organisation","@type":"Organization","name":"PPR-Solution"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://ppr-solution.fr/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://ppr-solution.fr/blog.html"},{"@type":"ListItem","position":3,"name":"Norme EN 16931 : les règles derrière la facture électronique, expliquées simplement","item":"https://ppr-solution.fr/blog/norme-en-16931-facture-electronique/"}]}]}</script>
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script src="../../assets/js/main.js" defer></script>
+
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header" data-header>
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <svg class="brand-mark" viewBox="0 0 48 26" aria-hidden="true">
+          <rect x="1" y="5" width="26" height="16" rx="8" fill="#fff" stroke="#171717" stroke-width="2"/>
+          <circle cx="9" cy="13" r="3.2" fill="#F05B3F"/>
+          <path d="M27 13h9" stroke="#171717" stroke-width="2"/>
+          <circle cx="41" cy="13" r="5.5" fill="#171717"/>
+        </svg>
+        <span>
+          <span class="brand-name">PPR-Solution</span>
+          <span class="brand-sub">assistance technique web</span>
+        </span>
+        <span class="sr-only">(accueil)</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation" data-nav-toggle>
+        <span class="nav-icon" aria-hidden="true"></span>
+        <span class="sr-only">Ouvrir le menu</span>
+      </button>
+      <nav class="primary-nav" id="navigation" aria-label="Navigation principale" data-nav-menu>
+        <a href="../../prestations.html">Prestations</a>
+        <a href="../../blog.html" aria-current="page">Blog</a>
+        <a href="../../a-propos.html">À propos</a>
+        <a class="btn btn-primary btn-sm" href="../../contact.html">Obtenir de l'aide</a>
+      </nav>
+    </div>
+  </header>
+  <!-- Sprite du langage graphique : glyphes dessinés pour PPR-Solution -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="g-hebergement" viewBox="0 0 68 48">
+        <rect x="2" y="3" width="64" height="42" rx="12" fill="#F8F7F3" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="10" y="12" width="48" height="10" rx="3.5" fill="#fff" stroke="currentColor" stroke-width="1.2"/>
+        <rect x="10" y="26" width="48" height="10" rx="3.5" fill="#fff" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="51" cy="31" r="2.6" fill="#F05B3F"/>
+      </symbol>
+      <symbol id="g-php" viewBox="0 0 68 48">
+        <rect x="2" y="3" width="64" height="42" rx="9" fill="#fff" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M2.8 14h62.4" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="9" cy="8.6" r="2" fill="#F05B3F"/>
+        <rect x="9" y="21" width="20" height="5" rx="2.5" fill="#B7B7B2"/>
+        <rect x="35" y="19.5" width="22" height="8" rx="4" fill="#FBE3DC" stroke="#B8391F" stroke-width="1.1"/>
+        <rect x="9" y="33" width="14" height="5" rx="2.5" fill="#B7B7B2"/>
+        <rect x="35" y="33" width="16" height="5" rx="2.5" fill="#B7B7B2"/>
+      </symbol>
+      <symbol id="g-dns" viewBox="0 0 68 48">
+        <path d="M34 24 12 9M34 24 12 39M34 24h22" stroke="currentColor" stroke-width="1.4" fill="none"/>
+        <circle cx="12" cy="9" r="4.5" fill="#fff" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="12" cy="39" r="4.5" fill="#fff" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="58" cy="24" r="5.5" fill="#F05B3F" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="34" cy="24" r="9" fill="#F8F7F3" stroke="currentColor" stroke-width="1.6"/>
+      </symbol>
+      <symbol id="g-https" viewBox="0 0 68 48">
+        <path d="M4 30h60" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <circle cx="6" cy="30" r="3" fill="currentColor"/>
+        <circle cx="62" cy="30" r="3" fill="currentColor"/>
+        <rect x="24" y="20" width="20" height="18" rx="4" fill="#fff" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M28.5 20v-4.5a5.5 5.5 0 0 1 11 0V20" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="34" cy="29" r="2.4" fill="#F05B3F"/>
+      </symbol>
+      <symbol id="g-migration" viewBox="0 0 68 48">
+        <rect x="2" y="20" width="24" height="24" rx="7" fill="#F8F7F3" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="42" y="20" width="24" height="24" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M14 18C16 6 52 6 54 17" fill="none" stroke="#B8391F" stroke-width="1.6"/>
+        <path d="m50 13.5 4 4.5 4-4.8" fill="none" stroke="#B8391F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="8" y="27" width="12" height="4" rx="2" fill="#B7B7B2"/>
+        <rect x="8" y="34" width="9" height="4" rx="2" fill="#B7B7B2"/>
+      </symbol>
+      <symbol id="g-configuration" viewBox="0 0 68 48">
+        <rect x="2" y="3" width="64" height="42" rx="9" fill="#fff" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="10" y="12" width="16" height="5" rx="2.5" fill="currentColor"/>
+        <rect x="31" y="12" width="26" height="5" rx="2.5" fill="#B7B7B2"/>
+        <rect x="10" y="22" width="12" height="5" rx="2.5" fill="currentColor"/>
+        <rect x="27" y="22" width="20" height="5" rx="2.5" fill="#F05B3F"/>
+        <rect x="10" y="32" width="18" height="5" rx="2.5" fill="currentColor"/>
+        <rect x="33" y="32" width="16" height="5" rx="2.5" fill="#B7B7B2"/>
+      </symbol>
+      <symbol id="g-bilan" viewBox="0 0 68 48">
+        <rect x="2" y="3" width="64" height="42" rx="9" fill="#fff" stroke="currentColor" stroke-width="1.6"/>
+        <path d="m10 15 3 3 5-6M10 27l3 3 5-6" fill="none" stroke="#1E6B45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="14" cy="37" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="24" y="13" width="32" height="5" rx="2.5" fill="#B7B7B2"/>
+        <rect x="24" y="25" width="26" height="5" rx="2.5" fill="#B7B7B2"/>
+        <rect x="24" y="35" width="20" height="5" rx="2.5" fill="#F05B3F"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 12 14">
+        <rect x="1" y="5.5" width="10" height="7.5" rx="2" fill="#fff" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M3.4 5.5V4a2.6 2.6 0 0 1 5.2 0v1.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="contenu">
+<article class="article">
+      <header class="article-header">
+        <div class="container article-narrow">
+          <nav class="breadcrumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">/</span><a href="../../blog.html">Blog</a></nav>
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><span>Publié le <time datetime="2026-12-04">4 décembre 2026</time></span> · <span>9 min de lecture</span></p>
+          <h1>Norme EN 16931 : les règles derrière la facture électronique, expliquées simplement</h1>
+        </div>
+      </header>
+      <div class="container article-layout">
+        <aside class="article-aside"><nav class="article-toc" aria-labelledby="toc-title"><p id="toc-title" class="article-toc-title">Dans cet article</p><ol><li><a href="#deux-logiciels-deux-facons-d-ecrire-la-meme-facture">Deux logiciels, deux façons d&#39;écrire la même facture</a></li><li><a href="#une-norme-pour-se-comprendre-le-modele">Une norme pour se comprendre : le modèle</a></li><li><a href="#les-termes-et-groupes-de-la-norme">Les termes et groupes de la norme</a></li><li><a href="#du-modele-au-fichier-ubl-et-cii">Du modèle au fichier : UBL et CII</a></li><li><a href="#les-regles-de-gestion">Les règles de gestion</a></li><li><a href="#les-controles-successifs-d-une-facture">Les contrôles successifs d&#39;une facture</a></li><li><a href="#les-regles-francaises-complementaires">Les règles françaises complémentaires</a></li><li><a href="#les-versions-de-la-norme">Les versions de la norme</a></li><li><a href="#ce-qu-une-validation-garantit-et-ce-qu-elle-ne-garantit-pas">Ce qu&#39;une validation garantit, et ce qu&#39;elle ne garantit pas</a></li><li><a href="#sources">Sources</a></li></ol></nav></aside>
+        <div class="article-body prose">
+<p class="lead">La norme européenne EN 16931 décrit le contenu d'une facture électronique : quelles informations elle comporte, lesquelles sont obligatoires, et quelles règles elles doivent respecter, par exemple des totaux qui tombent juste. Elle ne dit pas comment écrire le fichier : c'est le rôle des formats UBL et CII, qui traduisent chacun ce modèle à leur manière. C'est pourquoi un fichier peut être lisible et bien construit, et pourtant refusé : ses informations ne respectent pas les règles du modèle.</p>
+<div class="note note-summary"><strong>En bref</strong><ul>
+<li>La norme EN 16931 est une liste commune des informations d'une facture, chacune avec un identifiant (BT-1 pour le numéro, BT-112 pour le total toutes taxes comprises…).</li>
+<li>Elle fixe aussi des règles : informations obligatoires, calculs, codes autorisés.</li>
+<li>UBL et CII traduisent ce modèle en fichiers ; Factur-X contient du CII.</li>
+<li>La France ajoute ses propres exigences : certaines informations facultatives dans la norme y deviennent obligatoires.</li>
+<li>Une validation réussie prouve que le fichier respecte les règles vérifiables, pas que la facture est juste commercialement.</li>
+</ul>
+</div>
+<p>Cet article termine notre série sur la facturation électronique. Les formats sont présentés dans <a href="../../blog/factur-x-ubl-cii-formats-facture-electronique/">Factur-X, UBL et CII : comprendre les trois formats</a>, et les rejets dans <a href="../../blog/facture-electronique-rejetee/">Facture électronique rejetée : comprendre le message et trouver la cause</a>.</p>
+<h2 id="deux-logiciels-deux-facons-d-ecrire-la-meme-facture">Deux logiciels, deux façons d'écrire la même facture</h2>
+<p>Imaginez deux logiciels de facturation conçus par deux éditeurs différents. Le premier appelle le montant final « Total TTC », le second « Net à payer » ; l'un écrit la date « 20/11/2026 », l'autre « 2026-11-20 » ; l'un range le SIREN du client dans sa fiche, l'autre dans un champ libre. Pour une personne, ces différences ne posent aucun problème. Pour deux logiciels qui doivent échanger des factures sans intervention humaine, elles empêchent tout échange fiable.</p>
+<p>Il faut donc s'accorder sur deux choses : <strong>ce que contient</strong> une facture, et <strong>comment l'écrire</strong> dans un fichier. La norme EN 16931 règle la première question, les formats UBL et CII la seconde.</p>
+<h2 id="une-norme-pour-se-comprendre-le-modele">Une norme pour se comprendre : le modèle</h2>
+<aside class="note note-definition"><strong>Définition — modèle sémantique</strong><p>Une liste qui décrit ce que signifie chaque information d'un document, indépendamment de la façon de l'écrire. « Sémantique » veut dire « qui concerne le sens ».</p>
+</aside>
+<p>Le modèle de la norme EN 16931 répond, pour chaque information d'une facture, à quatre questions : comment elle s'appelle, ce qu'elle signifie, si elle est obligatoire, et si elle peut apparaître plusieurs fois. Il a été conçu pour les échanges de factures en Europe, sans dépendre d'un logiciel, d'un pays ou d'un format de fichier.</p>
+<p>Image du quotidien : c'est un formulaire officiel vierge. Il définit les cases et leur sens ; UBL et CII sont deux façons de reproduire ce formulaire sur papier, avec une mise en page différente.</p>
+<h2 id="les-termes-et-groupes-de-la-norme">Les termes et groupes de la norme</h2>
+<aside class="note note-definition"><strong>Définition — terme métier (BT) et groupe (BG)</strong><p>Chaque information de la facture est un terme métier, noté BT suivi d'un numéro (Business Term). Les informations qui vont ensemble forment un groupe, noté BG (Business Group), par exemple toutes celles qui décrivent le vendeur.</p>
+</aside>
+<p>Voici la facture fictive d'Atelier Martin décrite avec quelques termes de la norme. Chaque ligne donne l'identifiant, la valeur, puis ce qu'elle signifie.</p>
+<figure class="config-window"><figcaption class="config-window-bar"><span class="config-file">facture-atelier-martin</span><span class="config-kind">lue avec les termes de la norme</span></figcaption><ul class="config-rows"><li class="config-row"><span class="config-key">BT-1</span><span class="config-value">FAC-2026-001</span><span class="config-help">Le numéro de la facture.</span></li><li class="config-row"><span class="config-key">BT-2</span><span class="config-value">2026-11-20</span><span class="config-help">La date d'émission.</span></li><li class="config-row"><span class="config-key">BT-3</span><span class="config-value">380</span><span class="config-help">Le type de document : 380 désigne une facture commerciale (un avoir a un autre code).</span></li><li class="config-row"><span class="config-key">BT-5</span><span class="config-value">EUR</span><span class="config-help">La devise, écrite avec son code international.</span></li><li class="config-row"><span class="config-key">BT-27</span><span class="config-value">Atelier Martin</span><span class="config-help">Le nom du vendeur, dans le groupe BG-4 qui décrit le vendeur.</span></li><li class="config-row"><span class="config-key">BT-44</span><span class="config-value">société cliente</span><span class="config-help">Le nom de l'acheteur, dans le groupe BG-7 qui décrit l'acheteur.</span></li><li class="config-row"><span class="config-key">BT-109</span><span class="config-value">1000.00</span><span class="config-help">Le total hors taxes, dans le groupe BG-22 des totaux du document.</span></li><li class="config-row"><span class="config-key">BT-110</span><span class="config-value">200.00</span><span class="config-help">Le montant total de la TVA.</span></li><li class="config-row"><span class="config-key">BT-112</span><span class="config-value">1200.00</span><span class="config-help">Le total toutes taxes comprises.</span></li></ul></figure>
+<p>Le modèle précise aussi combien de fois chaque information peut apparaître :</p>
+<div class="table-wrap"><table class="article-table"><caption>Obligatoire, facultatif, répétable : quelques exemples</caption>
+<thead>
+<tr>
+<th scope="col">Information</th>
+<th scope="col">Dans la norme</th>
+<th scope="col">Ce que cela veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Numéro de facture (BT-1)</th>
+<td>obligatoire, une seule fois</td>
+<td>toute facture en a un, et un seul</td>
+</tr>
+<tr><th scope="row">Lignes de la facture (BG-25)</th>
+<td>obligatoires, une ou plusieurs</td>
+<td>au moins une ligne décrit ce qui est vendu</td>
+</tr>
+<tr><th scope="row">Identifiant légal de l'acheteur (BT-47)</th>
+<td>facultatif</td>
+<td>la norme ne l'impose pas ; en France, le SIREN du client est devenu une mention obligatoire</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ce dernier exemple montre comment la France complète la norme européenne : une information facultative pour la norme peut devenir obligatoire dans un pays.</p>
+<h2 id="du-modele-au-fichier-ubl-et-cii">Du modèle au fichier : UBL et CII</h2>
+<p>Le modèle dit <strong>quoi</strong> ; les formats disent <strong>comment</strong>. Pour chaque terme métier, UBL et CII indiquent la balise qui le contient. Le numéro de facture BT-1 est rangé dans la balise <code>cbc:ID</code> en UBL, et dans <code>ram:ID</code> en CII. Le total toutes taxes comprises BT-112 est dans <code>cbc:TaxInclusiveAmount</code> en UBL et dans <code>ram:GrandTotalAmount</code> en CII.</p>
+<p>Grâce à ce modèle commun, une facture peut passer d'un format à l'autre sans perdre son sens, à condition de respecter la correspondance de chaque terme. Le <a href="../../blog/factur-x-ubl-cii-formats-facture-electronique/">deuxième article de la série</a> montre la facture d'Atelier Martin dans les deux formats.</p>
+<h2 id="les-regles-de-gestion">Les règles de gestion</h2>
+<p>La norme ne se contente pas de lister des informations. Elle fixe des règles que ces informations doivent respecter, quel que soit le format. On peut les ranger en trois familles.</p>
+<ul>
+<li><strong>Présence</strong> : une information obligatoire doit être là. Une facture sans numéro, sans date ou sans nom de vendeur ne respecte pas la norme.</li>
+<li><strong>Calculs</strong> : les montants doivent tomber juste. Le total hors taxes doit correspondre à la somme des lignes, corrigée des remises et frais au niveau de la facture ; le total toutes taxes comprises doit être égal au total hors taxes augmenté de la TVA.</li>
+<li><strong>Codes et cohérence</strong> : certaines informations doivent utiliser des codes officiels (EUR pour l'euro, 380 pour une facture), et les informations doivent être cohérentes entre elles, par exemple un taux et une catégorie de TVA compatibles.</li>
+</ul>
+<aside class="note note-definition"><strong>Définition — liste de codes</strong><p>Une liste officielle de valeurs autorisées pour une information : les codes des devises, des pays, des types de document ou des catégories de TVA. Un code absent de la liste fait échouer le contrôle.</p>
+</aside>
+<p>Dans la norme, chaque règle porte un identifiant, ce qui permet aux messages d'erreur de dire précisément laquelle a échoué. Ces identifiants et leur formulation exacte dépendent de la version des règles appliquée.</p>
+<div class="note"><strong>Exemple</strong><p>Atelier Martin facture 1 000 € hors taxes avec une TVA à 20 %. Si le fichier indique un montant de TVA de 210 €, il peut être parfaitement lisible et bien structuré : il échoue pourtant à une règle de calcul, car 20 % de 1 000 € font 200 €.</p>
+</div>
+<h2 id="les-controles-successifs-d-une-facture">Les contrôles successifs d'une facture</h2>
+<p><img src="../../assets/img/blog/en16931-modele-controles.svg" alt="Schéma. En haut, le modèle EN 16931 : les informations de la facture avec leurs identifiants, par exemple BT-1 pour le numéro, BT-112 pour le total toutes taxes comprises, BG-4 pour le vendeur, et ses règles, comme total toutes taxes comprises égal au total hors taxes augmenté de la TVA. Le modèle est traduit en UBL ou en CII, que contient aussi Factur-X. Le fichier passe ensuite cinq contrôles dans l'ordre : 1, le fichier est lisible ; 2, sa structure respecte le format ; 3, les règles de la norme sont respectées ; 4, les règles françaises aussi ; 5, la plateforme peut l'acheminer. Un échec à l'étape 3 ou 4 signifie que le fichier est lisible et bien construit, mais que ses informations sont fausses." width="400" height="760" loading="lazy"></p>
+<p>Une facture électronique franchit plusieurs contrôles, du plus simple au plus fin :</p>
+<ol>
+<li><strong>Le fichier est lisible</strong> : il est correctement écrit, sans balise oubliée ni caractère abîmé.</li>
+<li><strong>Sa structure respecte le format</strong> : chaque format a une description officielle de ses balises, de leur ordre et du type de leur contenu (une date, un montant, un code). On parle de <strong>schéma</strong> du format.</li>
+<li><strong>Les règles de la norme sont respectées</strong> : présence, calculs, codes, cohérence.</li>
+<li><strong>Les règles françaises complémentaires</strong> : les exigences propres à la réforme française, définies par ses spécifications officielles.</li>
+<li><strong>La plateforme peut acheminer la facture</strong> : le client est identifié dans l'annuaire, et rien n'empêche la transmission.</li>
+</ol>
+<p>Les deux premiers contrôles vérifient <strong>la forme</strong> du fichier ; les deux suivants <strong>le fond</strong> des informations ; le dernier <strong>la transmission</strong>. Lire un message de rejet en gardant cet ordre en tête permet de savoir où chercher la cause.</p>
+<h2 id="les-regles-francaises-complementaires">Les règles françaises complémentaires</h2>
+<p>La norme européenne est un socle commun. Chaque pays peut préciser ses exigences, tant qu'il reste compatible avec elle. En France, ces précisions figurent dans les spécifications officielles de la réforme, publiées par l'administration fiscale, et dans les normes françaises qui définissent les formats et profils retenus.</p>
+<p>Pour un chef d'entreprise, la conséquence la plus visible est l'ajout de <strong>quatre mentions obligatoires</strong> : le SIREN du client, la catégorie de l'opération (biens, services ou les deux), l'option pour le paiement de la TVA d'après les débits le cas échéant, et l'adresse de livraison si elle diffère de l'adresse de facturation. Elles sont présentées dans <a href="../../blog/facturation-electronique-tpe-2026-2027/">Facturation électronique : ce qui change pour les TPE en 2026 et 2027</a>.</p>
+<h2 id="les-versions-de-la-norme">Les versions de la norme</h2>
+<p>La première partie de la norme, qui décrit le modèle, a été publiée en 2017. Une nouvelle version, EN 16931-1:2026, a été adoptée en 2026 pour suivre l'évolution des échanges et des obligations de TVA en Europe.</p>
+<p>Trois choses évoluent, chacune à son rythme :</p>
+<ul>
+<li><strong>la norme elle-même</strong>, c'est-à-dire le modèle ;</li>
+<li><strong>les formats</strong> UBL et CII, qui publient leurs propres versions ;</li>
+<li><strong>les règles de contrôle</strong>, mises à jour pour suivre la norme et les exigences nationales.</li>
+</ul>
+<p>Une validation se fait donc toujours <strong>par rapport à une version</strong> des règles. Un même fichier peut être accepté avec une version et refusé avec une autre. Le passage d'une version à l'autre est progressif et fixé par les autorités et les plateformes : en pratique, c'est votre plateforme agréée et l'éditeur de votre logiciel qui savent quelle version ils appliquent. Demandez-le-leur en cas de doute.</p>
+<div class="note"><strong>Limite</strong><p>Cet article explique le fonctionnement de la norme ; il ne reprend volontairement ni la liste complète des termes, ni les identifiants des règles, ni les versions précises appliquées en France, qui figurent dans les documents officiels et évoluent. Les identifiants BT et BG cités servent d'exemples.</p>
+</div>
+<h2 id="ce-qu-une-validation-garantit-et-ce-qu-elle-ne-garantit-pas">Ce qu'une validation garantit, et ce qu'elle ne garantit pas</h2>
+<p>Un fichier qui passe tous les contrôles est <strong>conforme à la forme et aux règles vérifiables</strong> : il est bien écrit, il contient les informations obligatoires, ses calculs tombent juste et ses codes existent.</p>
+<p>Une validation ne garantit pas, en revanche :</p>
+<ul>
+<li><strong>que la facture est juste commercialement</strong> : un prix erroné mais cohérent passe tous les contrôles ;</li>
+<li><strong>que le bon taux de TVA a été appliqué</strong> : les règles vérifient la cohérence entre taux, catégorie et montant, pas le traitement fiscal de l'opération, qui relève de votre expert-comptable ;</li>
+<li><strong>que le client acceptera la facture</strong> : il peut la refuser pour un motif prévu, ou ouvrir un litige ;</li>
+<li><strong>qu'elle sera acceptée par une plateforme qui applique une autre version des règles</strong>.</li>
+</ul>
+<div class="note"><strong>À retenir</strong><p>La norme EN 16931 définit ce que contient une facture électronique et les règles de ses informations ; UBL et CII la traduisent en fichiers. Un fichier peut être bien écrit et pourtant refusé si ses informations enfreignent une règle. Une validation réussie vaut pour une version des règles donnée, et ne remplace ni la vérification commerciale ni le conseil fiscal.</p>
+</div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://ec.europa.eu/newsroom/digital/items/930407/en">Commission européenne — Nouvelle version de la norme européenne de facturation électronique EN 16931</a></li>
+<li><a href="https://www.impots.gouv.fr/factures-norme-afnor">impots.gouv.fr — Normes AFNOR et spécifications externes de la facturation électronique</a></li>
+<li><a href="https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/faq---fe_je-decouvre-la-facturation-electronique.pdf">DGFiP — Foire aux questions « Je découvre la facturation électronique » (version du 1er septembre 2026), question 3.4 sur les nouvelles mentions</a></li>
+</ul>
+
+          <nav class="article-series" aria-labelledby="series-title">
+            <p id="series-title" class="article-series-title">Dans cette série&nbsp;: Facturation électronique</p>
+            <ul><li class="article-series-prev"><span class="article-series-dir">Article précédent</span><a href="../../blog/logiciel-facturation-format-incompatible/">Votre logiciel de facturation ne produit pas le bon format : faut-il le changer ?</a></li></ul>
+          </nav>
+          <aside class="article-cta" aria-labelledby="article-cta-title">
+            <h2 id="article-cta-title">Besoin d'un coup de main&nbsp;?</h2>
+            <p>Un fichier de facture est refusé et vous ne savez pas quelle règle il enfreint ? Décrivez le message affiché, sans nous envoyer la facture : nous vous dirons si la question paraît technique et comment l&#39;aborder.</p>
+            <div class="article-cta-actions">
+              <a class="btn btn-primary" href="../../contact.html?sujet=autre">Poser une question sur la conformité d&#39;un fichier</a>
+              <a class="link" href="../../prestations.html">Toutes les prestations</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <section class="section section-tight" aria-labelledby="related-title"><div class="container"><h2 id="related-title" class="h-small">À lire aussi</h2><ul class="post-list"><li class="post-card">
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-21">21 novembre 2026</time></p>
+          <h3><a href="../../blog/facture-electronique-rejetee/">Facture électronique rejetée : comprendre le message et trouver la cause</a></h3>
+          <p>Votre facture électronique a été rejetée ? Un rejet n&#39;est pas un refus du client : il signale un problème technique à corriger. Comment situer l&#39;étape qui bloque, lire le message, corriger sans créer de doublon et garder les bonnes traces.</p>
+          <p class="post-reading">8 min de lecture</p>
+        </li><li class="post-card">
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-20">20 novembre 2026</time></p>
+          <h3><a href="../../blog/factur-x-ubl-cii-formats-facture-electronique/">Factur-X, UBL et CII : comprendre les trois formats de la facture électronique</a></h3>
+          <p>Une même facture peut s&#39;écrire en UBL, en CII ou en Factur-X. Ce qui distingue ces trois formats, comment reconnaître un fichier, et pourquoi passer de l&#39;un à l&#39;autre n&#39;est pas un simple changement de nom.</p>
+          <p class="post-reading">8 min de lecture</p>
+        </li></ul></div></section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p><strong>PPR-Solution</strong><br>Assistance technique · Hébergement web · Configuration</p>
+        <p><a class="link" href="mailto:contact@ppr-solution.fr">contact@ppr-solution.fr</a></p>
+      </div>
+      <div>
+        <h2>Le site</h2>
+        <ul class="footer-links">
+          <li><a href="../../">Accueil</a></li>
+          <li><a href="../../prestations.html">Prestations</a></li>
+          <li><a href="../../blog.html">Blog</a></li>
+          <li><a href="../../a-propos.html">À propos</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Informations</h2>
+        <ul class="footer-links">
+          <li><a href="../../mentions-legales.html">Mentions légales</a></li>
+          <li><a href="../../confidentialite.html">Confidentialité</a></li>
+          <li><a href="../../cgv.html">Conditions générales de vente</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
