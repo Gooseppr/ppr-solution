@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="589" viewBox="0 0 424 589" role="img" aria-labelledby="titre dessin" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="titre">Où se trouve chaque partie du formulaire ?</title>
+  <desc id="dessin">Les solutions se distinguent par l’emplacement des champs et du traitement. Apps Script et les guichets externes traitent les champs de votre site. Netlify gère le site et le traitement. Un formulaire intégré utilise les champs et la réception du prestataire. Une fonction reçoit les champs du site. Une automatisation relaie vers un autre service.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E8E4DA"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="424" height="589" rx="28" fill="#F8F7F3"/>
+  <rect x="1" y="1" width="422" height="587" rx="27" fill="url(#grid)"/>
+  <text x="24" y="38" fill="#171717" font-size="23" font-weight="600" text-anchor="start">Où se trouve quoi ?</text>
+  <text x="24" y="61" fill="#5C5B56" font-size="14" font-weight="400" text-anchor="start">Le même formulaire peut prendre plusieurs chemins.</text>
+  <rect x="24" y="82" width="376" height="91" rx="16" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <circle cx="45" cy="104" r="14" fill="#EFEDE6" stroke="#171717" stroke-width="1.5"/><text x="45" y="109" fill="#171717" font-size="14" font-weight="600" text-anchor="middle">1</text>
+  <text x="67" y="109" fill="#171717" font-size="16" font-weight="600" text-anchor="start">Apps Script / guichet externe</text>
+  <text x="38" y="131" fill="#5C5B56" font-size="13" font-weight="600" text-anchor="start">Affichage</text>
+  <text x="218" y="131" fill="#5C5B56" font-size="13" font-weight="600" text-anchor="start">Traitement</text>
+  <text x="38" y="154" fill="#171717" font-size="14" font-weight="600" text-anchor="start">Sur votre site</text>
+  <path d="M188 148h20" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="218" y="154" fill="#171717" font-size="14" font-weight="600" text-anchor="start">Chez le prestataire</text>
+  <rect x="24" y="180" width="376" height="91" rx="16" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <circle cx="45" cy="202" r="14" fill="#EFEDE6" stroke="#171717" stroke-width="1.5"/><text x="45" y="207" fill="#171717" font-size="14" font-weight="600" text-anchor="middle">2</text>
+  <text x="67" y="207" fill="#171717" font-size="16" font-weight="600" text-anchor="start">Netlify Forms</text>
+  <text x="38" y="229" fill="#5C5B56" font-size="13" font-weight="600" text-anchor="start">Affichage</text>
+  <text x="218" y="229" fill="#5C5B56" font-size="13" font-weight="600" text-anchor="start">Traitement</text>
+  <text x="38" y="252" fill="#171717" font-size="14" font-weight="600" text-anchor="start">Sur votre site Netlify</text>
+  <path d="M188 246h20" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="218" y="252" fill="#171717" font-size="14" font-weight="600" text-anchor="start">Chez Netlify</text>
+  <rect x="24" y="278" width="376" height="91" rx="16" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <circle cx="45" cy="300" r="14" fill="#EFEDE6" stroke="#171717" stroke-width="1.5"/><text x="45" y="305" fill="#171717" font-size="14" font-weight="600" text-anchor="middle">3</text>
+  <text x="67" y="305" fill="#171717" font-size="16" font-weight="600" text-anchor="start">Formulaire intégré</text>
+  <text x="38" y="327" fill="#5C5B56" font-size="13" font-weight="600" text-anchor="start">Affichage</text>
+  <text x="218" y="327" fill="#5C5B56" font-size="13" font-weight="600" text-anchor="start">Traitement</text>
+  <text x="38" y="350" fill="#171717" font-size="14" font-weight="600" text-anchor="start">Dans un cadre intégré</text>
+  <path d="M188 344h20" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="218" y="350" fill="#171717" font-size="14" font-weight="600" text-anchor="start">Chez l’outil de formulaire</text>
+  <rect x="24" y="376" width="376" height="91" rx="16" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <circle cx="45" cy="398" r="14" fill="#EFEDE6" stroke="#171717" stroke-width="1.5"/><text x="45" y="403" fill="#171717" font-size="14" font-weight="600" text-anchor="middle">4</text>
+  <text x="67" y="403" fill="#171717" font-size="16" font-weight="600" text-anchor="start">Fonction à la demande</text>
+  <text x="38" y="425" fill="#5C5B56" font-size="13" font-weight="600" text-anchor="start">Affichage</text>
+  <text x="218" y="425" fill="#5C5B56" font-size="13" font-weight="600" text-anchor="start">Traitement</text>
+  <text x="38" y="448" fill="#171717" font-size="14" font-weight="600" text-anchor="start">Sur votre site</text>
+  <path d="M188 442h20" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="218" y="448" fill="#171717" font-size="14" font-weight="600" text-anchor="start">Fonction de réception</text>
+  <rect x="24" y="474" width="376" height="91" rx="16" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <circle cx="45" cy="496" r="14" fill="#EFEDE6" stroke="#171717" stroke-width="1.5"/><text x="45" y="501" fill="#171717" font-size="14" font-weight="600" text-anchor="middle">5</text>
+  <text x="67" y="501" fill="#171717" font-size="16" font-weight="600" text-anchor="start">Automatisation (en relais)</text>
+  <text x="38" y="523" fill="#5C5B56" font-size="13" font-weight="600" text-anchor="start">Affichage</text>
+  <text x="218" y="523" fill="#5C5B56" font-size="13" font-weight="600" text-anchor="start">Traitement</text>
+  <text x="38" y="546" fill="#171717" font-size="14" font-weight="600" text-anchor="start">Sur votre site ou intégré</text>
+  <path d="M188 540h20" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="218" y="546" fill="#171717" font-size="14" font-weight="600" text-anchor="start">Guichet puis scénario</text>
+</svg>

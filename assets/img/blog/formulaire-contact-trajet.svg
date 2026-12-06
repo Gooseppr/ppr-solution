@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="500" viewBox="0 0 424 500" role="img" aria-labelledby="titre dessin" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="titre">Le trajet d’un message de contact</title>
+  <desc id="dessin">Le visiteur remplit le formulaire sur le site. Un service indépendant vérifie et accepte le message. Il peut, selon la configuration, le transmettre par e-mail, en conserver une copie dans un tableau de bord ou prévenir une autre application.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E8E4DA"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="424" height="500" rx="28" fill="#F8F7F3"/>
+  <rect x="1" y="1" width="422" height="498" rx="27" fill="url(#grid)"/>
+  <text x="24" y="38" fill="#171717" font-size="23" font-weight="600" text-anchor="start">Le trajet d’un message</text>
+  <text x="24" y="61" fill="#5C5B56" font-size="14" font-weight="400" text-anchor="start">Le site affiche. Le service traite et redistribue.</text>
+  <rect x="24" y="82" width="376" height="73" rx="16" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <g transform="translate(39 99)" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#EFEDE6"/><path d="M9 10h20v18H9z M9 15h20 M13 19h11 M13 23h7" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <circle cx="375" cy="106" r="14" fill="#EFEDE6" stroke="#171717" stroke-width="1.5"/><text x="375" y="111" fill="#171717" font-size="14" font-weight="600" text-anchor="middle">1</text>
+  <text x="89" y="113" fill="#171717" font-size="16" font-weight="600" text-anchor="start">Le visiteur remplit le formulaire</text>
+  <text x="89" y="135" fill="#5C5B56" font-size="14" font-weight="400" text-anchor="start">Adresse de réponse et message</text>
+  <path d="M212 158v30" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="24" y="192" width="376" height="73" rx="16" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <g transform="translate(39 209)" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#EFEDE6"/><path d="M9 11h20v7H9z M9 21h20v7H9z M13 14h1 M13 24h1 M19 14h6 M19 24h6" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <circle cx="375" cy="216" r="14" fill="#EFEDE6" stroke="#171717" stroke-width="1.5"/><text x="375" y="221" fill="#171717" font-size="14" font-weight="600" text-anchor="middle">2</text>
+  <text x="89" y="223" fill="#171717" font-size="16" font-weight="600" text-anchor="start">Le service reçoit la demande</text>
+  <text x="89" y="245" fill="#5C5B56" font-size="14" font-weight="400" text-anchor="start">Champs vérifiés, spam filtré</text>
+  <path d="M212 269v26" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="24" y="300" width="376" height="173" rx="16" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+  <circle cx="375" cy="326" r="14" fill="#E5F0E7" stroke="#171717" stroke-width="1.5"/><text x="375" y="331" fill="#171717" font-size="14" font-weight="600" text-anchor="middle">3</text>
+  <text x="44" y="331" fill="#171717" font-size="16" font-weight="600" text-anchor="start">Vous retrouvez la demande</text>
+  <g transform="translate(41 346)" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#EFEDE6"/><path d="M9 11h20v15H9z M10 13l9 7 9-7" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="89" y="370" fill="#171717" font-size="15" font-weight="600" text-anchor="start">E-mail</text>
+  <text x="198" y="370" fill="#5C5B56" font-size="14" font-weight="400" text-anchor="start">pour être prévenu</text>
+  <g transform="translate(41 386)" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#EFEDE6"/><path d="M9 10h20v18H9z M9 15h20 M15 15v13 M19 20h6 M19 24h6" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="89" y="410" fill="#171717" font-size="15" font-weight="600" text-anchor="start">Tableau de bord</text>
+  <text x="238" y="410" fill="#5C5B56" font-size="14" font-weight="400" text-anchor="start">pour la retrouver</text>
+  <g transform="translate(41 426)" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#EFEDE6"/><path d="M15 19l9-6m-9 6 9 6 M10 19a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0 M24 13a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0 M24 25a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="89" y="450" fill="#171717" font-size="15" font-weight="600" text-anchor="start">Autre application</text>
+  <text x="238" y="450" fill="#5C5B56" font-size="14" font-weight="400" text-anchor="start">pour la traiter</text>
+</svg>
