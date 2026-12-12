@@ -2,7 +2,7 @@
 title: "Votre hébergeur demande de mettre à jour PHP : que faire ?"
 slug: "hebergeur-demande-mise-a-jour-php"
 description: "Un email annonce la fin de prise en charge de votre version de PHP ? Pourquoi c'est important, ce que vous risquez à attendre, et comment préparer le changement sans casser votre site."
-meta_description: "Fin de support d'une version PHP : comprendre l'email de l'hébergeur, connaître les risques des versions anciennes (PHP 7, 5, 4) et préparer une mise à jour sans casser son site."
+meta_description: "Fin de support d'une version PHP : comprendre l'email de l'hébergeur, les risques à attendre et préparer la mise à jour sans casser le site."
 date: "2026-10-30"
 updated: "2026-11-02"
 category: "Guide"
