@@ -32,7 +32,8 @@ Le nom de domaine, c'est `votre-site.fr`. Il ne contient ni pages, ni fichiers :
 > **Définition : registraire**
 >
 > L'entreprise auprès de laquelle vous louez votre nom de domaine (par exemple votre hébergeur, ou un prestataire spécialisé). C'est elle qui vous rappelle la date de renouvellement.
- S'il n'est pas renouvelé, il expire, et le site comme les emails associés cessent de fonctionner.
+
+S'il n'est pas renouvelé, il expire, et le site comme les emails associés cessent de fonctionner.
 
 ## Le DNS : l'annuaire
 

@@ -1,5 +1,6 @@
 ---
 title: "Norme EN 16931 : les règles derrière la facture électronique, expliquées simplement"
+seo_title: "Norme EN 16931 : la facture électronique expliquée simplement"
 slug: "norme-en-16931-facture-electronique"
 description: "La norme européenne EN 16931 décrit ce que contient une facture électronique et les règles que ses informations doivent respecter, quel que soit le format du fichier. Ce qu'elle contient, comment elle se traduit en UBL ou CII, et ce qu'une validation garantit vraiment."
 meta_description: "Norme EN 16931 expliquée simplement : modèle de la facture, termes BT et groupes BG, règles de gestion, contrôles successifs, règles françaises, versions 2017 et 2026."

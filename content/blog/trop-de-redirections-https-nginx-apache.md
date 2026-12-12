@@ -1,5 +1,6 @@
 ---
 title: "ERR_TOO_MANY_REDIRECTS après le passage en HTTPS : quand Nginx et Apache tournent en boucle"
+seo_title: "ERR_TOO_MANY_REDIRECTS après HTTPS : boucle Nginx et Apache"
 slug: "trop-de-redirections-https-nginx-apache"
 description: "Votre site affiche « vous a redirigé à de trop nombreuses reprises » (ERR_TOO_MANY_REDIRECTS) depuis l'installation du certificat HTTPS ? Avec Nginx placé devant Apache, une règle de redirection mal placée suffit à créer une boucle sans fin. Explications et solutions."
 meta_description: "ERR_TOO_MANY_REDIRECTS, « redirected you too many times », « La page n'est pas redirigée correctement » : pourquoi Nginx devant Apache ou Cloudflare crée une boucle HTTPS, et comment la corriger."

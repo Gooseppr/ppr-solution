@@ -1,5 +1,6 @@
 ---
 title: "Failles critiques de PHP (octobre 2026) : votre site est-il concerné ?"
+seo_title: "Failles PHP2Shell (octobre 2026) : votre site est-il concerné ?"
 slug: "failles-php-octobre-2026-php2shell"
 description: "Deux failles critiques de PHP, surnommées « PHP2Shell », ont été corrigées en urgence le 21 octobre 2026 et sont déjà exploitées. Ce qu'il faut vérifier sur votre site, selon votre version de PHP."
 meta_description: "CVE-2026-109618 et CVE-2026-109619 (PHP2Shell) : failles critiques de PHP exploitées, versions corrigées 8.2.35 à 8.5.12, situation des versions 7.4, 8.0 et 8.1, et vérifications à faire."
@@ -75,7 +76,7 @@ Tout dépend de la version de PHP utilisée et de la personne qui entretient le 
 1. **Trouver votre version de PHP.** Elle est indiquée dans l'espace client de votre hébergeur, dans une rubrique « PHP », « Configuration PHP » ou « Version PHP ». Notez le numéro complet si possible (par exemple 8.3.36, et pas seulement 8.3).
 2. **Vérifier qui entretient votre serveur.** Dans la grande majorité des cas, votre site est sur un hébergement mutualisé.
 3. **Si vous êtes sur un hébergement mutualisé**, consultez les annonces de votre hébergeur ou écrivez-lui pour lui demander si les versions corrigées sont installées.
-4. **Si votre site utilise PHP 8.1 ou plus ancien**, demandez à votre hébergeur comment il traite ces failles et prévoyez de passer à une version maintenue. Plus la version est ancienne, plus ce passage demande de vérifications.
+4. **Si votre site utilise PHP 8.1 ou plus ancien**, demandez à votre hébergeur comment il traite ces failles et prévoyez de passer à une version maintenue. Plus la version est ancienne, plus ce passage demande de vérifications : voyez [que faire quand votre hébergeur demande de mettre à jour PHP](blog/hebergeur-demande-mise-a-jour-php/) et [comment passer de PHP 5.6 ou 7.4 à PHP 8](blog/passer-de-php-5-6-ou-7-4-a-php-8/).
 
 > **Définition : hébergement mutualisé**
 >

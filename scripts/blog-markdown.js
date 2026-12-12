@@ -21,7 +21,7 @@ function parseSource(source, filename) {
     fail(filename, "invalid YAML: " + error.message);
   }
   if (!data || typeof data !== "object" || Array.isArray(data)) fail(filename, "frontmatter must be a mapping");
-  const allowed = new Set(["title", "slug", "description", "meta_description", "date", "updated", "category", "tags", "service", "contact", "order"]);
+  const allowed = new Set(["title", "slug", "description", "meta_description", "date", "updated", "category", "tags", "service", "contact", "order", "seo_title", "author"]);
   const CATEGORIES = ["Actualité", "Guide"];
   for (const field of Object.keys(data)) {
     if (!allowed.has(field)) fail(filename, "unknown field: " + field);
@@ -50,6 +50,21 @@ function parseSource(source, filename) {
     fail(filename, "tags must be a non-empty list of non-empty strings without |");
   }
   if (new Set(data.tags).size !== data.tags.length) fail(filename, "duplicate tag");
+  if (data.seo_title !== undefined) {
+    if (typeof data.seo_title !== "string" || !data.seo_title.trim()) fail(filename, "expected non-empty string: seo_title");
+    data.seo_title = data.seo_title.trim();
+    if (data.seo_title.length > 70) fail(filename, "seo_title must be 70 characters or less");
+  }
+  // Attribution facultative : uniquement avec des informations confirmées par l'auteur ou le relecteur.
+  const AUTHOR_ROLES = ["Rédaction", "Relecture technique"];
+  if (data.author !== undefined) {
+    const value = data.author;
+    if (!value || typeof value !== "object" || Array.isArray(value)) fail(filename, "author must be a mapping");
+    if (Object.keys(value).some(key => !["name", "role"].includes(key))) fail(filename, "unknown field in author");
+    if (typeof value.name !== "string" || !value.name.trim()) fail(filename, "expected non-empty string: author.name");
+    if (!AUTHOR_ROLES.includes(value.role)) fail(filename, "author.role must be one of: " + AUTHOR_ROLES.join(", "));
+    value.name = value.name.trim();
+  }
   if (data.order !== undefined && (!Number.isSafeInteger(data.order) || data.order < 0)) fail(filename, "order must be a non-negative integer");
   const SUJETS = ["hebergement", "php", "dns", "https", "migration", "configuration", "autre"];
   for (const field of ["service", "contact"]) {

@@ -1,5 +1,6 @@
 ---
 title: "Cloudflare : pourquoi votre serveur voit ses adresses IP au lieu de celles de vos visiteurs"
+seo_title: "Cloudflare : votre serveur voit ses IP au lieu des visiteurs"
 slug: "cloudflare-adresses-ip-pare-feu-serveur"
 description: "Cloudflare gère votre domaine, et pourtant votre serveur ne voit que ses adresses à lui, et on vous demande de les autoriser dans votre pare-feu. Pourquoi, ce que cela change pour vos réglages, et les erreurs 521 et 522 à éviter."
 meta_description: "Cloudflare en mode proxy : pourquoi le serveur voit les IP Cloudflare, comment récupérer l'IP réelle des visiteurs (CF-Connecting-IP) et autoriser Cloudflare dans le pare-feu sans erreur 521 ou 522."

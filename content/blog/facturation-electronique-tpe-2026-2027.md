@@ -1,5 +1,6 @@
 ---
 title: "Facturation électronique : ce qui change pour les TPE en 2026 et 2027"
+seo_title: "Facturation électronique TPE : ce qui change en 2026 et 2027"
 slug: "facturation-electronique-tpe-2026-2027"
 description: "Depuis le 1er septembre 2026, toute entreprise doit pouvoir recevoir des factures électroniques. Les TPE devront les émettre au plus tard en septembre 2027. Ce que cela veut dire concrètement, et ce que vous pouvez préparer dès maintenant."
 meta_description: "Facturation électronique pour les TPE et micro-entreprises : réception obligatoire depuis septembre 2026, émission en 2027, plateforme agréée, franchise en base. Le point simple."
