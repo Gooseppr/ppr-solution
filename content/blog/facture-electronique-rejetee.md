@@ -3,7 +3,7 @@ title: "Facture électronique rejetée : comprendre le message et trouver la cau
 seo_title: "Facture électronique rejetée : comprendre et corriger"
 slug: "facture-electronique-rejetee"
 description: "Votre facture électronique a été rejetée ? Un rejet n'est pas un refus du client : il signale un problème technique à corriger. Comment situer l'étape qui bloque, lire le message, corriger sans créer de doublon et garder les bonnes traces."
-meta_description: "Facture électronique rejetée par la plateforme : différence entre rejet et refus, causes fréquentes, lecture du message, correction sans doublon. Méthode simple."
+meta_description: "Facture électronique rejetée : rejet ou refus, causes fréquentes, lecture du message et correction sans doublon. Une méthode simple."
 date: "2026-11-21"
 category: "Guide"
 tags: ["Facturation électronique", "Rejet", "Diagnostic"]

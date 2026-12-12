@@ -3,7 +3,7 @@ title: "Ancienne version de PHP : votre hébergeur peut-il encore protéger votr
 seo_title: "Ancienne version PHP : l'hébergeur peut-il protéger votre site ?"
 slug: "hebergeur-protege-anciennes-versions-php"
 description: "Certains hébergeurs continuent de corriger les failles de PHP 5.6 ou 7.4 alors que le projet PHP ne le fait plus. Comment c'est possible, ce que cela couvre vraiment, et les questions à leur poser."
-meta_description: "PHP 5.6, 7.4 ou 8.1 sans mise à jour officielle : comment certains hébergeurs protègent encore ces versions (support étendu, correctifs rétroportés), leurs limites et quoi leur demander."
+meta_description: "PHP 5.6, 7.4 ou 8.1 sans mise à jour officielle : comment certains hébergeurs les protègent encore, leurs limites et quoi leur demander."
 date: "2026-11-02"
 category: "Guide"
 tags: ["PHP", "Sécurité", "Hébergement"]

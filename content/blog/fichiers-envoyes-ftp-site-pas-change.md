@@ -3,7 +3,7 @@ title: "J'ai envoyé mes fichiers en FTP mais mon site n'a pas changé : d'où v
 seo_title: "Fichiers envoyés en FTP mais site inchangé : 4 causes"
 slug: "fichiers-envoyes-ftp-site-pas-change"
 description: "Vous avez envoyé vos fichiers avec FileZilla, le transfert semble réussi, et pourtant votre site affiche toujours l'ancienne version. Les quatre endroits où le problème peut se situer, et comment les reconnaître."
-meta_description: "Fichiers envoyés en FTP (FileZilla) mais site inchangé : modifications invisibles, ancienne version affichée. Les 4 causes possibles (envoi, emplacement, lecture, cache) expliquées simplement."
+meta_description: "Fichiers envoyés en FTP mais site inchangé ? Les 4 causes possibles (envoi, emplacement, lecture, cache) expliquées simplement."
 date: "2026-11-03"
 category: "Guide"
 tags: ["FTP", "Fichiers", "Cache", "Hébergement"]
