@@ -501,6 +501,9 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--ivory
 .service-limit li::before { border-color: var(--grey-ink); border-radius: 2px; }
 .service-limit { color: var(--grey-ink); }
 .service-cta { margin-top: var(--s-3); justify-self: start; }
+.service-reading { margin-top: var(--s-2); font-size: 0.95rem; }
+.service-reading h4 { font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--s-1); }
+.service-reading ul { list-style: none; display: grid; gap: 0.3rem; }
 @media (min-width: 720px) {
   .service-detail { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 }
