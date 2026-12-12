@@ -69,7 +69,15 @@ nav: prestations
                 </table>
               </figure>
               <p class="service-caution">Plus l'écart entre deux versions est grand, plus le passage est délicat&nbsp;: une extension, un thème ou une application peut devenir incompatible. Nous vérifions avant d'agir et vous disons franchement si une simple mise à jour suffit ou si l'application elle-même doit évoluer.</p>
-              <p><a class="link" href="blog/failles-php-octobre-2026-php2shell/">Lire&nbsp;: les failles critiques de PHP corrigées en octobre 2026</a></p>
+              <div class="service-reading">
+                <h4>Pour comprendre avant de nous écrire</h4>
+                <ul>
+                  <li><a class="link" href="blog/hebergeur-demande-mise-a-jour-php/">Votre hébergeur demande de mettre à jour PHP&nbsp;: que faire&nbsp;?</a></li>
+                  <li><a class="link" href="blog/passer-de-php-5-6-ou-7-4-a-php-8/">Passer de PHP&nbsp;5.6 ou 7.4 à PHP&nbsp;8 sans casser son site</a></li>
+                  <li><a class="link" href="blog/hebergeur-protege-anciennes-versions-php/">Ancienne version de PHP&nbsp;: votre hébergeur peut-il encore protéger votre site&nbsp;?</a></li>
+                  <li><a class="link" href="blog/failles-php-octobre-2026-php2shell/">Les failles critiques de PHP corrigées en octobre 2026</a></li>
+                </ul>
+              </div>
               <a class="link service-cta" href="contact.html?sujet=php">Préparer une mise à jour PHP</a>
             </div>
           </li>
@@ -78,7 +86,7 @@ nav: prestations
             <svg class="service-glyph" aria-hidden="true"><use href="#g-hebergement"/></svg>
             <div class="service-body">
               <h3>Assistance à l'hébergement</h3>
-              <p class="service-problem">Votre site ne s'affiche plus, vous n'arrivez plus à accéder à votre espace, ou votre hébergeur vous demande une action que vous ne comprenez pas.</p>
+              <p class="service-problem">Votre site ne s'affiche plus (page blanche, erreur&nbsp;500), vous n'arrivez plus à accéder à votre espace, ou votre hébergeur vous demande une action que vous ne comprenez pas.</p>
               <div class="service-detail">
                 <div>
                   <h4>Ce que nous pouvons faire</h4>
@@ -92,6 +100,13 @@ nav: prestations
                   <h4>Limites</h4>
                   <ul><li>L'hébergeur reste responsable de son infrastructure</li></ul>
                 </div>
+              </div>
+              <div class="service-reading">
+                <h4>Pour comprendre avant de nous écrire</h4>
+                <ul>
+                  <li><a class="link" href="blog/site-page-blanche/">Votre site affiche une page blanche&nbsp;: ce que cela signifie</a></li>
+                  <li><a class="link" href="blog/cloudflare-adresses-ip-pare-feu-serveur/">Cloudflare&nbsp;: pourquoi votre serveur voit ses adresses IP au lieu de celles de vos visiteurs</a></li>
+                </ul>
               </div>
               <a class="link service-cta" href="contact.html?sujet=hebergement">Décrire un problème d'hébergement</a>
             </div>
@@ -112,6 +127,13 @@ nav: prestations
                   </ul>
                 </div>
               </div>
+              <div class="service-reading">
+                <h4>Pour comprendre avant de nous écrire</h4>
+                <ul>
+                  <li><a class="link" href="blog/domaine-hebergement-difference/">Domaine, DNS, hébergement&nbsp;: qui fait quoi pour votre site&nbsp;?</a></li>
+                  <li><a class="link" href="blog/domaine-dns-plusieurs-prestataires-risques/">Domaine chez l'un, DNS chez l'autre&nbsp;: les erreurs qui coupent un site ou des emails</a></li>
+                </ul>
+              </div>
               <a class="link service-cta" href="contact.html?sujet=dns">Décrire un problème de domaine</a>
             </div>
           </li>
@@ -120,7 +142,7 @@ nav: prestations
             <svg class="service-glyph" aria-hidden="true"><use href="#g-https"/></svg>
             <div class="service-body">
               <h3>Certificat HTTPS / SSL</h3>
-              <p class="service-problem">Le navigateur affiche «&nbsp;connexion non sécurisée&nbsp;» ou signale un certificat expiré.</p>
+              <p class="service-problem">Le navigateur affiche «&nbsp;connexion non sécurisée&nbsp;», signale un certificat expiré, ou le site tourne en boucle («&nbsp;trop de redirections&nbsp;») depuis le passage en HTTPS.</p>
               <div class="service-detail">
                 <div>
                   <h4>Ce que nous pouvons faire</h4>
@@ -130,6 +152,12 @@ nav: prestations
                     <li>Accompagner le renouvellement ou la configuration</li>
                   </ul>
                 </div>
+              </div>
+              <div class="service-reading">
+                <h4>Pour comprendre avant de nous écrire</h4>
+                <ul>
+                  <li><a class="link" href="blog/trop-de-redirections-https-nginx-apache/">«&nbsp;Trop de redirections&nbsp;» après le passage en HTTPS&nbsp;: d'où vient la boucle</a></li>
+                </ul>
               </div>
               <a class="link service-cta" href="contact.html?sujet=https">Décrire un problème de certificat</a>
             </div>
@@ -163,7 +191,7 @@ nav: prestations
             <svg class="service-glyph" aria-hidden="true"><use href="#g-configuration"/></svg>
             <div class="service-body">
               <h3>Configuration et fichiers</h3>
-              <p class="service-problem">Un accès FTP qui refuse la connexion, un fichier de configuration à modifier, une base de données injoignable.</p>
+              <p class="service-problem">Un accès FTP qui refuse la connexion, des fichiers envoyés qui ne changent rien au site, un fichier de configuration à modifier, une base de données injoignable.</p>
               <div class="service-detail">
                 <div>
                   <h4>Ce que nous pouvons faire</h4>
@@ -174,6 +202,12 @@ nav: prestations
                     <li>Vérifier permissions et chemins de fichiers, selon le contexte</li>
                   </ul>
                 </div>
+              </div>
+              <div class="service-reading">
+                <h4>Pour comprendre avant de nous écrire</h4>
+                <ul>
+                  <li><a class="link" href="blog/fichiers-envoyes-ftp-site-pas-change/">Fichiers envoyés en FTP mais site inchangé&nbsp;: d'où vient le problème&nbsp;?</a></li>
+                </ul>
               </div>
               <a class="link service-cta" href="contact.html?sujet=configuration">Décrire un problème de configuration</a>
             </div>
