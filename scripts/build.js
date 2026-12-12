@@ -134,6 +134,33 @@ function renderSeries(series, prefix) {
           </nav>`;
 }
 
+// « À lire aussi » : d'abord les articles de la même prestation ou qui partagent une étiquette,
+// puis ceux de la même catégorie ; à score égal, l'ordre du blog (le plus récent d'abord).
+function relatedScore(post, other) {
+  let score = 0;
+  const hasService = (item) => item.service_url !== "prestations.html";
+  if (hasService(post) && other.service_url === post.service_url) score += 3;
+  // Même famille : un article d'assistance (lié à une prestation) appelle un autre article d'assistance.
+  if (hasService(post) === hasService(other)) score += 2;
+  score += other.tags.filter((tag) => post.tags.includes(tag)).length * 2;
+  if (other.category === post.category) score += 1;
+  return score;
+}
+
+function relatedPosts(post, others, exclude = new Set()) {
+  return others
+    .filter((other) => other.slug !== post.slug && !exclude.has(other.slug))
+    .map((other, index) => ({ other, index, score: relatedScore(post, other) }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, 2)
+    .map(({ other }) => other);
+}
+
+function renderAuthor(post, prefix) {
+  if (!post.author) return "";
+  return ` · <span>${escapeHtml(post.author.role)}&nbsp;: <a href="${prefix}a-propos.html">${escapeHtml(post.author.name)}</a></span>`;
+}
+
 function renderArticle(post, others) {
   const prefix = "../../";
   const output = `blog/${post.slug}/index.html`;
@@ -144,13 +171,15 @@ function renderArticle(post, others) {
   const series = seriesNeighbours(post, others);
   // « À lire aussi » ne répète pas les articles déjà proposés par l'encart de série.
   const inSeries = new Set([series?.previous?.slug, series?.next?.slug].filter(Boolean));
-  const related = others.filter((other) => other.slug !== post.slug && !inSeries.has(other.slug)).slice(0, 2);
+  const related = relatedPosts(post, others, inSeries);
   const updated = post.updated && post.updated !== post.date
     ? ` · <span>Mis à jour le <time datetime="${post.updated}">${formatDateFr(post.updated)}</time></span>` : "";
+  const organisation = { "@id": `${SITE.baseUrl}/#organisation`, "@type": "Organization", name: SITE.name, url: absoluteUrl("index.html") };
+  const person = post.author ? { "@type": "Person", name: post.author.name, url: absoluteUrl("a-propos.html"), worksFor: { "@id": `${SITE.baseUrl}/#organisation` } } : null;
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "BlogPosting", headline: post.title, description: post.meta_description, datePublished: post.date, dateModified: post.updated || post.date, inLanguage: "fr-FR", mainEntityOfPage: absoluteUrl(output), author: { "@id": `${SITE.baseUrl}/#organisation`, "@type": "Organization", name: SITE.name, url: absoluteUrl("index.html") }, publisher: { "@id": `${SITE.baseUrl}/#organisation`, "@type": "Organization", name: SITE.name } },
+      { "@type": "BlogPosting", headline: post.title, description: post.meta_description, datePublished: post.date, dateModified: post.updated || post.date, inLanguage: "fr-FR", mainEntityOfPage: absoluteUrl(output), author: post.author?.role === "Rédaction" ? person : organisation, ...(post.author?.role === "Relecture technique" ? { contributor: person } : {}), publisher: { "@id": `${SITE.baseUrl}/#organisation`, "@type": "Organization", name: SITE.name } },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Accueil", item: absoluteUrl("index.html") },
         { "@type": "ListItem", position: 2, name: "Blog", item: absoluteUrl("blog.html") },
@@ -162,7 +191,7 @@ function renderArticle(post, others) {
       <header class="article-header">
         <div class="container article-narrow">
           <nav class="breadcrumbs" aria-label="Fil d'Ariane"><a href="${prefix}">Accueil</a><span aria-hidden="true">/</span><a href="${prefix}blog.html">Blog</a></nav>
-          <p class="post-meta"><span class="post-kind post-kind-${post.category === "Actualité" ? "news" : "guide"}">${escapeHtml(post.category)}</span><span>Publié le <time datetime="${post.date}">${formatDateFr(post.date)}</time></span>${updated} · <span>${escapeHtml(post.reading_time)}</span></p>
+          <p class="post-meta"><span class="post-kind post-kind-${post.category === "Actualité" ? "news" : "guide"}">${escapeHtml(post.category)}</span><span>Publié le <time datetime="${post.date}">${formatDateFr(post.date)}</time></span>${updated}${renderAuthor(post, prefix)} · <span>${escapeHtml(post.reading_time)}</span></p>
           <h1>${escapeHtml(post.title)}</h1>
         </div>
       </header>
@@ -184,7 +213,7 @@ ${content}
       ${related.length ? `<section class="section section-tight" aria-labelledby="related-title"><div class="container"><h2 id="related-title" class="h-small">À lire aussi</h2><ul class="post-list">${related.map((other) => postCard(other, prefix)).join("")}</ul></div></section>` : ""}
     </article>`;
   return renderPage({
-    meta: { title: `${post.title} · PPR-Solution`, description: post.meta_description, output, nav: "blog", type: "article", published: post.date, updated: post.updated, schema },
+    meta: { title: post.seo_title || `${post.title} · PPR-Solution`, description: post.meta_description, output, nav: "blog", type: "article", published: post.date, updated: post.updated, schema },
     body, prefix
   });
 }

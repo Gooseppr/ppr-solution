@@ -158,3 +158,22 @@ test("série facturation électronique : précédent et suivant dans l'ordre de 
   // Hors série : pas d'encart.
   assert.doesNotMatch(html("site-page-blanche"), /class="article-series"/);
 });
+
+test("articles : title court, À lire aussi sur le même sujet, pas de renvoi vers un article à venir", () => {
+  const { loadPosts } = require("../scripts/blog-markdown");
+  const posts = loadPosts(ROOT, (post) => post).map(({ post }) => post);
+  const bySlug = new Map(posts.map((post) => [post.slug, post]));
+  for (const post of posts) {
+    const html = outputs.get(`blog/${post.slug}/index.html`);
+    const title = html.match(/<title>([^<]+)<\/title>/)[1].replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+    assert.ok(title.length <= 75, `${post.slug} : title de ${title.length} caractères`);
+    assert.doesNotMatch(post.content_html, /prochain article/i, `${post.slug} : renvoi vers un article à venir`);
+    const related = html.split('id="related-title"')[1] || "";
+    for (const [, slug] of related.matchAll(/href="\.\.\/\.\.\/blog\/([^/]+)\//g)) {
+      const other = bySlug.get(slug);
+      const hasService = (item) => item.service_url !== "prestations.html";
+      const shares = other.tags.some((tag) => post.tags.includes(tag)) || hasService(post) === hasService(other);
+      assert.ok(shares, `${post.slug} : « À lire aussi » propose ${slug}, sans sujet commun`);
+    }
+  }
+});

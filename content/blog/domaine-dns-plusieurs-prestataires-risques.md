@@ -1,5 +1,6 @@
 ---
 title: "Domaine chez l'un, DNS chez l'autre : les erreurs qui coupent un site ou des emails"
+seo_title: "Domaine et DNS chez plusieurs prestataires : les risques"
 slug: "domaine-dns-plusieurs-prestataires-risques"
 description: "Votre domaine, vos DNS, votre site et vos emails sont gérés par des prestataires différents ? C'est courant, mais ces dépendances expliquent beaucoup de pannes. Les situations à risque, et comment garder la main."
 meta_description: "Domaine, DNS, hébergement et emails chez plusieurs prestataires : « j'ai modifié mes DNS mais rien ne change », emails perdus après une migration, sous-domaine ou zone supprimés. Les risques et comment les éviter."

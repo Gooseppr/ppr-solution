@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tlTtfpdsMQSdcfX3DLM1fgx/y++BLw+48vFj+5cTJa0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Failles critiques de PHP (octobre 2026) : votre site est-il concerné ? · PPR-Solution</title>
+  <title>Failles PHP2Shell (octobre 2026) : votre site est-il concerné ?</title>
   <meta name="description" content="CVE-2026-109618 et CVE-2026-109619 (PHP2Shell) : failles critiques de PHP exploitées, versions corrigées 8.2.35 à 8.5.12, situation des versions 7.4, 8.0 et 8.1, et vérifications à faire.">
   <link rel="canonical" href="https://ppr-solution.fr/blog/failles-php-octobre-2026-php2shell/">
   <meta name="theme-color" content="#F8F7F3">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PPR-Solution">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Failles critiques de PHP (octobre 2026) : votre site est-il concerné ? · PPR-Solution">
+  <meta property="og:title" content="Failles PHP2Shell (octobre 2026) : votre site est-il concerné ?">
   <meta property="og:description" content="CVE-2026-109618 et CVE-2026-109619 (PHP2Shell) : failles critiques de PHP exploitées, versions corrigées 8.2.35 à 8.5.12, situation des versions 7.4, 8.0 et 8.1, et vérifications à faire.">
   <meta property="og:url" content="https://ppr-solution.fr/blog/failles-php-octobre-2026-php2shell/">
   <meta property="og:image" content="https://ppr-solution.fr/assets/img/og-default.png">
@@ -196,7 +196,7 @@
 <li><strong>Trouver votre version de PHP.</strong> Elle est indiquée dans l'espace client de votre hébergeur, dans une rubrique « PHP », « Configuration PHP » ou « Version PHP ». Notez le numéro complet si possible (par exemple 8.3.36, et pas seulement 8.3).</li>
 <li><strong>Vérifier qui entretient votre serveur.</strong> Dans la grande majorité des cas, votre site est sur un hébergement mutualisé.</li>
 <li><strong>Si vous êtes sur un hébergement mutualisé</strong>, consultez les annonces de votre hébergeur ou écrivez-lui pour lui demander si les versions corrigées sont installées.</li>
-<li><strong>Si votre site utilise PHP 8.1 ou plus ancien</strong>, demandez à votre hébergeur comment il traite ces failles et prévoyez de passer à une version maintenue. Plus la version est ancienne, plus ce passage demande de vérifications.</li>
+<li><strong>Si votre site utilise PHP 8.1 ou plus ancien</strong>, demandez à votre hébergeur comment il traite ces failles et prévoyez de passer à une version maintenue. Plus la version est ancienne, plus ce passage demande de vérifications : voyez <a href="../../blog/hebergeur-demande-mise-a-jour-php/">que faire quand votre hébergeur demande de mettre à jour PHP</a> et <a href="../../blog/passer-de-php-5-6-ou-7-4-a-php-8/">comment passer de PHP 5.6 ou 7.4 à PHP 8</a>.</li>
 </ol>
 <aside class="note note-definition"><strong>Définition — hébergement mutualisé</strong><p>Une formule où votre site partage un serveur avec d'autres sites. L'hébergeur s'occupe du serveur et de ses mises à jour ; vous ne gérez que votre site.</p>
 </aside>
@@ -236,15 +236,15 @@
         </div>
       </div>
       <section class="section section-tight" aria-labelledby="related-title"><div class="container"><h2 id="related-title" class="h-small">À lire aussi</h2><ul class="post-list"><li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-12-04">4 décembre 2026</time></p>
-          <h3><a href="../../blog/norme-en-16931-facture-electronique/">Norme EN 16931 : les règles derrière la facture électronique, expliquées simplement</a></h3>
-          <p>La norme européenne EN 16931 décrit ce que contient une facture électronique et les règles que ses informations doivent respecter, quel que soit le format du fichier. Ce qu&#39;elle contient, comment elle se traduit en UBL ou CII, et ce qu&#39;une validation garantit vraiment.</p>
-          <p class="post-reading">9 min de lecture</p>
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-02">2 novembre 2026</time></p>
+          <h3><a href="../../blog/hebergeur-protege-anciennes-versions-php/">Ancienne version de PHP : votre hébergeur peut-il encore protéger votre site ?</a></h3>
+          <p>Certains hébergeurs continuent de corriger les failles de PHP 5.6 ou 7.4 alors que le projet PHP ne le fait plus. Comment c&#39;est possible, ce que cela couvre vraiment, et les questions à leur poser.</p>
+          <p class="post-reading">4 min de lecture</p>
         </li><li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-21">21 novembre 2026</time></p>
-          <h3><a href="../../blog/facture-electronique-rejetee/">Facture électronique rejetée : comprendre le message et trouver la cause</a></h3>
-          <p>Votre facture électronique a été rejetée ? Un rejet n&#39;est pas un refus du client : il signale un problème technique à corriger. Comment situer l&#39;étape qui bloque, lire le message, corriger sans créer de doublon et garder les bonnes traces.</p>
-          <p class="post-reading">8 min de lecture</p>
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-02">2 novembre 2026</time></p>
+          <h3><a href="../../blog/passer-de-php-5-6-ou-7-4-a-php-8/">Passer de PHP 5.6 ou 7.4 à PHP 8 : comment s&#39;y prendre sans casser son site</a></h3>
+          <p>Votre site tourne encore en PHP 5.6 ou 7.4 ? Ce qui risque de casser en passant à PHP 8, dans quel ordre procéder, et comment mettre le site en maintenance le temps de l&#39;opération.</p>
+          <p class="post-reading">6 min de lecture</p>
         </li></ul></div></section>
     </article>
   </main>

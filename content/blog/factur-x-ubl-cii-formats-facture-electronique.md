@@ -1,5 +1,6 @@
 ---
 title: "Factur-X, UBL et CII : comprendre les trois formats de la facture électronique"
+seo_title: "Factur-X, UBL, CII : les 3 formats de facture électronique"
 slug: "factur-x-ubl-cii-formats-facture-electronique"
 description: "Une même facture peut s'écrire en UBL, en CII ou en Factur-X. Ce qui distingue ces trois formats, comment reconnaître un fichier, et pourquoi passer de l'un à l'autre n'est pas un simple changement de nom."
 meta_description: "Factur-X, UBL, CII : les trois formats de la facture électronique expliqués simplement, avec la même facture dans chaque format. Reconnaître un fichier, convertir, choisir."
@@ -58,7 +59,7 @@ Si ces formats peuvent porter la même facture, c'est qu'ils s'appuient sur une 
 >
 > La norme européenne qui décrit le contenu d'une facture électronique (vendeur, acheteur, montants, TVA…) et les règles que ces informations doivent respecter, indépendamment du format de fichier utilisé.
 
-La norme donne à chaque information un identifiant : le numéro de facture est le terme métier BT-1, le montant toutes taxes comprises le BT-112. UBL et CII disent ensuite chacun, à leur façon, dans quelle balise ranger ce BT-1 ou ce BT-112. Un prochain article de la série détaillera ce modèle et ses règles.
+La norme donne à chaque information un identifiant : le numéro de facture est le terme métier BT-1, le montant toutes taxes comprises le BT-112. UBL et CII disent ensuite chacun, à leur façon, dans quelle balise ranger ce BT-1 ou ce BT-112. Ce modèle et ses règles sont détaillés dans [Norme EN 16931 : les règles derrière la facture électronique](blog/norme-en-16931-facture-electronique/).
 
 ### Les profils
 

@@ -35,10 +35,16 @@ contact:                         # facultatif : bouton d'action contextuel
   label: "Faire vérifier ma version PHP"
   context: "Phrase d'accompagnement au-dessus du bouton."
   sujet: "php"                   # hebergement, php, dns, https, migration, configuration, autre
+seo_title: "Titre court pour les résultats de recherche"  # facultatif, 70 caractères max ; remplace la balise <title>, le H1 reste `title`
+author:                          # facultatif : uniquement avec des informations confirmées
+  name: "Prénom Nom"
+  role: "Rédaction"              # "Rédaction" ou "Relecture technique" ; lien automatique vers a-propos.html
 ---
 ```
 
 Tout champ inconnu fait échouer le build (pour détecter les fautes de frappe).
+
+Le bloc « À lire aussi » est choisi automatiquement : d'abord les articles de la même prestation ou qui partagent une étiquette, puis ceux de la même famille (assistance web ou contenu sans prestation), puis les plus récents. Des `tags` précis améliorent donc les suggestions.
 
 ## Corps de l'article
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tlTtfpdsMQSdcfX3DLM1fgx/y++BLw+48vFj+5cTJa0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Facture électronique rejetée : comprendre le message et trouver la cause · PPR-Solution</title>
+  <title>Facture électronique rejetée : comprendre et corriger</title>
   <meta name="description" content="Facture électronique rejetée par la plateforme : différence entre rejet et refus, causes fréquentes, lecture du message, correction sans doublon. Méthode simple.">
   <link rel="canonical" href="https://ppr-solution.fr/blog/facture-electronique-rejetee/">
   <meta name="theme-color" content="#F8F7F3">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PPR-Solution">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Facture électronique rejetée : comprendre le message et trouver la cause · PPR-Solution">
+  <meta property="og:title" content="Facture électronique rejetée : comprendre et corriger">
   <meta property="og:description" content="Facture électronique rejetée par la plateforme : différence entre rejet et refus, causes fréquentes, lecture du message, correction sans doublon. Méthode simple.">
   <meta property="og:url" content="https://ppr-solution.fr/blog/facture-electronique-rejetee/">
   <meta property="og:image" content="https://ppr-solution.fr/assets/img/og-default.png">
@@ -193,7 +193,7 @@
 <h3 id="les-regles-de-gestion-sont-elles-respectees">Les règles de gestion sont-elles respectées ?</h3>
 <aside class="note note-definition"><strong>Définition — règle de gestion</strong><p>Une règle que doivent respecter les informations d'une facture, quel que soit son format : une information obligatoire présente, un code autorisé, des montants qui tombent juste.</p>
 </aside>
-<p>C'est le contrôle le plus instructif, car un fichier peut être parfaitement lisible et bien construit, et pourtant faux. Les règles viennent de la norme européenne EN 16931, complétée par des règles propres à la France. Un prochain article de la série les présentera en détail.</p>
+<p>C'est le contrôle le plus instructif, car un fichier peut être parfaitement lisible et bien construit, et pourtant faux. Les règles viennent de la norme européenne EN 16931, complétée par des règles propres à la France. Elles sont présentées en détail dans <a href="../../blog/norme-en-16931-facture-electronique/">Norme EN 16931 : les règles derrière la facture électronique</a>.</p>
 <div class="note"><strong>Exemple</strong><p>La facture fictive d'Atelier Martin porte sur 1 000 € hors taxes et 200 € de TVA. Le total toutes taxes comprises attendu est donc 1 200 €. Si le logiciel inscrit 1 250 € dans le fichier, celui-ci reste lisible et bien structuré, mais il échoue à la règle de cohérence des totaux : le total toutes taxes comprises doit être égal au total hors taxes augmenté de la TVA.</p>
 </div>
 <p>Au-delà de ces contrôles du fichier, la plateforme vérifie aussi qu'elle peut <strong>acheminer</strong> la facture : le client doit être identifiable dans l'annuaire, avec la plateforme qu'il a choisie.</p>

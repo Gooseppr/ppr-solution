@@ -1,5 +1,6 @@
 ---
 title: "Facture électronique rejetée : comprendre le message et trouver la cause"
+seo_title: "Facture électronique rejetée : comprendre et corriger"
 slug: "facture-electronique-rejetee"
 description: "Votre facture électronique a été rejetée ? Un rejet n'est pas un refus du client : il signale un problème technique à corriger. Comment situer l'étape qui bloque, lire le message, corriger sans créer de doublon et garder les bonnes traces."
 meta_description: "Facture électronique rejetée par la plateforme : différence entre rejet et refus, causes fréquentes, lecture du message, correction sans doublon. Méthode simple."
@@ -70,7 +71,7 @@ Chaque format (UBL, CII, Factur-X) a une structure officielle : quelles balises 
 >
 > Une règle que doivent respecter les informations d'une facture, quel que soit son format : une information obligatoire présente, un code autorisé, des montants qui tombent juste.
 
-C'est le contrôle le plus instructif, car un fichier peut être parfaitement lisible et bien construit, et pourtant faux. Les règles viennent de la norme européenne EN 16931, complétée par des règles propres à la France. Un prochain article de la série les présentera en détail.
+C'est le contrôle le plus instructif, car un fichier peut être parfaitement lisible et bien construit, et pourtant faux. Les règles viennent de la norme européenne EN 16931, complétée par des règles propres à la France. Elles sont présentées en détail dans [Norme EN 16931 : les règles derrière la facture électronique](blog/norme-en-16931-facture-electronique/).
 
 > **Exemple**
 >

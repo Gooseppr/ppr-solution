@@ -68,7 +68,9 @@ Chaque nouvelle version de PHP retire ou modifie certaines instructions. Un thè
 
 > **Définition : extension (ou plugin)**
 >
-> Un module ajouté à un site WordPress, PrestaShop ou autre pour lui donner une fonction supplémentaire : formulaire, boutique, galerie… Chaque extension est écrite par un auteur différent et n'est pas toujours mise à jour. Plus l'écart entre deux versions est grand, plus le risque augmente : passer de PHP 8.2 à 8.4 est en général plus simple que de passer de PHP 5.6 à 8.4.
+> Un module ajouté à un site WordPress, PrestaShop ou autre pour lui donner une fonction supplémentaire : formulaire, boutique, galerie… Chaque extension est écrite par un auteur différent et n'est pas toujours mise à jour.
+
+Plus l'écart entre deux versions est grand, plus le risque augmente : passer de PHP 8.2 à 8.4 est en général plus simple que de passer de PHP 5.6 à 8.4.
 
 ## Les étapes d'une mise à jour réussie
 

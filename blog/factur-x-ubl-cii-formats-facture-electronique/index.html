@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tlTtfpdsMQSdcfX3DLM1fgx/y++BLw+48vFj+5cTJa0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Factur-X, UBL et CII : comprendre les trois formats de la facture électronique · PPR-Solution</title>
+  <title>Factur-X, UBL, CII : les 3 formats de facture électronique</title>
   <meta name="description" content="Factur-X, UBL, CII : les trois formats de la facture électronique expliqués simplement, avec la même facture dans chaque format. Reconnaître un fichier, convertir, choisir.">
   <link rel="canonical" href="https://ppr-solution.fr/blog/factur-x-ubl-cii-formats-facture-electronique/">
   <meta name="theme-color" content="#F8F7F3">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PPR-Solution">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Factur-X, UBL et CII : comprendre les trois formats de la facture électronique · PPR-Solution">
+  <meta property="og:title" content="Factur-X, UBL, CII : les 3 formats de facture électronique">
   <meta property="og:description" content="Factur-X, UBL, CII : les trois formats de la facture électronique expliqués simplement, avec la même facture dans chaque format. Reconnaître un fichier, convertir, choisir.">
   <meta property="og:url" content="https://ppr-solution.fr/blog/factur-x-ubl-cii-formats-facture-electronique/">
   <meta property="og:image" content="https://ppr-solution.fr/assets/img/og-default.png">
@@ -168,7 +168,7 @@
 <p>Si ces formats peuvent porter la même facture, c'est qu'ils s'appuient sur une même liste européenne des informations d'une facture et de leurs règles.</p>
 <aside class="note note-definition"><strong>Définition — norme EN 16931</strong><p>La norme européenne qui décrit le contenu d'une facture électronique (vendeur, acheteur, montants, TVA…) et les règles que ces informations doivent respecter, indépendamment du format de fichier utilisé.</p>
 </aside>
-<p>La norme donne à chaque information un identifiant : le numéro de facture est le terme métier BT-1, le montant toutes taxes comprises le BT-112. UBL et CII disent ensuite chacun, à leur façon, dans quelle balise ranger ce BT-1 ou ce BT-112. Un prochain article de la série détaillera ce modèle et ses règles.</p>
+<p>La norme donne à chaque information un identifiant : le numéro de facture est le terme métier BT-1, le montant toutes taxes comprises le BT-112. UBL et CII disent ensuite chacun, à leur façon, dans quelle balise ranger ce BT-1 ou ce BT-112. Ce modèle et ses règles sont détaillés dans <a href="../../blog/norme-en-16931-facture-electronique/">Norme EN 16931 : les règles derrière la facture électronique</a>.</p>
 <h3 id="les-profils">Les profils</h3>
 <aside class="note note-definition"><strong>Définition — profil</strong><p>Une variante d'un format qui fixe la quantité d'informations attendues : certains profils se limitent à l'essentiel, d'autres contiennent le détail de chaque ligne de la facture.</p>
 </aside>
@@ -264,15 +264,15 @@
         </div>
       </div>
       <section class="section section-tight" aria-labelledby="related-title"><div class="container"><h2 id="related-title" class="h-small">À lire aussi</h2><ul class="post-list"><li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-12-04">4 décembre 2026</time></p>
-          <h3><a href="../../blog/norme-en-16931-facture-electronique/">Norme EN 16931 : les règles derrière la facture électronique, expliquées simplement</a></h3>
-          <p>La norme européenne EN 16931 décrit ce que contient une facture électronique et les règles que ses informations doivent respecter, quel que soit le format du fichier. Ce qu&#39;elle contient, comment elle se traduit en UBL ou CII, et ce qu&#39;une validation garantit vraiment.</p>
-          <p class="post-reading">9 min de lecture</p>
-        </li><li class="post-card">
           <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-21">21 novembre 2026</time></p>
           <h3><a href="../../blog/logiciel-facturation-format-incompatible/">Votre logiciel de facturation ne produit pas le bon format : faut-il le changer ?</a></h3>
           <p>Votre logiciel de facturation ou votre logiciel métier ne sait pas produire de facture électronique ? Avant d&#39;en changer, vérifiez ce qu&#39;il sait déjà faire : mise à jour, export, transformation. Et ce qu&#39;une transformation ne peut pas inventer.</p>
           <p class="post-reading">7 min de lecture</p>
+        </li><li class="post-card">
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-12-04">4 décembre 2026</time></p>
+          <h3><a href="../../blog/norme-en-16931-facture-electronique/">Norme EN 16931 : les règles derrière la facture électronique, expliquées simplement</a></h3>
+          <p>La norme européenne EN 16931 décrit ce que contient une facture électronique et les règles que ses informations doivent respecter, quel que soit le format du fichier. Ce qu&#39;elle contient, comment elle se traduit en UBL ou CII, et ce qu&#39;une validation garantit vraiment.</p>
+          <p class="post-reading">9 min de lecture</p>
         </li></ul></div></section>
     </article>
   </main>
