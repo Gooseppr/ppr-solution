@@ -661,7 +661,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--ivory
 /* 13 PIED DE PAGE */
 .site-footer { padding: var(--s-12) 0 var(--s-10); border-top: var(--border); font-size: var(--text-sm); color: var(--ink-soft); }
 .footer-grid { display: grid; gap: var(--s-8); }
-@media (min-width: 760px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+@media (min-width: 760px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
 .site-footer h2 { font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0; margin-bottom: var(--s-3); }
 .footer-links { display: grid; gap: var(--s-2); list-style: none; }
 .footer-links a { text-decoration: none; }
