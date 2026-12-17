@@ -105,6 +105,10 @@ Valeur attendue = 1200.00 | Le montant qui respecterait la règle : 1 000 € ho
 
 Ce message est reconstitué pour l'exemple : il ne reproduit pas le message d'une plateforme réelle. Lu ainsi, il oriente directement vers la cause : le calcul du total dans le logiciel, ou une saisie erronée.
 
+> **Note**
+>
+> Pour comparer le message à ce que contient réellement le fichier, vous pouvez ouvrir la facture dans notre [lecteur de factures électroniques](https://facture.ppr-solution.fr/), gratuit et sans envoi du fichier. Il affiche les informations présentes, comme les montants, le vendeur et l'acheteur, et signale celles qui sont absentes. Il n'applique pas les règles de contrôle de la plateforme : il ne dit pas pourquoi la facture a été rejetée.
+
 ## Corriger sans créer de doublon
 
 **Corrigez à la source.** Si l'erreur vient de vos données (fiche client, montant, mention manquante), corrigez-la dans votre logiciel et produisez à nouveau la facture. Modifier le fichier à la main pour le faire passer est risqué : une valeur peut en contredire une autre, et le logiciel garderait sa version erronée.

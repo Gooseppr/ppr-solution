@@ -20,6 +20,7 @@ const SUJETS = {
   https: 'HTTPS / certificat',
   migration: 'Migration',
   configuration: 'Configuration technique',
+  facturation: 'Facturation électronique / XML',
   autre: 'Autre / Je ne sais pas'
 };
 

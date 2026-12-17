@@ -121,6 +121,10 @@ Vous avez reçu ou exporté un fichier de facture et vous ne savez pas de quel f
 
 Ce repérage indique le format, pas le profil ni la conformité du fichier : un fichier peut être au bon format et contenir une erreur.
 
+> **Note**
+>
+> Vous avez déjà un fichier Factur-X, UBL ou CII ? Vous pouvez l'ouvrir dans notre [lecteur de factures électroniques](https://facture.ppr-solution.fr/), gratuit : il indique le format et le profil déclaré, et affiche les informations que contient le fichier. La facture est lue dans votre navigateur et n'est envoyée à aucun serveur. Le lecteur ne contrôle pas la conformité de la facture.
+
 ## Peut-on convertir d'un format à l'autre ?
 
 Oui, c'est même fréquent : beaucoup de logiciels et de plateformes savent lire un format et en produire un autre. Mais une conversion n'est pas un changement de nom de fichier. Elle repose sur une **table de correspondance** (on parle de « mapping ») qui indique, pour chaque information, où la prendre dans le format de départ et où la ranger dans le format d'arrivée, en respectant ses règles d'écriture.
