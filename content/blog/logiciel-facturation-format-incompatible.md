@@ -117,6 +117,8 @@ Une facture produite par transformation passe par les mêmes contrôles qu'une a
 - comparer chaque fichier obtenu à la facture d'origine, montant par montant ;
 - faire un premier envoi réel par la plateforme et suivre son statut.
 
+Pour la comparaison, notre [lecteur de factures électroniques](https://facture.ppr-solution.fr/), gratuit, affiche les informations d'un fichier produit (vendeur, acheteur, dates, totaux, TVA) et signale celles qui manquent, sans envoyer le fichier. Il ne vérifie pas que le fichier respecte les règles.
+
 Les erreurs les plus fréquentes et la façon de lire un message de rejet sont détaillées dans [Facture électronique rejetée : comprendre le message et trouver la cause](blog/facture-electronique-rejetee/).
 
 ## Coûts et maintenance

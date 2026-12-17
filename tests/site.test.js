@@ -91,7 +91,7 @@ test("le formulaire de contact garde ses champs obligatoires et son piège à ro
     assert.match(html, new RegExp(`name="${name}"`), name);
   }
   assert.strictEqual((html.match(/\srequired[\s>]/g) || []).length, 3);
-  for (const sujet of ["hebergement", "php", "dns", "https", "migration", "configuration", "autre"]) {
+  for (const sujet of ["hebergement", "php", "dns", "https", "migration", "configuration", "facturation", "autre"]) {
     assert.match(html, new RegExp(`value="${sujet}"`), sujet);
   }
 });
