@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-labelledby="t d" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">La boucle de redirection HTTPS entre Nginx et Apache</title><desc id="d">Le visiteur arrive en HTTPS sur Nginx, qui possède le certificat. Nginx transmet la demande à Apache en HTTP, à l'intérieur du serveur. La règle du fichier .htaccess d'Apache voit une visite en HTTP et renvoie le visiteur vers l'adresse en HTTPS. Le navigateur revient en HTTPS sur Nginx, et tout recommence jusqu'au message ERR_TOO_MANY_REDIRECTS.</desc>
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#EFEDE6" stroke-width="1"/></pattern>
+<marker id="a" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#171717"/></marker>
+<marker id="ag" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#1E6B45"/></marker>
+<marker id="aw" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#8A5A00"/></marker>
+</defs>
+<rect width="720" height="380" rx="24" fill="#F8F7F3"/>
+<rect x="10" y="10" width="700" height="360" rx="16" fill="url(#grid)"/>
+<text x="28" y="42" font-size="11.5" fill="#B8391F" font-family="IBM Plex Mono, Menlo, Consolas, monospace">&lt;boucle-https&gt;</text>
+<text x="28" y="68" font-size="19" fill="#171717" font-weight="600">La boucle de redirection : Nginx devant Apache</text>
+<text x="28" y="88" font-size="12.5" fill="#5C5B56">La règle « rediriger vers HTTPS » est appliquée au mauvais étage.</text>
+<rect x="24" y="108" width="200" height="226" rx="18" fill="#fff" fill-opacity="0.7" stroke="#8A8983" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="40" y="132" font-size="12.5" fill="#171717" font-weight="600">Internet</text>
+<text x="40" y="148" font-size="10.5" fill="#5C5B56" font-family="IBM Plex Mono, Menlo, Consolas, monospace">visiteur en HTTPS</text>
+<rect x="240" y="108" width="456" height="226" rx="18" fill="#fff" fill-opacity="0.7" stroke="#8A8983" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="256" y="132" font-size="12.5" fill="#171717" font-weight="600">Votre serveur</text>
+<text x="256" y="148" font-size="10.5" fill="#5C5B56" font-family="IBM Plex Mono, Menlo, Consolas, monospace">Nginx devant Apache</text>
+<rect x="66" y="201" width="60" height="40" rx="8" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+<rect x="72" y="207" width="48" height="28" rx="4" fill="#EFEDE6"/>
+<rect x="78" y="213" width="22" height="4" rx="2" fill="#B7B7B2"/><rect x="78" y="221" width="30" height="4" rx="2" fill="#B7B7B2"/>
+<path d="M62 243H130V245a5 5 0 0 1-5 5H67a5 5 0 0 1-5-5Z" fill="#fff" stroke="#171717" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M88 243v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V243" fill="none" stroke="#171717" stroke-width="1.2"/>
+<text x="96" y="272" font-size="12.5" fill="#171717" font-weight="600" text-anchor="middle">Visiteur</text>
+<text x="96" y="286" font-size="10" fill="#8A5A00" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">ERR_TOO_MANY_REDIRECTS</text>
+<path d="M74 192a24 18 0 1 1 46 0" fill="none" stroke="#8A5A00" stroke-width="1.5" marker-end="url(#aw)"/>
+<rect x="290" y="188.0" width="140" height="76" rx="38.0" fill="#FBE3DC" stroke="#B8391F" stroke-width="1.5"/>
+<text x="360.0" y="222" font-size="13.5" fill="#171717" font-weight="600" text-anchor="middle">Nginx</text>
+<text x="360.0" y="240" font-size="10.5" fill="#5C5B56" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">certificat HTTPS</text>
+<rect x="548" y="198.0" width="132" height="56" rx="12" fill="#F6E7C4" stroke="#8A5A00" stroke-width="1.5"/>
+<rect x="558" y="207.0" width="28" height="16" rx="4" fill="#fff" stroke="#171717" stroke-width="1.1"/>
+<circle cx="580" cy="215.0" r="2.3" fill="#E0A21B"/>
+<rect x="558" y="228.0" width="28" height="16" rx="4" fill="#fff" stroke="#171717" stroke-width="1.1"/>
+<circle cx="580" cy="236.0" r="2.3" fill="#E0A21B"/>
+<text x="596" y="222.0" font-size="12.5" fill="#171717" font-weight="600">Apache</text>
+<text x="596" y="239.0" font-size="10.5" fill="#8A5A00" font-family="IBM Plex Mono, Menlo, Consolas, monospace">.htaccess</text>
+<circle cx="676" cy="202.0" r="8" fill="#E0A21B" stroke="#171717" stroke-width="1.2"/>
+<text x="676" y="206.0" font-size="11" fill="#171717" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">!</text>
+<path d="M128 214H289" fill="none" stroke="#171717" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M431 214H545" fill="none" stroke="#171717" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M548 238H432" fill="none" stroke="#8A5A00" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#aw)"/>
+<path d="M290 238H134" fill="none" stroke="#8A5A00" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#aw)"/>
+<rect x="148.6" y="203" width="70.8" height="22" rx="11" fill="#171717" stroke="#171717" stroke-width="1.2"/>
+<text x="184" y="218" font-size="11" fill="#fff" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">https://</text>
+<rect x="453.9" y="203" width="64.2" height="22" rx="11" fill="#171717" stroke="#171717" stroke-width="1.2"/>
+<text x="486" y="218" font-size="11" fill="#fff" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">http://</text>
+<rect x="440.7" y="227" width="90.6" height="22" rx="11" fill="#8A5A00" stroke="#171717" stroke-width="1.2"/>
+<text x="486" y="242" font-size="11" fill="#fff" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">redirection</text>
+<text x="360" y="288" font-size="11" fill="#5C5B56" text-anchor="middle">reçoit en HTTPS,</text>
+<text x="360" y="303" font-size="11" fill="#5C5B56" text-anchor="middle">transmet en HTTP</text>
+<text x="614" y="276" font-size="11" fill="#8A5A00" text-anchor="middle">« pas en HTTPS ?</text>
+<text x="614" y="291" font-size="11" fill="#8A5A00" text-anchor="middle">alors rediriger »</text>
+<circle cx="184" cy="190" r="9" fill="#fff" stroke="#B8391F" stroke-width="1.3"/>
+<text x="184" y="193.8" font-size="11" fill="#B8391F" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">1</text>
+<circle cx="486" cy="190" r="9" fill="#fff" stroke="#B8391F" stroke-width="1.3"/>
+<text x="486" y="193.8" font-size="11" fill="#B8391F" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">2</text>
+<circle cx="486" cy="262" r="9" fill="#fff" stroke="#B8391F" stroke-width="1.3"/>
+<text x="486" y="265.8" font-size="11" fill="#B8391F" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">3</text>
+<circle cx="140" cy="174" r="9" fill="#fff" stroke="#B8391F" stroke-width="1.3"/>
+<text x="140" y="177.8" font-size="11" fill="#B8391F" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">4</text>
+<text x="28" y="360" font-size="10.5" fill="#5C5B56">Le même mécanisme se produit avec Cloudflare réglé en mode « Flexible ».</text>
+</svg>

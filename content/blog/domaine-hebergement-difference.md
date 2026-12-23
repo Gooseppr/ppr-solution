@@ -43,6 +43,18 @@ Le DNS (pour *Domain Name System*, « système de noms de domaine ») fait le li
 - quel serveur reçoit les emails (enregistrements `MX`) ;
 - des informations de vérification ou de sécurité (enregistrements `TXT`).
 
+Concrètement, avant d'afficher la moindre page, le navigateur doit traduire `votre-site.fr` en adresse de serveur. Il ne consulte pas directement votre prestataire DNS : il passe par un **résolveur**, un service de recherche fourni par votre fournisseur d'accès à Internet, qui remonte l'annuaire à sa place.
+
+:::schema assets/img/blog/resolution-dns.svg
+1. Le navigateur demande l'adresse de `votre-site.fr` au résolveur DNS de votre fournisseur d'accès.
+2. Le résolveur interroge les serveurs racine, puis le registre du `.fr`, qui lui indiquent quel serveur DNS gère votre domaine.
+3. Ce serveur DNS, chez votre prestataire, répond avec l'adresse de l'hébergement : `203.0.113.10`.
+4. Le résolveur transmet la réponse au navigateur et la garde en mémoire pendant une durée fixée dans l'enregistrement.
+5. Le navigateur se connecte à l'hébergement à cette adresse.
+:::
+
+Cette mise en mémoire (le « cache ») évite de refaire tout le trajet à chaque visite. C'est aussi elle qui explique le délai de propagation décrit plus bas.
+
 Une erreur ou un oubli dans ces enregistrements, typiquement lors d'un changement d'hébergeur, suffit à rendre le site ou la messagerie injoignable. Après une modification, la prise en compte n'est pas immédiate partout.
 
 > **Définition : propagation**
@@ -70,3 +82,10 @@ Beaucoup d'hébergeurs proposent les trois services ensemble, mais ce n'est pas 
 > **À retenir**
 >
 > Avant toute intervention, notez où sont gérés votre domaine, votre DNS et votre hébergement, ainsi que les accès correspondants. Cette simple liste fait gagner beaucoup de temps le jour où un problème survient.
+
+## Sources
+
+- [RFC 1034 : concepts et fonctionnement du DNS](https://www.rfc-editor.org/rfc/rfc1034) (IETF).
+- [RFC 1035 : enregistrements et format des messages DNS](https://www.rfc-editor.org/rfc/rfc1035) (IETF).
+- [Les serveurs racine du DNS](https://www.iana.org/domains/root/servers) (IANA).
+- [Afnic](https://www.afnic.fr/), registre des noms de domaine en `.fr`.

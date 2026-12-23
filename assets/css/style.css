@@ -982,4 +982,12 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--ivory
 
 /* 25 ILLUSTRATIONS DANS LES ARTICLES */
 .prose img { width: 100%; max-width: 30rem; height: auto; margin-inline: auto; }
+/* Schémas pédagogiques (:::schema) : SVG inséré dans la page, étapes en texte dessous. */
+.prose .schema { margin-inline: 0; }
+.prose .schema-scroll { overflow-x: auto; border-radius: var(--r-lg, 24px); }
+.prose .schema svg { display: block; width: 100%; min-width: 34rem; height: auto; }
+.prose .schema figcaption { margin-top: var(--s-4); }
+.prose .schema-steps { list-style: none; padding: 0; counter-reset: etape; font-size: 0.98rem; }
+.prose .schema-steps li { counter-increment: etape; position: relative; padding-left: 2.1rem; }
+.prose .schema-steps li::before { content: counter(etape); position: absolute; left: 0; top: 0.15em; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border: 1.5px solid var(--vermilion-ink); border-radius: 50%; color: var(--vermilion-ink); font: 600 0.78rem/1 var(--font-mono); background: var(--white); }
 .prose code { overflow-wrap: anywhere; }

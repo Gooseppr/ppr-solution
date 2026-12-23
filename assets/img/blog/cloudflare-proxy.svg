@@ -43,7 +43,7 @@
 
   <rect x="256" y="262" width="120" height="68" rx="34" fill="#FBE3DC" stroke="#B8391F" stroke-width="1.5"/>
   <text x="316" y="291" font-size="13.5" font-weight="600" fill="#171717" text-anchor="middle">Cloudflare</text>
-  <text x="316" y="309" font-size="11.5" fill="#5C5B56" text-anchor="middle">proxy inverse</text>
+  <text x="316" y="309" font-size="11.5" fill="#5C5B56" text-anchor="middle">reverse proxy</text>
 
   <path d="M316 334V398" stroke="#B8391F" stroke-width="1.5" fill="none" marker-end="url(#av)"/>
   <text x="304" y="364" font-size="11.5" fill="#5C5B56" text-anchor="end">nouvelle connexion</text>

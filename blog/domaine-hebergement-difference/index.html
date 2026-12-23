@@ -131,13 +131,13 @@
       <header class="article-header">
         <div class="container article-narrow">
           <nav class="breadcrumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">/</span><a href="../../blog.html">Blog</a></nav>
-          <p class="post-meta"><a class="post-kind-link" href="../../blog.html?type=formation"><span class="post-kind post-kind-formation">Formation</span></a><span>Publié le <time datetime="2026-10-28">28 octobre 2026</time></span> · <span>Mis à jour le <time datetime="2026-11-02">2 novembre 2026</time></span> · <span>3 min de lecture</span></p>
+          <p class="post-meta"><a class="post-kind-link" href="../../blog.html?type=formation"><span class="post-kind post-kind-formation">Formation</span></a><span>Publié le <time datetime="2026-10-28">28 octobre 2026</time></span> · <span>Mis à jour le <time datetime="2026-11-02">2 novembre 2026</time></span> · <span>4 min de lecture</span></p>
           <h1>Domaine, DNS, hébergement : qui fait quoi pour votre site ?</h1>
           
         </div>
       </header>
       <div class="container article-layout">
-        <aside class="article-aside"><nav class="article-toc" aria-labelledby="toc-title"><p id="toc-title" class="article-toc-title">Dans cet article</p><ol><li><a href="#le-nom-de-domaine-votre-adresse">Le nom de domaine : votre adresse</a></li><li><a href="#le-dns-l-annuaire">Le DNS : l&#39;annuaire</a></li><li><a href="#l-hebergement-la-ou-vit-le-site">L&#39;hébergement : là où vit le site</a></li><li><a href="#trois-prestataires-ou-un-seul">Trois prestataires, ou un seul</a></li></ol></nav></aside>
+        <aside class="article-aside"><nav class="article-toc" aria-labelledby="toc-title"><p id="toc-title" class="article-toc-title">Dans cet article</p><ol><li><a href="#le-nom-de-domaine-votre-adresse">Le nom de domaine : votre adresse</a></li><li><a href="#le-dns-l-annuaire">Le DNS : l&#39;annuaire</a></li><li><a href="#l-hebergement-la-ou-vit-le-site">L&#39;hébergement : là où vit le site</a></li><li><a href="#trois-prestataires-ou-un-seul">Trois prestataires, ou un seul</a></li><li><a href="#sources">Sources</a></li></ol></nav></aside>
         <div class="article-body prose">
 <p class="lead">Quand un site ne s'affiche plus, la première question est souvent : « à qui dois-je m'adresser ? ». Pour y répondre, il faut distinguer trois éléments qui travaillent ensemble mais qui peuvent être gérés par des prestataires différents : le nom de domaine, le DNS et l'hébergement.</p>
 <div class="note note-summary"><strong>En bref</strong><ul>
@@ -159,6 +159,75 @@
 <li>quel serveur reçoit les emails (enregistrements <code>MX</code>) ;</li>
 <li>des informations de vérification ou de sécurité (enregistrements <code>TXT</code>).</li>
 </ul>
+<p>Concrètement, avant d'afficher la moindre page, le navigateur doit traduire <code>votre-site.fr</code> en adresse de serveur. Il ne consulte pas directement votre prestataire DNS : il passe par un <strong>résolveur</strong>, un service de recherche fourni par votre fournisseur d'accès à Internet, qui remonte l'annuaire à sa place.</p>
+<figure class="schema"><div class="schema-scroll"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-labelledby="schema-resolution-dns-t schema-resolution-dns-d" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="schema-resolution-dns-t">La résolution DNS : comment le navigateur trouve votre site</title><desc id="schema-resolution-dns-d">Le navigateur demande l'adresse de votre-site.fr au résolveur DNS de son fournisseur d'accès. Le résolveur interroge les serveurs racine et le registre du .fr, qui lui indiquent le serveur DNS du domaine. Ce serveur DNS répond 203.0.113.10. Le résolveur transmet la réponse au navigateur et la garde en mémoire. Le navigateur se connecte ensuite à l'hébergement, à l'adresse 203.0.113.10.</desc>
+<defs>
+<pattern id="schema-resolution-dns-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#EFEDE6" stroke-width="1"/></pattern>
+<marker id="schema-resolution-dns-a" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#171717"/></marker>
+<marker id="schema-resolution-dns-ag" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#1E6B45"/></marker>
+<marker id="schema-resolution-dns-aw" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#8A5A00"/></marker>
+</defs>
+<rect width="720" height="400" rx="24" fill="#F8F7F3"/>
+<rect x="10" y="10" width="700" height="380" rx="16" fill="url(#schema-resolution-dns-grid)"/>
+<text x="28" y="42" font-size="11.5" fill="#B8391F" font-family="IBM Plex Mono, Menlo, Consolas, monospace">&lt;resolution-dns&gt;</text>
+<text x="28" y="68" font-size="19" fill="#171717" font-weight="600">La résolution DNS : comment le navigateur trouve votre site</text>
+<text x="28" y="88" font-size="12.5" fill="#5C5B56">Avant d'afficher une page, le navigateur doit traduire le nom en adresse.</text>
+<rect x="66" y="171" width="60" height="40" rx="8" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+<rect x="72" y="177" width="48" height="28" rx="4" fill="#EFEDE6"/>
+<rect x="78" y="183" width="22" height="4" rx="2" fill="#B7B7B2"/><rect x="78" y="191" width="30" height="4" rx="2" fill="#B7B7B2"/>
+<path d="M62 213H130V215a5 5 0 0 1-5 5H67a5 5 0 0 1-5-5Z" fill="#fff" stroke="#171717" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M88 213v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V213" fill="none" stroke="#171717" stroke-width="1.2"/>
+<text x="96" y="242" font-size="12.5" fill="#171717" font-weight="600" text-anchor="middle">Navigateur</text>
+<rect x="272" y="158.0" width="140" height="76" rx="38.0" fill="#FBE3DC" stroke="#B8391F" stroke-width="1.5"/>
+<text x="342.0" y="192" font-size="13.5" fill="#171717" font-weight="600" text-anchor="middle">Résolveur DNS</text>
+<text x="342.0" y="210" font-size="10.5" fill="#5C5B56" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">fournisseur d'accès</text>
+<rect x="508" y="122.0" width="180" height="56" rx="12" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+<text x="598.0" y="146" font-size="13" fill="#171717" font-weight="600" text-anchor="middle">Racine et registre .fr</text>
+<text x="598.0" y="164" font-size="10.5" fill="#5C5B56" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">indiquent le bon DNS</text>
+<rect x="508" y="214.0" width="180" height="56" rx="12" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+<text x="598.0" y="238" font-size="13" fill="#171717" font-weight="600" text-anchor="middle">DNS du domaine</text>
+<text x="598.0" y="256" font-size="10.5" fill="#5C5B56" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">répond 203.0.113.10</text>
+<rect x="508" y="302.0" width="180" height="56" rx="12" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+<rect x="518" y="311.0" width="28" height="16" rx="4" fill="#fff" stroke="#171717" stroke-width="1.1"/>
+<circle cx="540" cy="319.0" r="2.3" fill="#1E6B45"/>
+<rect x="518" y="332.0" width="28" height="16" rx="4" fill="#fff" stroke="#171717" stroke-width="1.1"/>
+<circle cx="540" cy="340.0" r="2.3" fill="#1E6B45"/>
+<text x="556" y="326.0" font-size="12.5" fill="#171717" font-weight="600">Hébergement</text>
+<text x="556" y="343.0" font-size="10.5" fill="#5C5B56" font-family="IBM Plex Mono, Menlo, Consolas, monospace">203.0.113.10</text>
+<path d="M128 184H271" fill="none" stroke="#171717" stroke-width="1.5" marker-end="url(#schema-resolution-dns-a)"/>
+<path d="M272 208H140" fill="none" stroke="#1E6B45" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#schema-resolution-dns-ag)"/>
+<rect x="148.1" y="173" width="103.8" height="22" rx="11" fill="#171717" stroke="#171717" stroke-width="1.2"/>
+<text x="200" y="188" font-size="11" fill="#fff" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">votre-site.fr</text>
+<rect x="157.4" y="197" width="97.2" height="22" rx="11" fill="#1E6B45" stroke="#171717" stroke-width="1.2"/>
+<text x="206" y="212" font-size="11" fill="#fff" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">203.0.113.10</text>
+<path d="M412 190C462 190 458 156 505 156" fill="none" stroke="#171717" stroke-width="1.5" marker-end="url(#schema-resolution-dns-a)"/>
+<path d="M508 140C456 140 458 178 411 178" fill="none" stroke="#1E6B45" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#schema-resolution-dns-ag)"/>
+<path d="M412 202C462 202 458 236 505 236" fill="none" stroke="#171717" stroke-width="1.5" marker-end="url(#schema-resolution-dns-a)"/>
+<path d="M508 252C456 252 458 214 411 214" fill="none" stroke="#1E6B45" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#schema-resolution-dns-ag)"/>
+<path d="M96 254V318a12 12 0 0 0 12 12H505" fill="none" stroke="#171717" stroke-width="1.5" marker-end="url(#schema-resolution-dns-a)"/>
+<rect x="211.8" y="319" width="176.4" height="22" rx="11" fill="#171717" stroke="#171717" stroke-width="1.2"/>
+<text x="300" y="334" font-size="11" fill="#fff" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">connexion à 203.0.113.10</text>
+<circle cx="200" cy="160" r="9" fill="#fff" stroke="#B8391F" stroke-width="1.3"/>
+<text x="200" y="163.8" font-size="11" fill="#B8391F" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">1</text>
+<circle cx="460" cy="126" r="9" fill="#fff" stroke="#B8391F" stroke-width="1.3"/>
+<text x="460" y="129.8" font-size="11" fill="#B8391F" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">2</text>
+<circle cx="460" cy="268" r="9" fill="#fff" stroke="#B8391F" stroke-width="1.3"/>
+<text x="460" y="271.8" font-size="11" fill="#B8391F" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">3</text>
+<circle cx="206" cy="232" r="9" fill="#fff" stroke="#B8391F" stroke-width="1.3"/>
+<text x="206" y="235.8" font-size="11" fill="#B8391F" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">4</text>
+<circle cx="300" cy="306" r="9" fill="#fff" stroke="#B8391F" stroke-width="1.3"/>
+<text x="300" y="309.8" font-size="11" fill="#B8391F" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">5</text>
+<text x="28" y="380" font-size="10.5" fill="#5C5B56">Adresses d'exemple réservées à la documentation (RFC 5737).</text>
+</svg></div><figcaption><ol class="schema-steps">
+<li>Le navigateur demande l'adresse de <code>votre-site.fr</code> au résolveur DNS de votre fournisseur d'accès.</li>
+<li>Le résolveur interroge les serveurs racine, puis le registre du <code>.fr</code>, qui lui indiquent quel serveur DNS gère votre domaine.</li>
+<li>Ce serveur DNS, chez votre prestataire, répond avec l'adresse de l'hébergement : <code>203.0.113.10</code>.</li>
+<li>Le résolveur transmet la réponse au navigateur et la garde en mémoire pendant une durée fixée dans l'enregistrement.</li>
+<li>Le navigateur se connecte à l'hébergement à cette adresse.</li>
+</ol>
+</figcaption></figure>
+<p>Cette mise en mémoire (le « cache ») évite de refaire tout le trajet à chaque visite. C'est aussi elle qui explique le délai de propagation décrit plus bas.</p>
 <p>Une erreur ou un oubli dans ces enregistrements, typiquement lors d'un changement d'hébergeur, suffit à rendre le site ou la messagerie injoignable. Après une modification, la prise en compte n'est pas immédiate partout.</p>
 <aside class="note note-definition"><strong>Définition — propagation</strong><p>Le délai pendant lequel les ordinateurs du monde entier mettent à jour leur copie de l'annuaire DNS. Il va de quelques minutes à 48 heures ; pendant ce temps, certains visiteurs voient encore l'ancienne version.</p>
 </aside>
@@ -193,6 +262,13 @@
 </table></div>
 <div class="note"><strong>À retenir</strong><p>Avant toute intervention, notez où sont gérés votre domaine, votre DNS et votre hébergement, ainsi que les accès correspondants. Cette simple liste fait gagner beaucoup de temps le jour où un problème survient.</p>
 </div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1034">RFC 1034 : concepts et fonctionnement du DNS</a> (IETF).</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035 : enregistrements et format des messages DNS</a> (IETF).</li>
+<li><a href="https://www.iana.org/domains/root/servers">Les serveurs racine du DNS</a> (IANA).</li>
+<li><a href="https://www.afnic.fr/">Afnic</a>, registre des noms de domaine en <code>.fr</code>.</li>
+</ul>
 
           <aside class="article-cta" aria-labelledby="article-cta-title">
             <h2 id="article-cta-title">Besoin d'un coup de main&nbsp;?</h2>

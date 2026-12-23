@@ -70,6 +70,15 @@ memory_limit = 256M | Mémoire maximale qu'un script PHP peut utiliser.
 :::
 ```
 
+- Schéma pédagogique : un SVG de `assets/img/blog/` inséré dans la page (il utilise les polices du site), suivi de ses étapes numérotées en texte. Les numéros de la liste reprennent les repères du dessin. Règles de dessin : [`docs/CHARTE-SCHEMAS.md`](docs/CHARTE-SCHEMAS.md).
+
+```markdown
+:::schema assets/img/blog/resolution-dns.svg
+1. Première étape, qui correspond au repère 1 du schéma.
+2. Deuxième étape.
+:::
+```
+
 - Les blocs de code (```` ``` ```` ou indentation de 4 espaces) sont **refusés** par le build : utiliser `:::config` ou du texte.
 - Le HTML brut est désactivé : il s'affiche comme du texte.
 

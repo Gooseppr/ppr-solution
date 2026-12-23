@@ -53,7 +53,7 @@ Supprimer ses cookies, comme le suggère Chrome, règle parfois le problème pou
 
 Certains serveurs utilisent les deux à la fois. Nginx se place à l'entrée : il reçoit les visiteurs, gère le chiffrement HTTPS grâce au certificat, puis transmet chaque demande à Apache, qui fait fonctionner le site (PHP, fichier .htaccess…).
 
-> **Définition : proxy inverse**
+> **Définition : reverse proxy**
 >
 > Un serveur placé devant un autre, qui reçoit les visites à sa place et les lui transmet. Ici, Nginx joue ce rôle devant Apache.
 
@@ -61,10 +61,12 @@ C'est un peu comme un hôtel : la réception (Nginx) accueille les clients et v�
 
 ## Pourquoi la boucle se forme
 
+:::schema assets/img/blog/boucle-redirection-https.svg
 1. Le visiteur arrive en **HTTPS** sur Nginx, qui possède le certificat (souvent un certificat gratuit Let's Encrypt).
 2. Nginx transmet la demande à Apache en **HTTP**, à l'intérieur du serveur : le chiffrement n'est pas utile sur ce trajet interne.
 3. Le fichier .htaccess d'Apache contient une règle classique : « si la visite n'est pas en HTTPS, renvoyer vers l'adresse en HTTPS ». Apache voit une demande en HTTP, il applique la règle.
-4. Le navigateur revient donc en HTTPS sur Nginx… qui transmet à nouveau en HTTP à Apache, qui redirige encore. Et ainsi de suite.
+4. Le navigateur revient donc en HTTPS sur Nginx… qui transmet à nouveau en HTTP à Apache, qui redirige encore. Et ainsi de suite, jusqu'au message ERR_TOO_MANY_REDIRECTS.
+:::
 
 > **Définition : .htaccess**
 >
@@ -115,7 +117,7 @@ RewriteRule ^(.*)$ = https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301] | Renvoie alor
 
 ### Et si le site est un WordPress ?
 
-WordPress peut, lui aussi, rediriger vers HTTPS de son côté. Sa documentation officielle signale le même risque de boucle derrière un proxy inverse et indique comment lui faire lire l'information transmise par Nginx. Si la boucle persiste après avoir corrigé le .htaccess, c'est la piste suivante.
+WordPress peut, lui aussi, rediriger vers HTTPS de son côté. Sa documentation officielle signale le même risque de boucle derrière un reverse proxy et indique comment lui faire lire l'information transmise par Nginx. Si la boucle persiste après avoir corrigé le .htaccess, c'est la piste suivante.
 
 ## Vérifier que c'est réglé
 
@@ -130,7 +132,7 @@ WordPress peut, lui aussi, rediriger vers HTTPS de son côté. Sa documentation 
 ## Sources
 
 - [Cloudflare — ERR_TOO_MANY_REDIRECTS](https://developers.cloudflare.com/ssl/troubleshooting/too-many-redirects/)
-- [WordPress — HTTPS et proxy inverse (documentation d'administration)](https://developer.wordpress.org/advanced-administration/security/https/)
+- [WordPress — HTTPS derrière un reverse proxy (documentation d'administration)](https://developer.wordpress.org/advanced-administration/security/https/)
 - [Nginx — module proxy, directive proxy_set_header](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_set_header)
 - [Nginx — variables du module principal ($scheme)](https://nginx.org/en/docs/http/ngx_http_core_module.html#variables)
 - [Apache — documentation de mod_rewrite](https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html)
