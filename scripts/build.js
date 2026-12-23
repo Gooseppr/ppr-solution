@@ -27,6 +27,30 @@ const SERIES = [
   },
 ];
 
+// Trois types d'articles, reconnaissables sur les cartes, dans le filtre du blog et en tête d'article.
+const KINDS = {
+  "Formation": { key: "formation", plural: "Formations", hint: "Comprendre comment fonctionne un site, schémas à l'appui." },
+  "Guide pratique": { key: "guide", plural: "Guides pratiques", hint: "Résoudre un problème précis, étape par étape." },
+  "Actualité": { key: "news", plural: "Actualités", hint: "Un événement daté : faille, réforme, changement d'un prestataire." },
+};
+const kindOf = (post) => KINDS[post.category];
+
+// Parcours de formation : étapes dans l'ordre pédagogique (numérotées, contrairement aux séries).
+// Une étape sans slug publié est affichée « à venir ».
+const PARCOURS = [
+  {
+    title: "Comprendre l'infrastructure d'un site",
+    steps: [
+      { title: "Ce qui se passe quand on visite un site web" },
+      { slug: "domaine-hebergement-difference", title: "Domaine, DNS, hébergement : qui fait quoi" },
+      { title: "Reverse proxy et load balancer" },
+      { title: "Sauvegarde, snapshot et réplication" },
+      { title: "Le RAID : plusieurs disques pour n'en perdre aucun" },
+      { title: "Les VLAN : séparer les réseaux sans tirer de câbles" },
+    ],
+  },
+];
+
 const PAGE_FIELDS = new Set(["title", "description", "output", "nav", "robots", "scripts", "sitemap", "prefix", "schema"]);
 
 function formatDateFr(date) {
@@ -68,9 +92,13 @@ function addHeadingIds(html) {
 
 /* ---------- Composants de blog ---------- */
 
+function kindBadge(post) {
+  return `<span class="post-kind post-kind-${kindOf(post).key}">${escapeHtml(post.category)}</span>`;
+}
+
 function postCard(post, prefix = "") {
-  return `<li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-${post.category === "Actualité" ? "news" : "guide"}">${escapeHtml(post.category)}</span><time datetime="${post.date}">${formatDateFr(post.date)}</time></p>
+  return `<li class="post-card post-card-${kindOf(post).key}" data-kind="${kindOf(post).key}">
+          <p class="post-meta">${kindBadge(post)}<time datetime="${post.date}">${formatDateFr(post.date)}</time></p>
           <h3><a href="${prefix}blog/${post.slug}/">${escapeHtml(post.title)}</a></h3>
           <p>${escapeHtml(post.description)}</p>
           <p class="post-reading">${escapeHtml(post.reading_time)}</p>
@@ -83,17 +111,54 @@ function latestPosts(posts, prefix = "", count = 3) {
       </ul>`;
 }
 
+function parcoursSteps(parcours, posts) {
+  const bySlug = new Map(posts.map((post) => [post.slug, post]));
+  return parcours.steps.map((step, index) => {
+    if (step.slug && !bySlug.has(step.slug)) throw new Error(`Parcours « ${parcours.title} » : article introuvable (${step.slug})`);
+    return { ...step, number: index + 1, post: step.slug ? bySlug.get(step.slug) : null };
+  });
+}
+
+function renderParcoursBlock(parcours, posts) {
+  const steps = parcoursSteps(parcours, posts);
+  const published = steps.filter((step) => step.post).length;
+  return `<section class="parcours" aria-labelledby="parcours-title" data-kind-block="formation">
+          <div class="parcours-head">
+            <p class="tag-eyebrow" aria-hidden="true">parcours</p>
+            <h2 id="parcours-title">${escapeHtml(parcours.title)}</h2>
+            <p>${steps.length} étapes, dans l'ordre, pour comprendre ce qui se passe entre le navigateur d'un visiteur et les serveurs qui font tourner votre site. ${published} sur ${steps.length} disponible${published > 1 ? "s" : ""}.</p>
+          </div>
+          <ol class="parcours-steps">
+            ${steps.map((step) => `<li class="parcours-step${step.post ? "" : " is-planned"}">
+              <span class="parcours-num" aria-hidden="true">${step.number}</span>
+              ${step.post ? `<a href="blog/${step.post.slug}/">${escapeHtml(step.title)}</a><span class="parcours-status">${escapeHtml(step.post.reading_time)}</span>` : `<span class="parcours-title">${escapeHtml(step.title)}</span><span class="parcours-status">à venir</span>`}
+            </li>`).join("\n            ")}
+          </ol>
+        </section>`;
+}
+
 function renderBlogIndex(posts) {
+  const counts = Object.fromEntries(Object.keys(KINDS).map((name) => [name, posts.filter((post) => post.category === name).length]));
+  const filter = `<div class="blog-filter" data-blog-filter hidden>
+          <p class="blog-filter-label" id="blog-filter-label">Que cherchez-vous&nbsp;?</p>
+          <ul class="blog-filter-choices" aria-labelledby="blog-filter-label">
+            <li><button type="button" class="blog-filter-btn" data-filter="all" aria-pressed="true"><span class="blog-filter-name">Tout <span class="blog-filter-count">${posts.length}</span></span><span class="blog-filter-hint">Tous les articles, du plus récent au plus ancien.</span></button></li>
+            ${Object.entries(KINDS).map(([name, kind]) => `<li><button type="button" class="blog-filter-btn blog-filter-btn-${kind.key}" data-filter="${kind.key}" aria-pressed="false"><span class="blog-filter-name"><span class="post-kind post-kind-${kind.key}">${escapeHtml(name)}</span> <span class="blog-filter-count">${counts[name]}</span></span><span class="blog-filter-hint">${escapeHtml(kind.hint)}</span></button></li>`).join("\n            ")}
+          </ul>
+          <p class="sr-only" aria-live="polite" data-blog-filter-status></p>
+        </div>`;
   const body = `    <section class="section page-intro" aria-labelledby="blog-title">
       <div class="container">
         <p class="tag-eyebrow" aria-hidden="true">blog</p>
         <h1 id="blog-title">Comprendre ce qui se passe sur votre site</h1>
-        <p class="lead">Actualités vérifiées sur PHP, l'hébergement et la sécurité, et guides pour comprendre et vérifier vous-même ce qui peut l'être. Chaque article cite ses sources officielles.</p>
+        <p class="lead">Des formations pour comprendre comment fonctionne un site, des guides pratiques pour résoudre un problème précis, et l'actualité vérifiée de PHP, de l'hébergement et de la sécurité. Chaque article cite ses sources officielles.</p>
+        ${filter}
       </div>
     </section>
     <section class="section section-tight" aria-label="Articles">
       <div class="container">
-        <ul class="post-list post-list-full">
+        ${PARCOURS.map((parcours) => renderParcoursBlock(parcours, posts)).join("\n")}
+        <ul class="post-list post-list-full" data-blog-list>
         ${posts.map((post) => postCard(post)).join("\n        ")}
         </ul>
       </div>
@@ -103,7 +168,7 @@ function renderBlogIndex(posts) {
     blogPost: posts.map((post) => ({ "@type": "BlogPosting", headline: post.title, url: absoluteUrl(`blog/${post.slug}/index.html`), datePublished: post.date }))
   };
   return renderPage({
-    meta: { title: "Blog · Actualités PHP, hébergement et conseils · PPR-Solution", description: "Actualités vérifiées sur PHP, l'hébergement web et la sécurité des sites, et guides pratiques pour comprendre domaine, DNS, HTTPS et migrations.", output: "blog.html", nav: "blog", schema },
+    meta: { title: "Blog · Formations, guides pratiques et actualités web · PPR-Solution", description: "Formations pour comprendre comment fonctionne un site, guides pratiques pour résoudre un problème précis et actualités vérifiées sur PHP, l'hébergement et la sécurité.", output: "blog.html", nav: "blog", schema },
     body
   });
 }
@@ -156,6 +221,43 @@ function relatedPosts(post, others, exclude = new Set()) {
     .map(({ other }) => other);
 }
 
+function parcoursContext(post, posts) {
+  const parcours = PARCOURS.find((item) => item.steps.some((step) => step.slug === post.slug));
+  if (!parcours) return null;
+  const steps = parcoursSteps(parcours, [post, ...posts]);
+  const index = steps.findIndex((step) => step.slug === post.slug);
+  return { title: parcours.title, steps, current: steps[index], next: steps.slice(index + 1).find((step) => step.post) || steps[index + 1] || null };
+}
+
+function renderParcoursStrip(ctx, prefix) {
+  if (!ctx) return "";
+  return `<nav class="parcours-strip" aria-label="Parcours de formation">
+            <p class="parcours-strip-title"><a href="${prefix}blog.html?type=formation">Parcours&nbsp;: ${escapeHtml(ctx.title)}</a> <span>Étape ${ctx.current.number} sur ${ctx.steps.length}</span></p>
+            <ol class="parcours-dots">${ctx.steps.map((step) => {
+              const state = step === ctx.current ? " is-current" : step.post ? " is-published" : " is-planned";
+              const label = `${step.number}. ${escapeHtml(step.title)}${step.post ? "" : " (à venir)"}`;
+              const inner = step.post && step !== ctx.current ? `<a href="${prefix}blog/${step.post.slug}/" title="${label}"><span class="sr-only">${label}</span></a>` : `<span title="${label}"${step === ctx.current ? ' aria-current="step"' : ""}><span class="sr-only">${label}</span></span>`;
+              return `<li class="parcours-dot${state}">${inner}</li>`;
+            }).join("")}</ol>
+          </nav>`;
+}
+
+function renderParcoursNext(ctx, prefix) {
+  if (!ctx || !ctx.next) return "";
+  const next = ctx.next;
+  return `<nav class="parcours-next" aria-labelledby="parcours-next-title">
+            <p id="parcours-next-title" class="parcours-next-label">Étape suivante du parcours · ${next.number} sur ${ctx.steps.length}</p>
+            ${next.post ? `<a href="${prefix}blog/${next.post.slug}/">${escapeHtml(next.title)}</a>` : `<p class="parcours-next-planned">${escapeHtml(next.title)} <span>à venir</span></p>`}
+            <a class="link" href="${prefix}blog.html?type=formation">Voir tout le parcours</a>
+          </nav>`;
+}
+
+function renderNewsNote(post) {
+  if (kindOf(post).key !== "news") return "";
+  const ref = post.updated || post.date;
+  return `<p class="news-note"><strong>Article d'actualité.</strong> Il décrit la situation au <time datetime="${ref}">${formatDateFr(ref)}</time>. Les choses ont pu évoluer depuis : fiez-vous aux sources citées pour l'état actuel.</p>`;
+}
+
 function renderAuthor(post, prefix) {
   if (!post.author) return "";
   return ` · <span>${escapeHtml(post.author.role)}&nbsp;: <a href="${prefix}a-propos.html">${escapeHtml(post.author.name)}</a></span>`;
@@ -169,6 +271,7 @@ function renderArticle(post, others) {
     ? `<nav class="article-toc" aria-labelledby="toc-title"><p id="toc-title" class="article-toc-title">Dans cet article</p><ol>${headings.map((h) => `<li><a href="#${h.id}">${escapeHtml(h.label)}</a></li>`).join("")}</ol></nav>`
     : "";
   const series = seriesNeighbours(post, others);
+  const parcours = parcoursContext(post, others);
   // « À lire aussi » ne répète pas les articles déjà proposés par l'encart de série.
   const inSeries = new Set([series?.previous?.slug, series?.next?.slug].filter(Boolean));
   const related = relatedPosts(post, others, inSeries);
@@ -187,18 +290,20 @@ function renderArticle(post, others) {
       ] }
     ]
   };
-  const body = `    <article class="article">
+  const body = `    <article class="article article-${kindOf(post).key}">
       <header class="article-header">
         <div class="container article-narrow">
           <nav class="breadcrumbs" aria-label="Fil d'Ariane"><a href="${prefix}">Accueil</a><span aria-hidden="true">/</span><a href="${prefix}blog.html">Blog</a></nav>
-          <p class="post-meta"><span class="post-kind post-kind-${post.category === "Actualité" ? "news" : "guide"}">${escapeHtml(post.category)}</span><span>Publié le <time datetime="${post.date}">${formatDateFr(post.date)}</time></span>${updated}${renderAuthor(post, prefix)} · <span>${escapeHtml(post.reading_time)}</span></p>
+          <p class="post-meta"><a class="post-kind-link" href="${prefix}blog.html?type=${kindOf(post).key}">${kindBadge(post)}</a><span>Publié le <time datetime="${post.date}">${formatDateFr(post.date)}</time></span>${updated}${renderAuthor(post, prefix)} · <span>${escapeHtml(post.reading_time)}</span></p>
           <h1>${escapeHtml(post.title)}</h1>
+          ${renderParcoursStrip(parcours, prefix)}${renderNewsNote(post)}
         </div>
       </header>
       <div class="container article-layout">
         ${toc ? `<aside class="article-aside">${toc}</aside>` : ""}
         <div class="article-body prose">
 ${content}
+          ${renderParcoursNext(parcours, prefix)}
           ${renderSeries(series, prefix)}
           <aside class="article-cta" aria-labelledby="article-cta-title">
             <h2 id="article-cta-title">Besoin d'un coup de main&nbsp;?</h2>

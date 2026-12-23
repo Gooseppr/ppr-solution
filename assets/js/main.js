@@ -156,9 +156,46 @@ function initChain() {
   });
 }
 
+/* Filtre du blog par type d'article (Formation, Guide pratique, Actualité).
+   Sans JavaScript, le filtre reste masqué et tous les articles sont affichés.
+   Le choix est repris dans l'adresse (?type=formation) pour pouvoir être partagé. */
+function initBlogFilter() {
+  const filter = document.querySelector("[data-blog-filter]");
+  const list = document.querySelector("[data-blog-list]");
+  if (!filter || !list) return;
+  const buttons = [...filter.querySelectorAll("[data-filter]")];
+  const cards = [...list.querySelectorAll("[data-kind]")];
+  const blocks = [...document.querySelectorAll("[data-kind-block]")];
+  const status = filter.querySelector("[data-blog-filter-status]");
+  const keys = new Set(buttons.map((button) => button.dataset.filter));
+
+  const apply = (key, updateUrl) => {
+    if (!keys.has(key)) key = "all";
+    buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === key)));
+    let shown = 0;
+    cards.forEach((card) => {
+      const visible = key === "all" || card.dataset.kind === key;
+      card.hidden = !visible;
+      if (visible) shown++;
+    });
+    blocks.forEach((block) => { block.hidden = !(key === "all" || block.dataset.kindBlock === key); });
+    if (status) status.textContent = `${shown} article${shown > 1 ? "s" : ""} affiché${shown > 1 ? "s" : ""}`;
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      if (key === "all") url.searchParams.delete("type"); else url.searchParams.set("type", key);
+      history.replaceState(null, "", url);
+    }
+  };
+
+  buttons.forEach((button) => button.addEventListener("click", () => apply(button.dataset.filter, true)));
+  filter.hidden = false;
+  apply(new URLSearchParams(window.location.search).get("type") || "all", false);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   initHeaderState();
   initHeroScene();
   initChain();
+  initBlogFilter();
 });

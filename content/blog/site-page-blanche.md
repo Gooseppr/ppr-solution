@@ -4,7 +4,7 @@ slug: "site-page-blanche"
 description: "Votre site n'affiche plus qu'une page vide, ou « Il y a eu une erreur critique sur ce site », ou encore « HTTP ERROR 500 ». Ce qui se passe réellement, les causes les plus fréquentes et ce que vous pouvez vérifier sans risque."
 meta_description: "Page blanche, « erreur critique » WordPress ou HTTP ERROR 500 : ce qui se passe, les causes fréquentes et ce que vous pouvez vérifier sans risque."
 date: "2026-11-04"
-category: "Guide"
+category: "Guide pratique"
 tags: ["Page blanche", "PHP", "WordPress", "Erreur 500"]
 service:
   url: "prestations.html#hebergement"

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tlTtfpdsMQSdcfX3DLM1fgx/y++BLw+48vFj+5cTJa0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Blog · Actualités PHP, hébergement et conseils · PPR-Solution</title>
-  <meta name="description" content="Actualités vérifiées sur PHP, l&#39;hébergement web et la sécurité des sites, et guides pratiques pour comprendre domaine, DNS, HTTPS et migrations.">
+  <title>Blog · Formations, guides pratiques et actualités web · PPR-Solution</title>
+  <meta name="description" content="Formations pour comprendre comment fonctionne un site, guides pratiques pour résoudre un problème précis et actualités vérifiées sur PHP, l&#39;hébergement et la sécurité.">
   <link rel="canonical" href="https://ppr-solution.fr/blog.html">
   <meta name="theme-color" content="#F8F7F3">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -16,8 +16,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PPR-Solution">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Blog · Actualités PHP, hébergement et conseils · PPR-Solution">
-  <meta property="og:description" content="Actualités vérifiées sur PHP, l&#39;hébergement web et la sécurité des sites, et guides pratiques pour comprendre domaine, DNS, HTTPS et migrations.">
+  <meta property="og:title" content="Blog · Formations, guides pratiques et actualités web · PPR-Solution">
+  <meta property="og:description" content="Formations pour comprendre comment fonctionne un site, guides pratiques pour résoudre un problème précis et actualités vérifiées sur PHP, l&#39;hébergement et la sécurité.">
   <meta property="og:url" content="https://ppr-solution.fr/blog.html">
   <meta property="og:image" content="https://ppr-solution.fr/assets/img/og-default.png">
   <meta property="og:image:width" content="1200">
@@ -129,98 +129,141 @@
       <div class="container">
         <p class="tag-eyebrow" aria-hidden="true">blog</p>
         <h1 id="blog-title">Comprendre ce qui se passe sur votre site</h1>
-        <p class="lead">Actualités vérifiées sur PHP, l'hébergement et la sécurité, et guides pour comprendre et vérifier vous-même ce qui peut l'être. Chaque article cite ses sources officielles.</p>
+        <p class="lead">Des formations pour comprendre comment fonctionne un site, des guides pratiques pour résoudre un problème précis, et l'actualité vérifiée de PHP, de l'hébergement et de la sécurité. Chaque article cite ses sources officielles.</p>
+        <div class="blog-filter" data-blog-filter hidden>
+          <p class="blog-filter-label" id="blog-filter-label">Que cherchez-vous&nbsp;?</p>
+          <ul class="blog-filter-choices" aria-labelledby="blog-filter-label">
+            <li><button type="button" class="blog-filter-btn" data-filter="all" aria-pressed="true"><span class="blog-filter-name">Tout <span class="blog-filter-count">15</span></span><span class="blog-filter-hint">Tous les articles, du plus récent au plus ancien.</span></button></li>
+            <li><button type="button" class="blog-filter-btn blog-filter-btn-formation" data-filter="formation" aria-pressed="false"><span class="blog-filter-name"><span class="post-kind post-kind-formation">Formation</span> <span class="blog-filter-count">3</span></span><span class="blog-filter-hint">Comprendre comment fonctionne un site, schémas à l&#39;appui.</span></button></li>
+            <li><button type="button" class="blog-filter-btn blog-filter-btn-guide" data-filter="guide" aria-pressed="false"><span class="blog-filter-name"><span class="post-kind post-kind-guide">Guide pratique</span> <span class="blog-filter-count">10</span></span><span class="blog-filter-hint">Résoudre un problème précis, étape par étape.</span></button></li>
+            <li><button type="button" class="blog-filter-btn blog-filter-btn-news" data-filter="news" aria-pressed="false"><span class="blog-filter-name"><span class="post-kind post-kind-news">Actualité</span> <span class="blog-filter-count">2</span></span><span class="blog-filter-hint">Un événement daté : faille, réforme, changement d&#39;un prestataire.</span></button></li>
+          </ul>
+          <p class="sr-only" aria-live="polite" data-blog-filter-status></p>
+        </div>
       </div>
     </section>
     <section class="section section-tight" aria-label="Articles">
       <div class="container">
-        <ul class="post-list post-list-full">
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-12-04">4 décembre 2026</time></p>
+        <section class="parcours" aria-labelledby="parcours-title" data-kind-block="formation">
+          <div class="parcours-head">
+            <p class="tag-eyebrow" aria-hidden="true">parcours</p>
+            <h2 id="parcours-title">Comprendre l&#39;infrastructure d&#39;un site</h2>
+            <p>6 étapes, dans l'ordre, pour comprendre ce qui se passe entre le navigateur d'un visiteur et les serveurs qui font tourner votre site. 1 sur 6 disponible.</p>
+          </div>
+          <ol class="parcours-steps">
+            <li class="parcours-step is-planned">
+              <span class="parcours-num" aria-hidden="true">1</span>
+              <span class="parcours-title">Ce qui se passe quand on visite un site web</span><span class="parcours-status">à venir</span>
+            </li>
+            <li class="parcours-step">
+              <span class="parcours-num" aria-hidden="true">2</span>
+              <a href="blog/domaine-hebergement-difference/">Domaine, DNS, hébergement : qui fait quoi</a><span class="parcours-status">3 min de lecture</span>
+            </li>
+            <li class="parcours-step is-planned">
+              <span class="parcours-num" aria-hidden="true">3</span>
+              <span class="parcours-title">Reverse proxy et load balancer</span><span class="parcours-status">à venir</span>
+            </li>
+            <li class="parcours-step is-planned">
+              <span class="parcours-num" aria-hidden="true">4</span>
+              <span class="parcours-title">Sauvegarde, snapshot et réplication</span><span class="parcours-status">à venir</span>
+            </li>
+            <li class="parcours-step is-planned">
+              <span class="parcours-num" aria-hidden="true">5</span>
+              <span class="parcours-title">Le RAID : plusieurs disques pour n&#39;en perdre aucun</span><span class="parcours-status">à venir</span>
+            </li>
+            <li class="parcours-step is-planned">
+              <span class="parcours-num" aria-hidden="true">6</span>
+              <span class="parcours-title">Les VLAN : séparer les réseaux sans tirer de câbles</span><span class="parcours-status">à venir</span>
+            </li>
+          </ol>
+        </section>
+        <ul class="post-list post-list-full" data-blog-list>
+        <li class="post-card post-card-formation" data-kind="formation">
+          <p class="post-meta"><span class="post-kind post-kind-formation">Formation</span><time datetime="2026-12-04">4 décembre 2026</time></p>
           <h3><a href="blog/norme-en-16931-facture-electronique/">Norme EN 16931 : les règles derrière la facture électronique, expliquées simplement</a></h3>
           <p>La norme européenne EN 16931 décrit ce que contient une facture électronique et les règles que ses informations doivent respecter, quel que soit le format du fichier. Ce qu&#39;elle contient, comment elle se traduit en UBL ou CII, et ce qu&#39;une validation garantit vraiment.</p>
           <p class="post-reading">9 min de lecture</p>
         </li>
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-21">21 novembre 2026</time></p>
+        <li class="post-card post-card-guide" data-kind="guide">
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide pratique</span><time datetime="2026-11-21">21 novembre 2026</time></p>
           <h3><a href="blog/facture-electronique-rejetee/">Facture électronique rejetée : comprendre le message et trouver la cause</a></h3>
           <p>Votre facture électronique a été rejetée ? Un rejet n&#39;est pas un refus du client : il signale un problème technique à corriger. Comment situer l&#39;étape qui bloque, lire le message, corriger sans créer de doublon et garder les bonnes traces.</p>
           <p class="post-reading">8 min de lecture</p>
         </li>
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-21">21 novembre 2026</time></p>
+        <li class="post-card post-card-guide" data-kind="guide">
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide pratique</span><time datetime="2026-11-21">21 novembre 2026</time></p>
           <h3><a href="blog/logiciel-facturation-format-incompatible/">Votre logiciel de facturation ne produit pas le bon format : faut-il le changer ?</a></h3>
           <p>Votre logiciel de facturation ou votre logiciel métier ne sait pas produire de facture électronique ? Avant d&#39;en changer, vérifiez ce qu&#39;il sait déjà faire : mise à jour, export, transformation. Et ce qu&#39;une transformation ne peut pas inventer.</p>
           <p class="post-reading">7 min de lecture</p>
         </li>
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-20">20 novembre 2026</time></p>
+        <li class="post-card post-card-formation" data-kind="formation">
+          <p class="post-meta"><span class="post-kind post-kind-formation">Formation</span><time datetime="2026-11-20">20 novembre 2026</time></p>
           <h3><a href="blog/factur-x-ubl-cii-formats-facture-electronique/">Factur-X, UBL et CII : comprendre les trois formats de la facture électronique</a></h3>
           <p>Une même facture peut s&#39;écrire en UBL, en CII ou en Factur-X. Ce qui distingue ces trois formats, comment reconnaître un fichier, et pourquoi passer de l&#39;un à l&#39;autre n&#39;est pas un simple changement de nom.</p>
           <p class="post-reading">8 min de lecture</p>
         </li>
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-20">20 novembre 2026</time></p>
+        <li class="post-card post-card-news" data-kind="news">
+          <p class="post-meta"><span class="post-kind post-kind-news">Actualité</span><time datetime="2026-11-20">20 novembre 2026</time></p>
           <h3><a href="blog/facturation-electronique-tpe-2026-2027/">Facturation électronique : ce qui change pour les TPE en 2026 et 2027</a></h3>
           <p>Depuis le 1er septembre 2026, toute entreprise doit pouvoir recevoir des factures électroniques. Les TPE devront les émettre au plus tard en septembre 2027. Ce que cela veut dire concrètement, et ce que vous pouvez préparer dès maintenant.</p>
           <p class="post-reading">9 min de lecture</p>
         </li>
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-05">5 novembre 2026</time></p>
+        <li class="post-card post-card-guide" data-kind="guide">
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide pratique</span><time datetime="2026-11-05">5 novembre 2026</time></p>
           <h3><a href="blog/domaine-dns-plusieurs-prestataires-risques/">Domaine chez l&#39;un, DNS chez l&#39;autre : les erreurs qui coupent un site ou des emails</a></h3>
           <p>Votre domaine, vos DNS, votre site et vos emails sont gérés par des prestataires différents ? C&#39;est courant, mais ces dépendances expliquent beaucoup de pannes. Les situations à risque, et comment garder la main.</p>
           <p class="post-reading">6 min de lecture</p>
         </li>
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-04">4 novembre 2026</time></p>
+        <li class="post-card post-card-guide" data-kind="guide">
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide pratique</span><time datetime="2026-11-04">4 novembre 2026</time></p>
           <h3><a href="blog/site-page-blanche/">Votre site affiche une page blanche : ce que cela signifie</a></h3>
           <p>Votre site n&#39;affiche plus qu&#39;une page vide, ou « Il y a eu une erreur critique sur ce site », ou encore « HTTP ERROR 500 ». Ce qui se passe réellement, les causes les plus fréquentes et ce que vous pouvez vérifier sans risque.</p>
           <p class="post-reading">7 min de lecture</p>
         </li>
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-03">3 novembre 2026</time></p>
+        <li class="post-card post-card-guide" data-kind="guide">
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide pratique</span><time datetime="2026-11-03">3 novembre 2026</time></p>
           <h3><a href="blog/cloudflare-adresses-ip-pare-feu-serveur/">Cloudflare : pourquoi votre serveur voit ses adresses IP au lieu de celles de vos visiteurs</a></h3>
           <p>Cloudflare gère votre domaine, et pourtant votre serveur ne voit que ses adresses à lui, et on vous demande de les autoriser dans votre pare-feu. Pourquoi, ce que cela change pour vos réglages, et les erreurs 521 et 522 à éviter.</p>
           <p class="post-reading">7 min de lecture</p>
         </li>
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-03">3 novembre 2026</time></p>
+        <li class="post-card post-card-guide" data-kind="guide">
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide pratique</span><time datetime="2026-11-03">3 novembre 2026</time></p>
           <h3><a href="blog/fichiers-envoyes-ftp-site-pas-change/">J&#39;ai envoyé mes fichiers en FTP mais mon site n&#39;a pas changé : d&#39;où vient le problème ?</a></h3>
           <p>Vous avez envoyé vos fichiers avec FileZilla, le transfert semble réussi, et pourtant votre site affiche toujours l&#39;ancienne version. Les quatre endroits où le problème peut se situer, et comment les reconnaître.</p>
           <p class="post-reading">7 min de lecture</p>
         </li>
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-02">2 novembre 2026</time></p>
+        <li class="post-card post-card-guide" data-kind="guide">
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide pratique</span><time datetime="2026-11-02">2 novembre 2026</time></p>
           <h3><a href="blog/hebergeur-protege-anciennes-versions-php/">Ancienne version de PHP : votre hébergeur peut-il encore protéger votre site ?</a></h3>
           <p>Certains hébergeurs continuent de corriger les failles de PHP 5.6 ou 7.4 alors que le projet PHP ne le fait plus. Comment c&#39;est possible, ce que cela couvre vraiment, et les questions à leur poser.</p>
           <p class="post-reading">4 min de lecture</p>
         </li>
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-02">2 novembre 2026</time></p>
+        <li class="post-card post-card-guide" data-kind="guide">
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide pratique</span><time datetime="2026-11-02">2 novembre 2026</time></p>
           <h3><a href="blog/passer-de-php-5-6-ou-7-4-a-php-8/">Passer de PHP 5.6 ou 7.4 à PHP 8 : comment s&#39;y prendre sans casser son site</a></h3>
           <p>Votre site tourne encore en PHP 5.6 ou 7.4 ? Ce qui risque de casser en passant à PHP 8, dans quel ordre procéder, et comment mettre le site en maintenance le temps de l&#39;opération.</p>
           <p class="post-reading">6 min de lecture</p>
         </li>
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-11-02">2 novembre 2026</time></p>
+        <li class="post-card post-card-guide" data-kind="guide">
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide pratique</span><time datetime="2026-11-02">2 novembre 2026</time></p>
           <h3><a href="blog/trop-de-redirections-https-nginx-apache/">ERR_TOO_MANY_REDIRECTS après le passage en HTTPS : quand Nginx et Apache tournent en boucle</a></h3>
           <p>Votre site affiche « vous a redirigé à de trop nombreuses reprises » (ERR_TOO_MANY_REDIRECTS) depuis l&#39;installation du certificat HTTPS ? Avec Nginx placé devant Apache, une règle de redirection mal placée suffit à créer une boucle sans fin. Explications et solutions.</p>
           <p class="post-reading">6 min de lecture</p>
         </li>
-        <li class="post-card">
+        <li class="post-card post-card-news" data-kind="news">
           <p class="post-meta"><span class="post-kind post-kind-news">Actualité</span><time datetime="2026-11-01">1 novembre 2026</time></p>
           <h3><a href="blog/failles-php-octobre-2026-php2shell/">Failles critiques de PHP (octobre 2026) : votre site est-il concerné ?</a></h3>
           <p>Deux failles critiques de PHP, surnommées « PHP2Shell », ont été corrigées en urgence le 21 octobre 2026 et sont déjà exploitées. Ce qu&#39;il faut vérifier sur votre site, selon votre version de PHP.</p>
           <p class="post-reading">6 min de lecture</p>
         </li>
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-10-30">30 octobre 2026</time></p>
+        <li class="post-card post-card-guide" data-kind="guide">
+          <p class="post-meta"><span class="post-kind post-kind-guide">Guide pratique</span><time datetime="2026-10-30">30 octobre 2026</time></p>
           <h3><a href="blog/hebergeur-demande-mise-a-jour-php/">Votre hébergeur demande de mettre à jour PHP : que faire ?</a></h3>
           <p>Un email annonce la fin de prise en charge de votre version de PHP ? Pourquoi c&#39;est important, ce que vous risquez à attendre, et comment préparer le changement sans casser votre site.</p>
           <p class="post-reading">4 min de lecture</p>
         </li>
-        <li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-guide">Guide</span><time datetime="2026-10-28">28 octobre 2026</time></p>
+        <li class="post-card post-card-formation" data-kind="formation">
+          <p class="post-meta"><span class="post-kind post-kind-formation">Formation</span><time datetime="2026-10-28">28 octobre 2026</time></p>
           <h3><a href="blog/domaine-hebergement-difference/">Domaine, DNS, hébergement : qui fait quoi pour votre site ?</a></h3>
           <p>Le nom de domaine, le DNS et l&#39;hébergement sont trois choses différentes, parfois chez trois prestataires. Les distinguer permet de savoir où chercher quand le site ne répond plus.</p>
           <p class="post-reading">3 min de lecture</p>

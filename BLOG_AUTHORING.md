@@ -26,7 +26,7 @@ description: "Résumé visible sur les cartes (1 à 2 phrases)."
 meta_description: "Description pour les moteurs de recherche (≈ 150 caractères)."
 date: "2026-11-01"
 updated: "2026-11-05"            # facultatif
-category: "Actualité"            # "Actualité" ou "Guide"
+category: "Formation"            # "Formation", "Guide pratique" ou "Actualité" (voir « Types d'articles »)
 tags: ["PHP", "Sécurité"]
 service:                         # facultatif : prestation liée
   url: "prestations.html#php"
@@ -72,6 +72,18 @@ memory_limit = 256M | Mémoire maximale qu'un script PHP peut utiliser.
 
 - Les blocs de code (```` ``` ```` ou indentation de 4 espaces) sont **refusés** par le build : utiliser `:::config` ou du texte.
 - Le HTML brut est désactivé : il s'affiche comme du texte.
+
+## Types d'articles
+
+Chaque article a un type, affiché en badge sur les cartes et en tête d'article, et proposé comme filtre sur la page Blog (`blog.html?type=formation|guide|news`).
+
+- **Formation** : explique une notion durable (comment fonctionne un site, un réseau, un format), schémas à l'appui. Ne dépend ni d'une date ni d'un incident.
+- **Guide pratique** : part d'un problème ou d'une décision concrète (un symptôme, un message d'erreur, un email de l'hébergeur) et mène à une solution. Souvent lié à une prestation.
+- **Actualité** : un événement daté (faille, réforme, changement d'un prestataire). Une note en tête d'article rappelle la date à laquelle la situation est décrite (`updated`, sinon `date`).
+
+## Parcours de formation
+
+Un parcours regroupe des articles « Formation » dans un **ordre pédagogique numéroté** (à la différence des séries). Il est déclaré dans `scripts/build.js`, constante `PARCOURS`. Une étape sans `slug` est affichée « à venir » ; quand l'article est publié, ajouter son `slug` à l'étape. Le parcours apparaît en tête du blog, et chaque article du parcours reçoit un bandeau « Étape n sur N » et un encart « Étape suivante ». Un slug introuvable fait échouer le build.
 
 ## Séries d'articles
 

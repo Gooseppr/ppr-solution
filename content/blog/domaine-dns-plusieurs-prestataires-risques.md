@@ -5,7 +5,7 @@ slug: "domaine-dns-plusieurs-prestataires-risques"
 description: "Votre domaine, vos DNS, votre site et vos emails sont gérés par des prestataires différents ? C'est courant, mais ces dépendances expliquent beaucoup de pannes. Les situations à risque, et comment garder la main."
 meta_description: "Domaine, DNS, site et emails chez plusieurs prestataires : les erreurs qui coupent un site ou des emails, et comment garder la main sur chacun."
 date: "2026-11-05"
-category: "Guide"
+category: "Guide pratique"
 tags: ["DNS", "Domaine", "Emails", "Migration"]
 service:
   url: "prestations.html#dns"
