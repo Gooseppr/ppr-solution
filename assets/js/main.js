@@ -165,7 +165,6 @@ function initBlogFilter() {
   if (!filter || !list) return;
   const buttons = [...filter.querySelectorAll("[data-filter]")];
   const cards = [...list.querySelectorAll("[data-kind]")];
-  const blocks = [...document.querySelectorAll("[data-kind-block]")];
   const status = filter.querySelector("[data-blog-filter-status]");
   const keys = new Set(buttons.map((button) => button.dataset.filter));
 
@@ -178,7 +177,6 @@ function initBlogFilter() {
       card.hidden = !visible;
       if (visible) shown++;
     });
-    blocks.forEach((block) => { block.hidden = !(key === "all" || block.dataset.kindBlock === key); });
     if (status) status.textContent = `${shown} article${shown > 1 ? "s" : ""} affiché${shown > 1 ? "s" : ""}`;
     if (updateUrl) {
       const url = new URL(window.location.href);

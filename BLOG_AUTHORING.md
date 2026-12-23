@@ -77,13 +77,11 @@ memory_limit = 256M | Mémoire maximale qu'un script PHP peut utiliser.
 
 Chaque article a un type, affiché en badge sur les cartes et en tête d'article, et proposé comme filtre sur la page Blog (`blog.html?type=formation|guide|news`).
 
-- **Formation** : explique une notion durable (comment fonctionne un site, un réseau, un format), schémas à l'appui. Ne dépend ni d'une date ni d'un incident.
-- **Guide pratique** : part d'un problème ou d'une décision concrète (un symptôme, un message d'erreur, un email de l'hébergeur) et mène à une solution. Souvent lié à une prestation.
-- **Actualité** : un événement daté (faille, réforme, changement d'un prestataire). Une note en tête d'article rappelle la date à laquelle la situation est décrite (`updated`, sinon `date`).
+- **Formation** : explique une notion technique durable, schémas à l'appui.
+- **Guide pratique** : part d'une situation concrète et mène à une solution.
+- **Actualité** : un événement daté. Une note en tête d'article rappelle la date à laquelle la situation est décrite (`updated`, sinon `date`).
 
-## Parcours de formation
-
-Un parcours regroupe des articles « Formation » dans un **ordre pédagogique numéroté** (à la différence des séries). Il est déclaré dans `scripts/build.js`, constante `PARCOURS`. Une étape sans `slug` est affichée « à venir » ; quand l'article est publié, ajouter son `slug` à l'étape. Le parcours apparaît en tête du blog, et chaque article du parcours reçoit un bandeau « Étape n sur N » et un encart « Étape suivante ». Un slug introuvable fait échouer le build.
+Le rôle de chaque type, ce qu'il contient et ne contient pas, et les liens à faire entre types sont définis dans [`docs/REGLES-REDACTION.md`](docs/REGLES-REDACTION.md), § 1 bis.
 
 ## Séries d'articles
 

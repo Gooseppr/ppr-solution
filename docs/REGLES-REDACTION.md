@@ -8,9 +8,32 @@ Le lecteur type possède un site (indépendant, association, TPE, particulier). 
 
 Objectif : qu'il **comprenne sa situation** et **sache quoi faire** après la lecture, même s'il ne fait pas appel à nous.
 
+## 1 bis. Trois types d'articles, trois rôles
+
+Chaque article répond à **une seule** des trois questions ci-dessous. Si un brouillon répond à deux, c'est le signe qu'il contient deux articles : on sépare, et on relie les deux par un lien.
+
+:::table Rôle de chaque type d'article
+| | Formation | Guide pratique | Actualité |
+| --- | --- | --- | --- |
+| **Question du lecteur** | « Comment ça marche ? » | « Que dois-je faire ? » | « Que s'est-il passé, et suis-je concerné ? » |
+| **Point de départ** | Une notion (reverse proxy, DNS, RAID, format de fichier…) | Une situation vécue : un symptôme, un message d'erreur, un email du prestataire, une décision à prendre | Un événement daté : faille, réforme, changement d'un prestataire |
+| **Titre** | Le nom de la notion, sans date ni incident (« Reverse proxy et load balancer : comment ça marche ») | Les mots du lecteur face à son problème (« Votre site affiche une page blanche ») | L'événement et sa date (« Failles critiques de PHP (octobre 2026) ») |
+| **Cœur de l'article** | Les acteurs, les échanges, le déroulé, montrés par un schéma | Les vérifications et les étapes, dans l'ordre, et quand passer la main | Les faits sourcés, qui est concerné, quoi faire tout de suite |
+| **Durée de vie** | Longue : rien ne doit vieillir avec l'actualité | Tant que la situation existe | Courte : la note en tête d'article donne la date de la situation décrite |
+| **Ce qu'il ne contient pas** | Pas de procédure de dépannage, pas de date ni d'incident | Pas de cours : une explication de quelques lignes, puis un lien vers la formation | Pas de cours ni de procédure détaillée : un résumé et des liens |
+:::
+
+**Liens entre types.** Chaque type renvoie aux autres au lieu de les répéter :
+
+- une **actualité** renvoie au guide pratique pour la marche à suivre et à la formation pour comprendre le contexte ;
+- un **guide pratique** renvoie à la formation dès qu'il faut expliquer le fonctionnement (« pour comprendre ce rôle de Nginx, voir… ») ;
+- une **formation** se termine par les situations concrètes où la notion intervient, avec un lien vers les guides correspondants.
+
+Une explication déjà faite dans une formation ne se réécrit pas ailleurs : on la résume en une ou deux phrases et on met le lien.
+
 ## 2. Structure obligatoire
 
-1. **Titre** : une question ou une situation réelle, avec les mots du lecteur (« Votre hébergeur demande de mettre à jour PHP : que faire ? »).
+1. **Titre** : selon le type (voir § 1 bis). Pour un guide pratique, une question ou une situation réelle, avec les mots du lecteur (« Votre hébergeur demande de mettre à jour PHP : que faire ? »).
 2. **Chapô** (premier paragraphe) : la réponse courte, en 2 à 4 phrases.
 3. **Encadré « En bref »** : 3 à 5 points à retenir, juste après le chapô.
 4. **Explication** : ce qui se passe, avec des mots simples et au moins une image du quotidien.
