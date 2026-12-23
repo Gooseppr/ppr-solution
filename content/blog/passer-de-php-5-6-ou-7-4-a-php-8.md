@@ -5,7 +5,7 @@ slug: "passer-de-php-5-6-ou-7-4-a-php-8"
 description: "Votre site tourne encore en PHP 5.6 ou 7.4 ? Ce qui risque de casser en passant à PHP 8, dans quel ordre procéder, et comment mettre le site en maintenance le temps de l'opération."
 meta_description: "Passer de PHP 5.6 ou 7.4 à PHP 8 : ce qui casse le plus souvent, les étapes dans l'ordre et la mise en maintenance du site."
 date: "2026-11-02"
-category: "Guide"
+category: "Guide pratique"
 tags: ["PHP", "Mise à jour", "Migration"]
 service:
   url: "prestations.html#php"

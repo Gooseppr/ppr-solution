@@ -26,7 +26,7 @@ description: "Résumé visible sur les cartes (1 à 2 phrases)."
 meta_description: "Description pour les moteurs de recherche (≈ 150 caractères)."
 date: "2026-11-01"
 updated: "2026-11-05"            # facultatif
-category: "Actualité"            # "Actualité" ou "Guide"
+category: "Formation"            # "Formation", "Guide pratique" ou "Actualité" (voir « Types d'articles »)
 tags: ["PHP", "Sécurité"]
 service:                         # facultatif : prestation liée
   url: "prestations.html#php"
@@ -72,6 +72,16 @@ memory_limit = 256M | Mémoire maximale qu'un script PHP peut utiliser.
 
 - Les blocs de code (```` ``` ```` ou indentation de 4 espaces) sont **refusés** par le build : utiliser `:::config` ou du texte.
 - Le HTML brut est désactivé : il s'affiche comme du texte.
+
+## Types d'articles
+
+Chaque article a un type, affiché en badge sur les cartes et en tête d'article, et proposé comme filtre sur la page Blog (`blog.html?type=formation|guide|news`).
+
+- **Formation** : explique une notion technique durable, schémas à l'appui.
+- **Guide pratique** : part d'une situation concrète et mène à une solution.
+- **Actualité** : un événement daté. Une note en tête d'article rappelle la date à laquelle la situation est décrite (`updated`, sinon `date`).
+
+Le rôle de chaque type, ce qu'il contient et ne contient pas, et les liens à faire entre types sont définis dans [`docs/REGLES-REDACTION.md`](docs/REGLES-REDACTION.md), § 1 bis.
 
 ## Séries d'articles
 

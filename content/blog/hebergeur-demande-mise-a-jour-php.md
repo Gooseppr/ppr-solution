@@ -5,7 +5,7 @@ description: "Un email annonce la fin de prise en charge de votre version de PHP
 meta_description: "Fin de support d'une version PHP : comprendre l'email de l'hébergeur, les risques à attendre et préparer la mise à jour sans casser le site."
 date: "2026-10-30"
 updated: "2026-11-02"
-category: "Guide"
+category: "Guide pratique"
 tags: ["PHP", "Hébergement", "Mise à jour"]
 service:
   url: "prestations.html#php"

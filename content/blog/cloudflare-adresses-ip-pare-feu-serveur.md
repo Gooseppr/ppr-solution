@@ -5,7 +5,7 @@ slug: "cloudflare-adresses-ip-pare-feu-serveur"
 description: "Cloudflare gère votre domaine, et pourtant votre serveur ne voit que ses adresses à lui, et on vous demande de les autoriser dans votre pare-feu. Pourquoi, ce que cela change pour vos réglages, et les erreurs 521 et 522 à éviter."
 meta_description: "Cloudflare en proxy : pourquoi votre serveur voit ses IP, comment retrouver celle des visiteurs et ouvrir le pare-feu sans erreur 521 ou 522."
 date: "2026-11-03"
-category: "Guide"
+category: "Guide pratique"
 tags: ["Cloudflare", "DNS", "Pare-feu", "Sécurité"]
 service:
   url: "prestations.html#hebergement"

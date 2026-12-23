@@ -5,7 +5,7 @@ slug: "logiciel-facturation-format-incompatible"
 description: "Votre logiciel de facturation ou votre logiciel métier ne sait pas produire de facture électronique ? Avant d'en changer, vérifiez ce qu'il sait déjà faire : mise à jour, export, transformation. Et ce qu'une transformation ne peut pas inventer."
 meta_description: "Logiciel de facturation incompatible avec la facture électronique : mise à jour, export, transformation vers UBL ou CII, et leurs limites."
 date: "2026-11-21"
-category: "Guide"
+category: "Guide pratique"
 tags: ["Facturation électronique", "Logiciel", "Formats"]
 contact:
   label: "Poser une question sur les exports de mon logiciel"

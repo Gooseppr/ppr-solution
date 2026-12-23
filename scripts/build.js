@@ -27,6 +27,14 @@ const SERIES = [
   },
 ];
 
+// Trois types d'articles, reconnaissables sur les cartes, dans le filtre du blog et en tête d'article.
+const KINDS = {
+  "Formation": { key: "formation", plural: "Formations", hint: "Comprendre une notion technique, schémas à l'appui." },
+  "Guide pratique": { key: "guide", plural: "Guides pratiques", hint: "Résoudre un problème précis, étape par étape." },
+  "Actualité": { key: "news", plural: "Actualités", hint: "Un événement daté, et ce qu'il change pour vous." },
+};
+const kindOf = (post) => KINDS[post.category];
+
 const PAGE_FIELDS = new Set(["title", "description", "output", "nav", "robots", "scripts", "sitemap", "prefix", "schema"]);
 
 function formatDateFr(date) {
@@ -68,9 +76,13 @@ function addHeadingIds(html) {
 
 /* ---------- Composants de blog ---------- */
 
+function kindBadge(post) {
+  return `<span class="post-kind post-kind-${kindOf(post).key}">${escapeHtml(post.category)}</span>`;
+}
+
 function postCard(post, prefix = "") {
-  return `<li class="post-card">
-          <p class="post-meta"><span class="post-kind post-kind-${post.category === "Actualité" ? "news" : "guide"}">${escapeHtml(post.category)}</span><time datetime="${post.date}">${formatDateFr(post.date)}</time></p>
+  return `<li class="post-card post-card-${kindOf(post).key}" data-kind="${kindOf(post).key}">
+          <p class="post-meta">${kindBadge(post)}<time datetime="${post.date}">${formatDateFr(post.date)}</time></p>
           <h3><a href="${prefix}blog/${post.slug}/">${escapeHtml(post.title)}</a></h3>
           <p>${escapeHtml(post.description)}</p>
           <p class="post-reading">${escapeHtml(post.reading_time)}</p>
@@ -84,16 +96,26 @@ function latestPosts(posts, prefix = "", count = 3) {
 }
 
 function renderBlogIndex(posts) {
+  const counts = Object.fromEntries(Object.keys(KINDS).map((name) => [name, posts.filter((post) => post.category === name).length]));
+  const filter = `<div class="blog-filter" data-blog-filter hidden>
+          <p class="blog-filter-label" id="blog-filter-label">Que cherchez-vous&nbsp;?</p>
+          <ul class="blog-filter-choices" aria-labelledby="blog-filter-label">
+            <li><button type="button" class="blog-filter-btn" data-filter="all" aria-pressed="true"><span class="blog-filter-name">Tout <span class="blog-filter-count">${posts.length}</span></span><span class="blog-filter-hint">Tous les articles, du plus récent au plus ancien.</span></button></li>
+            ${Object.entries(KINDS).map(([name, kind]) => `<li><button type="button" class="blog-filter-btn blog-filter-btn-${kind.key}" data-filter="${kind.key}" aria-pressed="false"><span class="blog-filter-name"><span class="post-kind post-kind-${kind.key}">${escapeHtml(name)}</span> <span class="blog-filter-count">${counts[name]}</span></span><span class="blog-filter-hint">${escapeHtml(kind.hint)}</span></button></li>`).join("\n            ")}
+          </ul>
+          <p class="sr-only" aria-live="polite" data-blog-filter-status></p>
+        </div>`;
   const body = `    <section class="section page-intro" aria-labelledby="blog-title">
       <div class="container">
         <p class="tag-eyebrow" aria-hidden="true">blog</p>
         <h1 id="blog-title">Comprendre ce qui se passe sur votre site</h1>
-        <p class="lead">Actualités vérifiées sur PHP, l'hébergement et la sécurité, et guides pour comprendre et vérifier vous-même ce qui peut l'être. Chaque article cite ses sources officielles.</p>
+        <p class="lead">Des formations pour comprendre les notions techniques, des guides pratiques pour résoudre un problème précis, et une actualité vérifiée. Chaque article cite ses sources officielles.</p>
+        ${filter}
       </div>
     </section>
     <section class="section section-tight" aria-label="Articles">
       <div class="container">
-        <ul class="post-list post-list-full">
+        <ul class="post-list post-list-full" data-blog-list>
         ${posts.map((post) => postCard(post)).join("\n        ")}
         </ul>
       </div>
@@ -103,7 +125,7 @@ function renderBlogIndex(posts) {
     blogPost: posts.map((post) => ({ "@type": "BlogPosting", headline: post.title, url: absoluteUrl(`blog/${post.slug}/index.html`), datePublished: post.date }))
   };
   return renderPage({
-    meta: { title: "Blog · Actualités PHP, hébergement et conseils · PPR-Solution", description: "Actualités vérifiées sur PHP, l'hébergement web et la sécurité des sites, et guides pratiques pour comprendre domaine, DNS, HTTPS et migrations.", output: "blog.html", nav: "blog", schema },
+    meta: { title: "Blog · Formations, guides pratiques et actualités web · PPR-Solution", description: "Formations pour comprendre les notions techniques du web, guides pratiques pour résoudre un problème précis et actualités vérifiées sur PHP, l'hébergement et la sécurité.", output: "blog.html", nav: "blog", schema },
     body
   });
 }
@@ -156,6 +178,12 @@ function relatedPosts(post, others, exclude = new Set()) {
     .map(({ other }) => other);
 }
 
+function renderNewsNote(post) {
+  if (kindOf(post).key !== "news") return "";
+  const ref = post.updated || post.date;
+  return `<p class="news-note"><strong>Article d'actualité.</strong> Il décrit la situation au <time datetime="${ref}">${formatDateFr(ref)}</time>. Les choses ont pu évoluer depuis : fiez-vous aux sources citées pour l'état actuel.</p>`;
+}
+
 function renderAuthor(post, prefix) {
   if (!post.author) return "";
   return ` · <span>${escapeHtml(post.author.role)}&nbsp;: <a href="${prefix}a-propos.html">${escapeHtml(post.author.name)}</a></span>`;
@@ -187,12 +215,13 @@ function renderArticle(post, others) {
       ] }
     ]
   };
-  const body = `    <article class="article">
+  const body = `    <article class="article article-${kindOf(post).key}">
       <header class="article-header">
         <div class="container article-narrow">
           <nav class="breadcrumbs" aria-label="Fil d'Ariane"><a href="${prefix}">Accueil</a><span aria-hidden="true">/</span><a href="${prefix}blog.html">Blog</a></nav>
-          <p class="post-meta"><span class="post-kind post-kind-${post.category === "Actualité" ? "news" : "guide"}">${escapeHtml(post.category)}</span><span>Publié le <time datetime="${post.date}">${formatDateFr(post.date)}</time></span>${updated}${renderAuthor(post, prefix)} · <span>${escapeHtml(post.reading_time)}</span></p>
+          <p class="post-meta"><a class="post-kind-link" href="${prefix}blog.html?type=${kindOf(post).key}">${kindBadge(post)}</a><span>Publié le <time datetime="${post.date}">${formatDateFr(post.date)}</time></span>${updated}${renderAuthor(post, prefix)} · <span>${escapeHtml(post.reading_time)}</span></p>
           <h1>${escapeHtml(post.title)}</h1>
+          ${renderNewsNote(post)}
         </div>
       </header>
       <div class="container article-layout">

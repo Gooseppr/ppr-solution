@@ -22,7 +22,7 @@ function parseSource(source, filename) {
   }
   if (!data || typeof data !== "object" || Array.isArray(data)) fail(filename, "frontmatter must be a mapping");
   const allowed = new Set(["title", "slug", "description", "meta_description", "date", "updated", "category", "tags", "service", "contact", "order", "seo_title", "author"]);
-  const CATEGORIES = ["Actualité", "Guide"];
+  const CATEGORIES = ["Formation", "Guide pratique", "Actualité"];
   for (const field of Object.keys(data)) {
     if (!allowed.has(field)) fail(filename, "unknown field: " + field);
   }

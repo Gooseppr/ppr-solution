@@ -5,7 +5,7 @@ slug: "factur-x-ubl-cii-formats-facture-electronique"
 description: "Une même facture peut s'écrire en UBL, en CII ou en Factur-X. Ce qui distingue ces trois formats, comment reconnaître un fichier, et pourquoi passer de l'un à l'autre n'est pas un simple changement de nom."
 meta_description: "Factur-X, UBL, CII : les trois formats de la facture électronique expliqués simplement, avec la même facture dans chaque format."
 date: "2026-11-20"
-category: "Guide"
+category: "Formation"
 tags: ["Facturation électronique", "Formats", "XML"]
 contact:
   label: "Poser une question sur un format de facture"

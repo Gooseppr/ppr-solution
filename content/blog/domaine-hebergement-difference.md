@@ -5,7 +5,7 @@ description: "Le nom de domaine, le DNS et l'hébergement sont trois choses diff
 meta_description: "Comprendre la différence entre nom de domaine, DNS et hébergement web, et savoir à qui s'adresser quand votre site ou vos emails ne fonctionnent plus."
 date: "2026-10-28"
 updated: "2026-11-02"
-category: "Guide"
+category: "Formation"
 tags: ["Domaine", "DNS", "Hébergement"]
 service:
   url: "prestations.html#dns"
