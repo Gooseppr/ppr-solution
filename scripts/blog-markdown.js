@@ -115,13 +115,35 @@ function checkTarget(value, filename, siteRoot, generated = new Map(), currentPa
   }
 }
 
+// Insère un SVG du dépôt dans la page : refuse tout contenu actif ou externe,
+// préfixe les identifiants pour que plusieurs schémas cohabitent dans un même article.
+function inlineSvg(source, name, filename) {
+  const svg = source.replace(/^\uFEFF?(<\?xml[^>]*\?>\s*)?/, "").trim();
+  if (!/^<svg\b[^>]*\bviewBox=/.test(svg) || !svg.endsWith("</svg>")) fail(filename, "schema must be a single <svg> with a viewBox: " + name);
+  if (/<(script|foreignObject|iframe|image)\b|\son\w+\s*=|javascript:|(?:href|src)\s*=\s*["'](?!#)/i.test(svg)) {
+    fail(filename, "schema contains active or external content: " + name);
+  }
+  const prefix = "schema-" + name + "-";
+  const ids = new Set([...svg.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+  let html = svg;
+  for (const id of ids) {
+    const safe = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    html = html
+      .replace(new RegExp('\\bid="' + safe + '"', "g"), 'id="' + prefix + id + '"')
+      .replace(new RegExp("url\\(#" + safe + "\\)", "g"), "url(#" + prefix + id + ")")
+      .replace(new RegExp('href="#' + safe + '"', "g"), 'href="#' + prefix + id + '"');
+  }
+  html = html.replace(/\baria-labelledby="([^"]+)"/, (all, list) => 'aria-labelledby="' + list.split(/\s+/).map(id => ids.has(id) ? prefix + id : id).join(" ") + '"');
+  return html.replace(/^<svg\b/, '<svg focusable="false"');
+}
+
 function renderMarkdown(body, filename, siteRoot) {
   const md = new MarkdownIt({ html: false, linkify: false, typographer: false });
   const escape = md.utils.escapeHtml;
   // Two small, controlled components; labels are always text, never raw HTML.
   md.block.ruler.before("fence", "ppr_container", (state, start, end, silent) => {
     const line = state.src.slice(state.bMarks[start] + state.tShift[start], state.eMarks[start]);
-    const match = line.match(/^:::(table|config)(?:[ \t]+(.+))?$/);
+    const match = line.match(/^:::(table|config|schema)(?:[ \t]+(.+))?$/);
     if (!match || state.sCount[start] - state.blkIndent >= 4) return false;
     if (silent) return true;
     let close = start + 1;
@@ -129,7 +151,21 @@ function renderMarkdown(body, filename, siteRoot) {
     if (close === end) fail(filename, "unclosed :::" + match[1] + " block");
     const inner = state.getLines(start + 1, close, state.blkIndent, false).trim();
     let html;
-    if (match[1] === "config") {
+    if (match[1] === "schema") {
+      // Schéma pédagogique : le SVG est inséré dans la page (il profite des polices du site),
+      // ses étapes numérotées sont écrites en texte sous le dessin.
+      if (!match[2] || !inner) fail(filename, ":::schema expects an SVG path and a numbered list of steps");
+      const src = localUrl(match[2].trim(), filename);
+      if (!/^assets\/img\/blog\/[a-z0-9-]+\.svg$/.test(src)) fail(filename, ":::schema expects a file in assets/img/blog/*.svg: " + src);
+      const file = path.resolve(siteRoot, src);
+      if (!fs.existsSync(file)) fail(filename, "schema not found: " + src);
+      const svg = inlineSvg(fs.readFileSync(file, "utf8"), path.basename(src, ".svg"), filename);
+      const steps = md.parse(inner, state.env);
+      if (steps[0]?.type !== "ordered_list_open" || steps.at(-1)?.type !== "ordered_list_close" ||
+          steps.filter(token => token.type === "ordered_list_open").length !== 1) fail(filename, ":::schema must contain a single numbered list of steps");
+      const list = md.renderer.render(steps, md.options, state.env).replace(/^<ol>/, '<ol class="schema-steps">');
+      html = '<figure class="schema"><div class="schema-scroll">' + svg + '</div><figcaption>' + list + "</figcaption></figure>\n";
+    } else if (match[1] === "config") {
       // Fenêtre de configuration : « réglage = valeur | explication en français », une ligne par réglage.
       // Libellé facultatif après le nom de fichier : « :::config facture.xml | extrait de fichier ».
       if (!match[2] || !inner) fail(filename, ":::config expects a file name and at least one setting");

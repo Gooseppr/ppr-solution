@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-labelledby="t d" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Le load balancer : un reverse proxy qui partage les visites</title><desc id="d">Six visites arrivent à l'adresse du site, celle du load balancer. Il les distribue à tour de rôle entre les serveurs disponibles : le serveur A reçoit les visites 1, 3 et 5, le serveur B les visites 2, 4 et 6. Le serveur C a échoué au contrôle de santé : il est écarté et ne reçoit plus de visites.</desc>
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#EFEDE6" stroke-width="1"/></pattern>
+<marker id="a" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#171717"/></marker>
+<marker id="ag" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#1E6B45"/></marker>
+<marker id="aw" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#8A5A00"/></marker>
+</defs>
+<rect width="720" height="380" rx="24" fill="#F8F7F3"/>
+<rect x="10" y="10" width="700" height="360" rx="16" fill="url(#grid)"/>
+<text x="28" y="42" font-size="11.5" fill="#B8391F" font-family="IBM Plex Mono, Menlo, Consolas, monospace">&lt;load-balancer&gt;</text>
+<text x="28" y="68" font-size="19" fill="#171717" font-weight="600">Le load balancer : un reverse proxy qui partage les visites</text>
+<text x="28" y="88" font-size="12.5" fill="#5C5B56">Plusieurs serveurs identiques derrière une seule adresse.</text>
+<rect x="24" y="108" width="176" height="226" rx="18" fill="#fff" fill-opacity="0.7" stroke="#8A8983" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="40" y="132" font-size="12.5" fill="#171717" font-weight="600">Internet</text>
+<text x="40" y="148" font-size="10.5" fill="#5C5B56" font-family="IBM Plex Mono, Menlo, Consolas, monospace">adresses publiques</text>
+<rect x="216" y="108" width="480" height="226" rx="18" fill="#fff" fill-opacity="0.7" stroke="#8A8983" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="232" y="132" font-size="12.5" fill="#171717" font-weight="600">Hébergement du site</text>
+<text x="232" y="148" font-size="10.5" fill="#5C5B56" font-family="IBM Plex Mono, Menlo, Consolas, monospace">votre-site.fr → 203.0.113.10</text>
+<g transform="translate(56 186) scale(1.25)"><circle cx="22" cy="17.5" r="7.5" fill="#EFEDE6" stroke="#171717" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M7.8 41.5H36.2a2.2 2.2 0 0 0 1.5-2.6C37.8 30.2 29.5 27.2 26.5 27.2H17.5C14.5 27.2 6.2 30.2 6.2 38.9a2.2 2.2 0 0 0 1.5 2.6Z" fill="#EFEDE6" stroke="#171717" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="40" cy="19.5" r="8.5" fill="#fff" stroke="#171717" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M23.9 46.7H56.1a2.5 2.5 0 0 0 1.7-3.0C57.8 34.0 48.5 30.6 45.1 30.6H34.9C31.5 30.6 22.2 34.0 22.2 43.7a2.5 2.5 0 0 0 1.7 3.0Z" fill="#fff" stroke="#171717" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="96" y="272" font-size="12.5" fill="#171717" font-weight="600" text-anchor="middle">Visiteurs</text>
+<rect x="262" y="188.0" width="150" height="76" rx="38.0" fill="#FBE3DC" stroke="#B8391F" stroke-width="1.5"/>
+<text x="337.0" y="222" font-size="13.5" fill="#171717" font-weight="600" text-anchor="middle">Load balancer</text>
+<text x="337.0" y="240" font-size="10.5" fill="#5C5B56" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">203.0.113.10</text>
+<rect x="536" y="134.0" width="148" height="56" rx="12" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+<rect x="546" y="143.0" width="28" height="16" rx="4" fill="#fff" stroke="#171717" stroke-width="1.1"/>
+<circle cx="568" cy="151.0" r="2.3" fill="#1E6B45"/>
+<rect x="546" y="164.0" width="28" height="16" rx="4" fill="#fff" stroke="#171717" stroke-width="1.1"/>
+<circle cx="568" cy="172.0" r="2.3" fill="#1E6B45"/>
+<text x="584" y="158.0" font-size="12.5" fill="#171717" font-weight="600">Serveur A</text>
+<text x="584" y="175.0" font-size="10.5" fill="#5C5B56" font-family="IBM Plex Mono, Menlo, Consolas, monospace">visites 1·3·5</text>
+<rect x="536" y="198.0" width="148" height="56" rx="12" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+<rect x="546" y="207.0" width="28" height="16" rx="4" fill="#fff" stroke="#171717" stroke-width="1.1"/>
+<circle cx="568" cy="215.0" r="2.3" fill="#1E6B45"/>
+<rect x="546" y="228.0" width="28" height="16" rx="4" fill="#fff" stroke="#171717" stroke-width="1.1"/>
+<circle cx="568" cy="236.0" r="2.3" fill="#1E6B45"/>
+<text x="584" y="222.0" font-size="12.5" fill="#171717" font-weight="600">Serveur B</text>
+<text x="584" y="239.0" font-size="10.5" fill="#5C5B56" font-family="IBM Plex Mono, Menlo, Consolas, monospace">visites 2·4·6</text>
+<rect x="536" y="262.0" width="148" height="56" rx="12" fill="#F6E7C4" stroke="#8A5A00" stroke-width="1.5"/>
+<rect x="546" y="271.0" width="28" height="16" rx="4" fill="#fff" stroke="#171717" stroke-width="1.1"/>
+<circle cx="568" cy="279.0" r="2.3" fill="#E0A21B"/>
+<rect x="546" y="292.0" width="28" height="16" rx="4" fill="#fff" stroke="#171717" stroke-width="1.1"/>
+<circle cx="568" cy="300.0" r="2.3" fill="#E0A21B"/>
+<text x="584" y="286.0" font-size="12.5" fill="#171717" font-weight="600">Serveur C</text>
+<text x="584" y="303.0" font-size="10.5" fill="#8A5A00" font-family="IBM Plex Mono, Menlo, Consolas, monospace">écarté</text>
+<circle cx="680" cy="266.0" r="8" fill="#E0A21B" stroke="#171717" stroke-width="1.2"/>
+<text x="680" y="270.0" font-size="11" fill="#171717" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">!</text>
+<path d="M128 226H261" fill="none" stroke="#171717" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M412 212C470 212 474 162 533 162" fill="none" stroke="#171717" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M413 226H533" fill="none" stroke="#171717" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M412 240C470 240 474 290 533 290" fill="none" stroke="#E0A21B" stroke-width="2" stroke-dasharray="4 5"/>
+<circle cx="480" cy="262" r="8" fill="#F6E7C4" stroke="#8A5A00" stroke-width="1.2"/><path d="m476.5 258.5 7 7m0-7-7 7" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="151.3" y="215" width="77.4" height="22" rx="11" fill="#171717" stroke="#171717" stroke-width="1.2"/>
+<text x="190" y="230" font-size="11" fill="#fff" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">6 visites</text>
+<text x="337" y="288" font-size="11" fill="#5C5B56" text-anchor="middle">vérifie chaque serveur</text>
+<text x="337" y="303" font-size="11" fill="#5C5B56" text-anchor="middle">à intervalle régulier</text>
+<circle cx="190" cy="202" r="9" fill="#fff" stroke="#B8391F" stroke-width="1.3"/>
+<text x="190" y="205.8" font-size="11" fill="#B8391F" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">1</text>
+<circle cx="470" cy="168" r="9" fill="#fff" stroke="#B8391F" stroke-width="1.3"/>
+<text x="470" y="171.8" font-size="11" fill="#B8391F" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">2</text>
+<circle cx="506" cy="248" r="9" fill="#fff" stroke="#B8391F" stroke-width="1.3"/>
+<text x="506" y="251.8" font-size="11" fill="#B8391F" font-weight="600" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">3</text>
+<text x="28" y="360" font-size="10.5" fill="#5C5B56">Adresses d'exemple réservées à la documentation (RFC 5737).</text>
+</svg>

@@ -33,7 +33,7 @@ Cloudflare peut gérer votre domaine de deux façons. Dans son interface, on les
 - **Cloudflare simple annuaire** (nuage gris, « DNS only »). Cloudflare indique seulement où se trouve votre site : quand un visiteur cherche `votre-site.fr`, il reçoit l'adresse de votre serveur et s'y connecte directement.
 - **Cloudflare intermédiaire** (nuage orange, « Proxied »). Cloudflare donne sa propre adresse à la place de celle de votre serveur. Le visiteur se connecte à Cloudflare, qui filtre la demande, sert ce qu'il a en cache, et contacte votre serveur quand c'est nécessaire.
 
-> **Définition : proxy inverse**
+> **Définition : reverse proxy**
 >
 > Un service placé devant votre serveur, qui reçoit les visites à sa place et les lui transmet. Quand Cloudflare sert d'intermédiaire, il joue ce rôle. C'est le même principe que [Nginx placé devant Apache](blog/trop-de-redirections-https-nginx-apache/).
 
