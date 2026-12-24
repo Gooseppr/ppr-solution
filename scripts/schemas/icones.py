@@ -200,12 +200,13 @@ def load_balancer():
 
 
 def conteneur():
-    """Conteneur maritime : cadre, rails haut et bas, tôle nervurée régulière, porte à barres."""
-    out = f'<rect x="6" y="16" width="52" height="32" rx="2" fill="#fff" {S}/>'
-    out += f'<path d="M6 21H58M6 43H58" stroke="{INK}" stroke-width="1.2"/>'
-    out += "".join(f'<path d="M{x} 24v16" stroke="{MUTED}" stroke-width="1.5" stroke-linecap="round"/>' for x in (12, 17, 22, 27, 32, 37))
-    out += f'<path d="M43 21v22" stroke="{INK}" stroke-width="1.2"/>'
-    out += "".join(f'<path d="M{x} 23v18" stroke="{INK}" stroke-width="1.2" stroke-linecap="round"/><path d="M{x - 1.8} 32h3.6" stroke="{VER_INK}" stroke-width="1.5" stroke-linecap="round"/>' for x in (48, 53))
+    """Conteneur maritime levé par une grue : caisse nervurée, deux élingues, crochet."""
+    out = f'<path d="M32 4v5a3 3 0 1 1-3 3" fill="none" stroke="{VER_INK}" stroke-width="1.8" stroke-linecap="round"/>'
+    out += f'<path d="M30 14L13 27M34 14L51 27" stroke="{INK}" stroke-width="1.5" stroke-linecap="round"/>'
+    out += f'<rect x="7" y="27" width="50" height="29" rx="2" fill="#fff" {S}/>'
+    out += "".join(f'<path d="M{x} 32v19" stroke="{MUTED}" stroke-width="1.5" stroke-linecap="round"/>' for x in (14, 20.5, 27, 33.5, 40, 46.5))
+    out += f'<path d="M53 31v21" stroke="{INK}" stroke-width="1.2"/>'
+    out += "".join(f'<circle cx="{x}" cy="27" r="2" fill="#fff" stroke="{INK}" stroke-width="1.5"/>' for x in (13, 51))
     return out
 
 
@@ -254,7 +255,7 @@ CATALOGUE = [
         ("Internet", internet, "Le réseau public, quand il faut le nommer.", "proposée", "Visite d'un site"),
         ("Serveur DNS", dns, "L'annuaire (glyphe DNS du site).", "proposée", "DNS"),
         ("Routeur", routeur, "Relie des réseaux entre eux.", "validée", "VLAN, visite d'un site"),
-        ("Switch", switch, "Relie les appareils d'un même réseau local.", "proposée", "VLAN"),
+        ("Switch", switch, "Relie les appareils d'un même réseau local.", "validée", "VLAN"),
         ("Proxy", proxy, "Un intermédiaire (forward ou reverse proxy).", "utilisée en capsule", "Proxys, HTTPS"),
         ("Load balancer", load_balancer, "Un intermédiaire qui répartit.", "utilisée en capsule", "Load balancer"),
         ("CDN", cdn, "Des copies du site réparties dans le monde.", "proposée", "Plus tard"),
