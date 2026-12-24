@@ -3,7 +3,7 @@
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from icones import buste, hebergement  # noqa: E402
+from icones import hebergement, navigateur, personne, poste, visiteurs  # noqa: E402
 
 INK = "#171717"; GREY = "#5C5B56"; LINE = "#DCDAD3"; IVORY = "#F8F7F3"; DEEP = "#EFEDE6"
 VER = "#F05B3F"; VER_INK = "#B8391F"; VER_TINT = "#FBE3DC"
@@ -52,14 +52,9 @@ class Svg:
         self.text(x + 16, y + 24, title, 12.5, weight=600)
         self.text(x + 16, y + 40, sub, 10.5, GREY, mono=True)
 
-    def laptop(self, cx, cy, name, ip):
-        # La personne derrière son ordinateur, comme l'icône « Poste de travail » de la planche.
-        self.add(buste(cx, cy - 66, 1.25))
-        self.add(f'<rect x="{cx - 30}" y="{cy - 27}" width="60" height="40" rx="8" fill="#fff" stroke="{INK}" stroke-width="1.5"/>')
-        self.add(f'<rect x="{cx - 24}" y="{cy - 21}" width="48" height="28" rx="4" fill="{DEEP}"/>')
-        self.add(f'<rect x="{cx - 18}" y="{cy - 15}" width="22" height="4" rx="2" fill="#B7B7B2"/><rect x="{cx - 18}" y="{cy - 7}" width="30" height="4" rx="2" fill="#B7B7B2"/>')
-        self.add(f'<path d="M{cx - 34} {cy + 15}H{cx + 34}V{cy + 17}a5 5 0 0 1-5 5H{cx - 29}a5 5 0 0 1-5-5Z" fill="#fff" stroke="{INK}" stroke-width="1.5" stroke-linejoin="round"/>')
-        self.add(f'<path d="M{cx - 8} {cy + 15}v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V{cy + 15}" fill="none" stroke="{INK}" stroke-width="1.2"/>')
+    def actor(self, cx, cy, glyph, name, ip=None):
+        """Acteur dessiné avec l'icône de la planche qui porte son nom (64 px agrandis à 80, centrée sur cx)."""
+        self.add(f'<g transform="translate({cx - 40} {cy - 52}) scale(1.25)">{glyph()}</g>')
         self.text(cx, cy + 44, name, 12.5, weight=600, anchor="middle")
         if ip:
             self.text(cx, cy + 60, ip, 10.5, GREY, anchor="middle", mono=True)
@@ -138,7 +133,7 @@ def forward(path):
              "Placé du côté des utilisateurs, il sort sur Internet à leur place.")
     s.zone(24, 396, "Réseau de l'entreprise", "adresses privées 10.0.0.x")
     s.zone(436, 260, "Internet", "adresses publiques")
-    s.laptop(96, CY + 2, "Poste", "10.0.0.12")
+    s.actor(96, CY + 2, poste, "Poste", "10.0.0.12")
     s.capsule(262, CY, 148, "Forward proxy", "198.51.100.7")
     s.box(566, CY, 116, "Site visité", "exemple.org")
     s.arrow(f"M128 {RQ}H{262 - 1}")
@@ -169,7 +164,7 @@ def reverse(path):
              "Placé devant le serveur, il reçoit les visiteurs à sa place.")
     s.zone(24, 252, "Internet", "adresses publiques")
     s.zone(292, 404, "Hébergement du site", "votre-site.fr → 203.0.113.10")
-    s.laptop(96, CY + 2, "Visiteur", None)
+    s.actor(96, CY + 2, personne, "Visiteur")
     s.capsule(330, CY, 148, "Reverse proxy", "203.0.113.10")
     s.server(548, CY, "Serveur", "10.1.0.11")
     s.arrow(f"M128 {RQ}H{330 - 1}")
@@ -197,7 +192,7 @@ def balancer(path):
              "Plusieurs serveurs identiques derrière une seule adresse.")
     s.zone(24, 176, "Internet", "adresses publiques")
     s.zone(216, 480, "Hébergement du site", "votre-site.fr → 203.0.113.10")
-    s.laptop(96, CY + 2, "Visiteurs", None)
+    s.actor(96, CY + 2, visiteurs, "Visiteurs")
     s.capsule(262, CY, 150, "Load balancer", "203.0.113.10")
     s.server(536, 162, "Serveur A", "visites 1·3·5", w=148)
     s.server(536, CY, "Serveur B", "visites 2·4·6", w=148)
@@ -229,7 +224,7 @@ def dns(path):
             "Le navigateur se connecte ensuite à l'hébergement, à l'adresse 203.0.113.10.", 400)
     s.header("resolution-dns", "La résolution DNS : comment le navigateur trouve votre site",
              "Avant d'afficher une page, le navigateur doit traduire le nom en adresse.")
-    s.laptop(96, cy + 2, "Navigateur", None)
+    s.actor(96, cy + 2, navigateur, "Navigateur")
     s.capsule(272, cy, 140, "Résolveur DNS", "fournisseur d'accès")
     s.box(508, 150, 180, "Racine et registre .fr", "indiquent le bon DNS", h=56)
     s.box(508, 242, 180, "DNS du domaine", "répond 203.0.113.10", h=56)
@@ -263,9 +258,9 @@ def boucle(path):
              "La règle « rediriger vers HTTPS » est appliquée au mauvais étage.")
     s.zone(24, 200, "Internet", "visiteur en HTTPS")
     s.zone(240, 456, "Votre serveur", "Nginx devant Apache")
-    s.laptop(96, CY + 2, "Visiteur", None)
+    s.actor(96, CY + 2, navigateur, "Navigateur")
     s.text(96, CY + 60, "ERR_TOO_MANY_REDIRECTS", 10, WARN, anchor="middle", mono=True)
-    s.add(f'<path d="M60 {CY - 30}C50 {CY - 84} 142 {CY - 84} 132 {CY - 30}" fill="none" stroke="{WARN}" stroke-width="1.5" marker-end="url(#aw)"/>')
+    s.add(f'<path d="M68 {CY - 44}C58 {CY - 78} 134 {CY - 78} 124 {CY - 44}" fill="none" stroke="{WARN}" stroke-width="1.5" marker-end="url(#aw)"/>')
     s.capsule(290, CY, 140, "Nginx", "certificat HTTPS")
     s.server(548, CY, "Apache", ".htaccess", down=True)
     s.arrow(f"M128 {RQ}H289")
@@ -282,7 +277,7 @@ def boucle(path):
     s.badge(184, RQ - 24, 1)
     s.badge(486, RQ - 24, 2)
     s.badge(486, RS + 24, 3)
-    s.badge(152, CY - 50, 4)
+    s.badge(148, CY - 62, 4)
     s.footer("Le même mécanisme se produit avec Cloudflare réglé en mode « Flexible ».")
     s.save(path)
 
