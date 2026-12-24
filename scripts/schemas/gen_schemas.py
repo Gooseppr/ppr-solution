@@ -3,7 +3,7 @@
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from icones import buste  # noqa: E402
+from icones import buste, hebergement  # noqa: E402
 
 INK = "#171717"; GREY = "#5C5B56"; LINE = "#DCDAD3"; IVORY = "#F8F7F3"; DEEP = "#EFEDE6"
 VER = "#F05B3F"; VER_INK = "#B8391F"; VER_TINT = "#FBE3DC"
@@ -73,6 +73,13 @@ class Svg:
         self.add(f'<rect x="{x}" y="{cy - h / 2}" width="{w}" height="{h}" rx="12" fill="#fff" stroke="{INK}" stroke-width="1.5"/>')
         self.text(x + w / 2, cy - 4, title, 13, weight=600, anchor="middle")
         self.text(x + w / 2, cy + 14, sub, 10.5, GREY, anchor="middle", mono=True)
+
+    def icon_box(self, x, cy, w, glyph, name, sub, h=56):
+        """Boîte avec une icône de la planche à gauche (64 px réduits à 40)."""
+        self.add(f'<rect x="{x}" y="{cy - h / 2}" width="{w}" height="{h}" rx="12" fill="#fff" stroke="{INK}" stroke-width="1.5"/>')
+        self.add(f'<g transform="translate({x + 8} {cy - 20}) scale(0.625)">{glyph()}</g>')
+        self.text(x + 56, cy - 4, name, 12.5, weight=600)
+        self.text(x + 56, cy + 13, sub, 10.5, GREY, mono=True)
 
     def server(self, x, cy, name, sub, down=False, w=132, h=56):
         y = cy - h / 2
@@ -226,7 +233,7 @@ def dns(path):
     s.capsule(272, cy, 140, "Résolveur DNS", "fournisseur d'accès")
     s.box(508, 150, 180, "Racine et registre .fr", "indiquent le bon DNS", h=56)
     s.box(508, 242, 180, "DNS du domaine", "répond 203.0.113.10", h=56)
-    s.server(508, 330, "Hébergement", "203.0.113.10", w=180)
+    s.icon_box(508, 330, 180, hebergement, "Hébergement", "203.0.113.10")
     s.arrow(f"M128 {cy - 12}H271")
     s.arrow(f"M272 {cy + 12}H140", OK, True)
     s.tag(200, cy - 12, "votre-site.fr")

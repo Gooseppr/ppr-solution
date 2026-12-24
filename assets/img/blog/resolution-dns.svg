@@ -28,12 +28,9 @@
 <text x="598.0" y="238" font-size="13" fill="#171717" font-weight="600" text-anchor="middle">DNS du domaine</text>
 <text x="598.0" y="256" font-size="10.5" fill="#5C5B56" text-anchor="middle" font-family="IBM Plex Mono, Menlo, Consolas, monospace">répond 203.0.113.10</text>
 <rect x="508" y="302.0" width="180" height="56" rx="12" fill="#fff" stroke="#171717" stroke-width="1.5"/>
-<rect x="518" y="311.0" width="28" height="16" rx="4" fill="#fff" stroke="#171717" stroke-width="1.1"/>
-<circle cx="540" cy="319.0" r="2.3" fill="#1E6B45"/>
-<rect x="518" y="332.0" width="28" height="16" rx="4" fill="#fff" stroke="#171717" stroke-width="1.1"/>
-<circle cx="540" cy="340.0" r="2.3" fill="#1E6B45"/>
-<text x="556" y="326.0" font-size="12.5" fill="#171717" font-weight="600">Hébergement</text>
-<text x="556" y="343.0" font-size="10.5" fill="#5C5B56" font-family="IBM Plex Mono, Menlo, Consolas, monospace">203.0.113.10</text>
+<g transform="translate(516 310) scale(0.625)"><path d="M22 24a7 7 0 0 1 1-13.9A10 10 0 0 1 42 12a6 6 0 0 1 2 12Z" fill="#fff" stroke="#171717" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 24v6" stroke="#171717" stroke-width="1.5" stroke-dasharray="2 2"/><rect x="10" y="30" width="44" height="24" rx="7" fill="#F8F7F3" stroke="#171717" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="36" width="32" height="5" rx="2.5" fill="#fff" stroke="#171717" stroke-width="1.1"/><rect x="16" y="44" width="32" height="5" rx="2.5" fill="#fff" stroke="#171717" stroke-width="1.1"/><circle cx="43" cy="46.5" r="1.8" fill="#F05B3F"/></g>
+<text x="564" y="326" font-size="12.5" fill="#171717" font-weight="600">Hébergement</text>
+<text x="564" y="343" font-size="10.5" fill="#5C5B56" font-family="IBM Plex Mono, Menlo, Consolas, monospace">203.0.113.10</text>
 <path d="M128 184H271" fill="none" stroke="#171717" stroke-width="1.5" marker-end="url(#a)"/>
 <path d="M272 208H140" fill="none" stroke="#1E6B45" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ag)"/>
 <rect x="148.1" y="173" width="103.8" height="22" rx="11" fill="#171717" stroke="#171717" stroke-width="1.2"/>
