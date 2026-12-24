@@ -200,13 +200,10 @@ def load_balancer():
 
 
 def conteneur():
-    """Conteneur maritime levé par une grue : caisse nervurée, deux élingues, crochet."""
-    out = f'<path d="M32 4v5a3 3 0 1 1-3 3" fill="none" stroke="{VER_INK}" stroke-width="1.8" stroke-linecap="round"/>'
-    out += f'<path d="M30 14L13 27M34 14L51 27" stroke="{INK}" stroke-width="1.5" stroke-linecap="round"/>'
-    out += f'<rect x="7" y="27" width="50" height="29" rx="2" fill="#fff" {S}/>'
-    out += "".join(f'<path d="M{x} 32v19" stroke="{MUTED}" stroke-width="1.5" stroke-linecap="round"/>' for x in (14, 20.5, 27, 33.5, 40, 46.5))
-    out += f'<path d="M53 31v21" stroke="{INK}" stroke-width="1.2"/>'
-    out += "".join(f'<circle cx="{x}" cy="27" r="2" fill="#fff" stroke="{INK}" stroke-width="1.5"/>' for x in (13, 51))
+    """Conteneur maritime : montants de coin qui dépassent, nervures toutes identiques."""
+    shape = "M6 16H12L14 18.5H50L52 16H58V48H52L50 45.5H14L12 48H6Z"
+    out = f'<path d="{shape}" fill="#fff" {S} stroke-linejoin="round"/>'
+    out += "".join(f'<path d="M{x} 23v18" stroke="{MUTED}" stroke-width="1.5" stroke-linecap="round"/>' for x in (16, 21, 26, 32, 38, 43, 48))
     return out
 
 
