@@ -54,7 +54,7 @@ class Svg:
 
     def actor(self, cx, cy, glyph, name, ip=None):
         """Acteur dessiné avec l'icône de la planche qui porte son nom (64 px agrandis à 80, centrée sur cx)."""
-        self.add(f'<g transform="translate({cx - 40} {cy - 52}) scale(1.25)">{glyph()}</g>')
+        self.add(f'<g transform="translate({cx - 40} {cy - 42}) scale(1.25)">{glyph()}</g>')
         self.text(cx, cy + 44, name, 12.5, weight=600, anchor="middle")
         if ip:
             self.text(cx, cy + 60, ip, 10.5, GREY, anchor="middle", mono=True)

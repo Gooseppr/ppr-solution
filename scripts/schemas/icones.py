@@ -51,12 +51,14 @@ def visiteurs():
 
 
 def administrateur():
-    """L'administrateur : la silhouette porte un engrenage sur la poitrine, comme un insigne."""
-    cx, cy = 32, 44
-    teeth = "".join(f'<rect x="{cx - 1.5}" y="{cy - 9}" width="3" height="4" rx="0.8" fill="{VER_INK}" transform="rotate({a} {cx} {cy})"/>' for a in range(0, 360, 45))
-    return (buste(32, 7, 1.0) + teeth +
-            f'<circle cx="{cx}" cy="{cy}" r="6" fill="{VER_TINT}" stroke="{VER_INK}" stroke-width="1.5"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="2.2" fill="#fff" stroke="{VER_INK}" stroke-width="1.3"/>')
+    """L'administrateur : un grand engrenage en arrière-plan, de la hauteur de la silhouette."""
+    cx, cy, top, bottom = 32, 28, 7, 49
+    r_out = (bottom - top) / 2
+    r_body = r_out - 4
+    teeth = "".join(f'<rect x="{cx - 3}" y="{top}" width="6" height="6" rx="1.2" fill="{VER_TINT}" stroke="{VER_INK}" stroke-width="1.3" transform="rotate({a} {cx} {cy})"/>' for a in range(0, 360, 45))
+    gear = teeth + f'<circle cx="{cx}" cy="{cy}" r="{r_body}" fill="{VER_TINT}" stroke="{VER_INK}" stroke-width="1.3"/>'
+    gear += "".join(f'<rect x="{cx - 2.2}" y="{top + 0.8}" width="4.4" height="6" fill="{VER_TINT}" transform="rotate({a} {cx} {cy})"/>' for a in range(0, 360, 45))
+    return gear + buste(32, top, 1.0)
 
 
 def navigateur():
