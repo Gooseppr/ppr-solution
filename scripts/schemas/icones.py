@@ -14,11 +14,11 @@ S = f'stroke="{INK}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="
 
 
 def poste():
-    """Une personne derrière son ordinateur portable."""
-    return (buste(32, 4, 0.82) +
-            f'<path d="M15 31h34a2 2 0 0 1 2 2v16H13V33a2 2 0 0 1 2-2Z" fill="#fff" {S}/>'
-            f'<circle cx="32" cy="40" r="2" fill="{VER}"/>'
-            f'<path d="M8 49H56V50a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="#fff" {S}/>')
+    """Une personne derrière son ordinateur portable (écran haut, socle à peine plus large)."""
+    return (buste(32, 3, 0.8) +
+            f'<rect x="15" y="25" width="34" height="24" rx="3" fill="#fff" {S}/>'
+            f'<circle cx="32" cy="37" r="2" fill="{VER}"/>'
+            f'<path d="M13 49H51V50.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 13 50.5Z" fill="#fff" {S}/>')
 
 
 def smartphone():
@@ -51,9 +51,12 @@ def visiteurs():
 
 
 def administrateur():
-    gear = "".join(f'<rect x="44.6" y="34.5" width="2.8" height="4" rx="0.8" fill="{VER_INK}" transform="rotate({a} 46 44)"/>' for a in range(0, 360, 45))
-    return (buste(28, 7, 0.95) + gear +
-            f'<circle cx="46" cy="44" r="7" fill="{VER_TINT}" stroke="{VER_INK}" stroke-width="1.5"/><circle cx="46" cy="44" r="2.4" fill="#fff" stroke="{VER_INK}" stroke-width="1.3"/>')
+    """L'administrateur : la silhouette porte un engrenage sur la poitrine, comme un insigne."""
+    cx, cy = 32, 44
+    teeth = "".join(f'<rect x="{cx - 1.5}" y="{cy - 9}" width="3" height="4" rx="0.8" fill="{VER_INK}" transform="rotate({a} {cx} {cy})"/>' for a in range(0, 360, 45))
+    return (buste(32, 7, 1.0) + teeth +
+            f'<circle cx="{cx}" cy="{cy}" r="6" fill="{VER_TINT}" stroke="{VER_INK}" stroke-width="1.5"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="2.2" fill="#fff" stroke="{VER_INK}" stroke-width="1.3"/>')
 
 
 def navigateur():
@@ -197,11 +200,12 @@ def load_balancer():
 
 
 def conteneur():
-    """Conteneur maritime : angles carrés, tôle nervurée, pièces de coin."""
-    out = f'<rect x="6" y="18" width="52" height="30" rx="1" fill="#fff" {S}/>'
-    out += "".join(f'<path d="M{x} 21v24" stroke="{MUTED}" stroke-width="1.6"/>' for x in (12, 17, 22, 27, 32, 37, 42))
-    out += f'<path d="M47 18v30" stroke="{INK}" stroke-width="1.3"/><path d="M51 22v22M54.5 22v22" stroke="{INK}" stroke-width="1.1"/>'
-    out += "".join(f'<rect x="{x}" y="{y}" width="4" height="4" fill="{INK}"/>' for x in (6, 54) for y in (18, 44))
+    """Conteneur maritime : cadre, rails haut et bas, tôle nervurée régulière, porte à barres."""
+    out = f'<rect x="6" y="16" width="52" height="32" rx="2" fill="#fff" {S}/>'
+    out += f'<path d="M6 21H58M6 43H58" stroke="{INK}" stroke-width="1.2"/>'
+    out += "".join(f'<path d="M{x} 24v16" stroke="{MUTED}" stroke-width="1.5" stroke-linecap="round"/>' for x in (12, 17, 22, 27, 32, 37))
+    out += f'<path d="M43 21v22" stroke="{INK}" stroke-width="1.2"/>'
+    out += "".join(f'<path d="M{x} 23v18" stroke="{INK}" stroke-width="1.2" stroke-linecap="round"/><path d="M{x - 1.8} 32h3.6" stroke="{VER_INK}" stroke-width="1.5" stroke-linecap="round"/>' for x in (48, 53))
     return out
 
 
@@ -227,21 +231,21 @@ def hebergement():
 CATALOGUE = [
     ("Personnes et appareils", [
         ("Poste de travail", poste, "Un utilisateur sur son ordinateur.", "revue", "Proxys, DNS, HTTPS"),
-        ("Visiteurs", visiteurs, "Le public d'un site, plusieurs personnes.", "revue", "Load balancer, visite d'un site"),
-        ("Personne", personne, "Un acteur humain, sans appareil précis.", "revue", "Toutes"),
+        ("Visiteurs", visiteurs, "Le public d'un site, plusieurs personnes.", "validée", "Load balancer, visite d'un site"),
+        ("Personne", personne, "Un acteur humain, sans appareil précis.", "validée", "Toutes"),
         ("Administrateur", administrateur, "La personne qui gère l'infrastructure.", "revue", "Sauvegarde, RAID"),
-        ("Smartphone", smartphone, "Un visiteur sur mobile.", "revue", "Visite d'un site"),
+        ("Smartphone", smartphone, "Un visiteur sur mobile.", "validée", "Visite d'un site"),
         ("Navigateur", navigateur, "Le logiciel qui affiche le site.", "validée", "Visite d'un site, HTTPS"),
     ]),
     ("Serveurs et données", [
         ("Serveur", serveur, "Une machine qui fait tourner un service.", "validée", "Proxys, DNS, HTTPS"),
         ("Serveur en panne", serveur_panne, "Le même serveur, quand il est en cause.", "utilisée", "Load balancer, HTTPS"),
-        ("Hébergement", hebergement, "L'environnement complet chez l'hébergeur (glyphe du site).", "revue", "DNS, visite d'un site"),
-        ("Machine virtuelle", machine_virtuelle, "Un serveur découpé en machines isolées.", "revue", "Haute disponibilité"),
+        ("Hébergement", hebergement, "L'environnement complet chez l'hébergeur (glyphe du site).", "validée", "DNS, visite d'un site"),
+        ("Machine virtuelle", machine_virtuelle, "Un serveur découpé en machines isolées.", "validée", "Haute disponibilité"),
         ("Conteneur", conteneur, "Une application emballée avec ce qu'il lui faut.", "revue", "Plus tard"),
         ("Base de données", base_de_donnees, "Là où le site range ses contenus.", "validée", "Visite d'un site, sauvegarde"),
         ("Disque", disque, "Un support de stockage.", "validée", "RAID"),
-        ("Grappe de disques", grappe_disques, "Plusieurs disques travaillant ensemble.", "revue", "RAID"),
+        ("Grappe de disques", grappe_disques, "Plusieurs disques travaillant ensemble.", "validée", "RAID"),
         ("Sauvegarde", sauvegarde, "Une copie mise à l'abri, ailleurs.", "proposée", "Sauvegarde, snapshot, réplication"),
         ("Snapshot", snapshot, "Une photo de l'état d'un disque à un instant.", "validée", "Sauvegarde, snapshot, réplication"),
         ("Réplication", replication, "Deux copies tenues à jour en continu.", "validée", "Sauvegarde, snapshot, réplication"),
@@ -249,7 +253,7 @@ CATALOGUE = [
     ("Réseau et intermédiaires", [
         ("Internet", internet, "Le réseau public, quand il faut le nommer.", "proposée", "Visite d'un site"),
         ("Serveur DNS", dns, "L'annuaire (glyphe DNS du site).", "proposée", "DNS"),
-        ("Routeur", routeur, "Relie des réseaux entre eux.", "revue", "VLAN, visite d'un site"),
+        ("Routeur", routeur, "Relie des réseaux entre eux.", "validée", "VLAN, visite d'un site"),
         ("Switch", switch, "Relie les appareils d'un même réseau local.", "proposée", "VLAN"),
         ("Proxy", proxy, "Un intermédiaire (forward ou reverse proxy).", "utilisée en capsule", "Proxys, HTTPS"),
         ("Load balancer", load_balancer, "Un intermédiaire qui répartit.", "utilisée en capsule", "Load balancer"),
