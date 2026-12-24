@@ -14,32 +14,46 @@ S = f'stroke="{INK}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="
 
 
 def poste():
-    return (f'<rect x="14" y="14" width="36" height="25" rx="5" fill="#fff" {S}/>'
-            f'<rect x="18" y="18" width="28" height="17" rx="2.5" fill="{DEEP}"/>'
-            f'<rect x="21" y="21" width="13" height="3" rx="1.5" fill="{MUTED}"/><rect x="21" y="27" width="18" height="3" rx="1.5" fill="{MUTED}"/>'
-            f'<path d="M10 42H54V43a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4Z" fill="#fff" {S}/>')
+    """Une personne derrière son ordinateur portable."""
+    return (buste(32, 4, 0.82) +
+            f'<path d="M15 31h34a2 2 0 0 1 2 2v16H13V33a2 2 0 0 1 2-2Z" fill="#fff" {S}/>'
+            f'<circle cx="32" cy="40" r="2" fill="{VER}"/>'
+            f'<path d="M8 49H56V50a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="#fff" {S}/>')
 
 
 def smartphone():
-    return (f'<rect x="21" y="8" width="22" height="48" rx="6" fill="#fff" {S}/>'
-            f'<rect x="24.5" y="14" width="15" height="34" rx="2" fill="{DEEP}"/>'
-            f'<rect x="28" y="51" width="8" height="2" rx="1" fill="{INK}"/>')
+    return (f'<rect x="20" y="12" width="24" height="40" rx="6" fill="#fff" {S}/>'
+            f'<rect x="23.5" y="17" width="17" height="27" rx="2" fill="{DEEP}"/>'
+            f'<rect x="28" y="47" width="8" height="2" rx="1" fill="{INK}"/>')
+
+
+def buste(cx=32, top=8, scale=1.0, fill="#fff"):
+    """Personne : tête ronde, épaules arrondies séparées de la tête par un petit jour."""
+    k = scale
+    r = 10 * k
+    hy = top + r
+    sy = hy + r + 3 * k
+    w = 21 * k
+    bottom = sy + 19 * k
+    return (f'<circle cx="{cx}" cy="{hy:.1f}" r="{r:.1f}" fill="{fill}" {S}/>'
+            f'<path d="M{cx - w + 2 * k:.1f} {bottom:.1f}H{cx + w - 2 * k:.1f}a{3 * k:.1f} {3 * k:.1f} 0 0 0 {2 * k:.1f}-{3.5 * k:.1f}'
+            f'C{cx + w:.1f} {sy + 4 * k:.1f} {cx + 10 * k:.1f} {sy:.1f} {cx + 6 * k:.1f} {sy:.1f}'
+            f'H{cx - 6 * k:.1f}C{cx - 10 * k:.1f} {sy:.1f} {cx - w:.1f} {sy + 4 * k:.1f} {cx - w:.1f} {bottom - 3.5 * k:.1f}'
+            f'a{3 * k:.1f} {3 * k:.1f} 0 0 0 {2 * k:.1f} {3.5 * k:.1f}Z" fill="{fill}" {S}/>')
 
 
 def personne():
-    return (f'<circle cx="32" cy="22" r="9" fill="#fff" {S}/>'
-            f'<path d="M15 52a17 15 0 0 1 34 0Z" fill="#fff" {S}/>')
+    return buste(32, 7, 1.0)
 
 
 def visiteurs():
-    return (f'<circle cx="22" cy="24" r="7" fill="{DEEP}" {S}/><path d="M9 48a13 12 0 0 1 26 0Z" fill="{DEEP}" {S}/>'
-            f'<circle cx="40" cy="22" r="8" fill="#fff" {S}/><path d="M25 52a15 14 0 0 1 30 0Z" fill="#fff" {S}/>')
+    return buste(22, 10, 0.75, DEEP) + buste(40, 11, 0.85)
 
 
 def administrateur():
-    return (personne() +
-            f'<circle cx="46" cy="44" r="8" fill="{VER_TINT}" stroke="{VER_INK}" stroke-width="1.5"/>'
-            f'<path d="M46 40v8M42 44h8" stroke="{VER_INK}" stroke-width="1.5" stroke-linecap="round"/>')
+    gear = "".join(f'<rect x="44.6" y="34.5" width="2.8" height="4" rx="0.8" fill="{VER_INK}" transform="rotate({a} 46 44)"/>' for a in range(0, 360, 45))
+    return (buste(28, 7, 0.95) + gear +
+            f'<circle cx="46" cy="44" r="7" fill="{VER_TINT}" stroke="{VER_INK}" stroke-width="1.5"/><circle cx="46" cy="44" r="2.4" fill="#fff" stroke="{VER_INK}" stroke-width="1.3"/>')
 
 
 def navigateur():
@@ -77,10 +91,14 @@ def disque():
 
 
 def grappe_disques():
-    out = f'<rect x="6" y="12" width="52" height="40" rx="8" fill="{IVORY}" {S}/>'
-    for x in (12, 26, 40):
-        out += (f'<rect x="{x}" y="18" width="12" height="28" rx="3" fill="#fff" {S}/>'
-                f'<circle cx="{x + 6}" cy="40" r="1.6" fill="{OK}"/><rect x="{x + 3}" y="23" width="6" height="2.5" rx="1.2" fill="{MUTED}"/>')
+    """Plusieurs disques empilés : le plateau du dessus, les tranches en dessous."""
+    out = ""
+    for y in (44, 37, 30):
+        out += (f'<rect x="10" y="{y}" width="44" height="9" rx="3" fill="#fff" {S}/>'
+                f'<circle cx="47" cy="{y + 4.5}" r="1.5" fill="{OK}"/><rect x="15" y="{y + 3.5}" width="10" height="2" rx="1" fill="{MUTED}"/>')
+    out += (f'<rect x="10" y="8" width="44" height="24" rx="4" fill="#fff" {S}/>'
+            f'<ellipse cx="32" cy="20" rx="13" ry="8" fill="{IVORY}" {S}/><circle cx="32" cy="20" r="2" fill="{INK}"/>'
+            f'<path d="M32 20l8 5" stroke="{INK}" stroke-width="1.4" stroke-linecap="round"/>')
     return out
 
 
@@ -117,9 +135,13 @@ def internet():
 
 
 def routeur():
-    return (f'<circle cx="32" cy="32" r="20" fill="#fff" {S}/>'
-            f'<path d="M32 15v12M28 19l4-4 4 4M32 49V37M28 45l4 4 4-4M15 32h12M19 28l-4 4 4 4M49 32H37M45 28l4 4-4 4" '
-            f'fill="none" stroke="{INK}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>')
+    """Routeur : boîtier à antennes, voyants et ports."""
+    out = "".join(f'<path d="M{x} 30V{y}" stroke="{INK}" stroke-width="2.2" stroke-linecap="round"/>' for x, y in ((16, 10), (32, 6), (48, 10)))
+    out += f'<rect x="6" y="30" width="52" height="20" rx="5" fill="#fff" {S}/>'
+    out += "".join(f'<rect x="{x}" y="38" width="6" height="6" rx="1.2" fill="{IVORY}" stroke="{INK}" stroke-width="1"/>' for x in (12, 20, 28, 36))
+    out += f'<circle cx="46" cy="41" r="1.8" fill="{OK}"/><circle cx="51" cy="41" r="1.8" fill="{VER}"/>'
+    out += f'<path d="M16 50v3M48 50v3" stroke="{INK}" stroke-width="2" stroke-linecap="round"/>'
+    return out
 
 
 def switch():
@@ -175,52 +197,59 @@ def load_balancer():
 
 
 def conteneur():
-    return (f'<rect x="8" y="18" width="48" height="30" rx="4" fill="#fff" {S}/>'
-            f'<path d="M16 22v22M24 22v22M32 22v22M40 22v22M48 22v22" stroke="{MUTED}" stroke-width="1.6"/>'
-            f'<rect x="8" y="18" width="48" height="6" rx="3" fill="{IVORY}" {S}/>')
+    """Conteneur maritime : angles carrés, tôle nervurée, pièces de coin."""
+    out = f'<rect x="6" y="18" width="52" height="30" rx="1" fill="#fff" {S}/>'
+    out += "".join(f'<path d="M{x} 21v24" stroke="{MUTED}" stroke-width="1.6"/>' for x in (12, 17, 22, 27, 32, 37, 42))
+    out += f'<path d="M47 18v30" stroke="{INK}" stroke-width="1.3"/><path d="M51 22v22M54.5 22v22" stroke="{INK}" stroke-width="1.1"/>'
+    out += "".join(f'<rect x="{x}" y="{y}" width="4" height="4" fill="{INK}"/>' for x in (6, 54) for y in (18, 44))
+    return out
 
 
 def machine_virtuelle():
-    return (f'<rect x="8" y="10" width="48" height="44" rx="8" fill="{IVORY}" {S}/>'
-            f'<rect x="15" y="17" width="34" height="14" rx="3.5" fill="#fff" {S}/><rect x="15" y="35" width="34" height="12" rx="3.5" fill="#fff" stroke="{INK}" stroke-width="1.5" stroke-dasharray="3 3"/>'
-            f'<circle cx="43" cy="24" r="2" fill="{OK}"/>')
+    """La machine virtuelle elle-même : un ordinateur au contour pointillé (virtuel)."""
+    return (f'<rect x="9" y="11" width="46" height="34" rx="6" fill="#fff" stroke="{INK}" stroke-width="1.5" stroke-dasharray="4 3"/>'
+            f'<rect x="15" y="17" width="34" height="22" rx="3" fill="{DEEP}"/>'
+            f'<text x="32" y="32.5" font-size="11" font-weight="600" text-anchor="middle" fill="{INK}" font-family="IBM Plex Mono, monospace">VM</text>'
+            f'<path d="M26 45v5M38 45v5M20 52h24" fill="none" stroke="{INK}" stroke-width="1.5" stroke-dasharray="3 2.5" stroke-linecap="round"/>')
 
 
 def hebergement():
-    """Glyphe « hébergement » du site (environnement à modules)."""
-    return (f'<rect x="6" y="12" width="52" height="40" rx="10" fill="{IVORY}" {S}/>'
-            f'<rect x="13" y="20" width="38" height="9" rx="3.5" fill="#fff" stroke="{INK}" stroke-width="1.2"/>'
-            f'<rect x="13" y="34" width="38" height="9" rx="3.5" fill="#fff" stroke="{INK}" stroke-width="1.2"/>'
-            f'<circle cx="45" cy="38.5" r="2.4" fill="{VER}"/>')
+    """Hébergement web : environnement allégé, nuage au-dessus."""
+    return (f'<path d="M22 24a7 7 0 0 1 1-13.9A10 10 0 0 1 42 12a6 6 0 0 1 2 12Z" fill="#fff" {S}/>'
+            f'<path d="M32 24v6" stroke="{INK}" stroke-width="1.5" stroke-dasharray="2 2"/>'
+            f'<rect x="10" y="30" width="44" height="24" rx="7" fill="{IVORY}" {S}/>'
+            f'<rect x="16" y="36" width="32" height="5" rx="2.5" fill="#fff" stroke="{INK}" stroke-width="1.1"/>'
+            f'<rect x="16" y="44" width="32" height="5" rx="2.5" fill="#fff" stroke="{INK}" stroke-width="1.1"/>'
+            f'<circle cx="43" cy="46.5" r="1.8" fill="{VER}"/>')
 
 
 # (nom, fonction, rôle, statut, articles)
 CATALOGUE = [
     ("Personnes et appareils", [
-        ("Poste de travail", poste, "Un utilisateur sur son ordinateur.", "utilisée", "Proxys, DNS, HTTPS"),
-        ("Visiteurs", visiteurs, "Le public d'un site, plusieurs personnes.", "proposée", "Load balancer, visite d'un site"),
-        ("Personne", personne, "Un acteur humain, sans appareil précis.", "proposée", "Toutes"),
-        ("Administrateur", administrateur, "La personne qui gère l'infrastructure.", "proposée", "Sauvegarde, RAID"),
-        ("Smartphone", smartphone, "Un visiteur sur mobile.", "proposée", "Visite d'un site"),
-        ("Navigateur", navigateur, "Le logiciel qui affiche le site.", "proposée", "Visite d'un site, HTTPS"),
+        ("Poste de travail", poste, "Un utilisateur sur son ordinateur.", "revue", "Proxys, DNS, HTTPS"),
+        ("Visiteurs", visiteurs, "Le public d'un site, plusieurs personnes.", "revue", "Load balancer, visite d'un site"),
+        ("Personne", personne, "Un acteur humain, sans appareil précis.", "revue", "Toutes"),
+        ("Administrateur", administrateur, "La personne qui gère l'infrastructure.", "revue", "Sauvegarde, RAID"),
+        ("Smartphone", smartphone, "Un visiteur sur mobile.", "revue", "Visite d'un site"),
+        ("Navigateur", navigateur, "Le logiciel qui affiche le site.", "validée", "Visite d'un site, HTTPS"),
     ]),
     ("Serveurs et données", [
-        ("Serveur", serveur, "Une machine qui fait tourner un service.", "utilisée", "Proxys, DNS, HTTPS"),
+        ("Serveur", serveur, "Une machine qui fait tourner un service.", "validée", "Proxys, DNS, HTTPS"),
         ("Serveur en panne", serveur_panne, "Le même serveur, quand il est en cause.", "utilisée", "Load balancer, HTTPS"),
-        ("Hébergement", hebergement, "L'environnement complet chez l'hébergeur (glyphe du site).", "proposée", "DNS, visite d'un site"),
-        ("Machine virtuelle", machine_virtuelle, "Un serveur découpé en machines isolées.", "proposée", "Haute disponibilité"),
-        ("Conteneur", conteneur, "Une application emballée avec ce qu'il lui faut.", "proposée", "Plus tard"),
-        ("Base de données", base_de_donnees, "Là où le site range ses contenus.", "proposée", "Visite d'un site, sauvegarde"),
-        ("Disque", disque, "Un support de stockage.", "proposée", "RAID"),
-        ("Grappe de disques", grappe_disques, "Plusieurs disques travaillant ensemble.", "proposée", "RAID"),
+        ("Hébergement", hebergement, "L'environnement complet chez l'hébergeur (glyphe du site).", "revue", "DNS, visite d'un site"),
+        ("Machine virtuelle", machine_virtuelle, "Un serveur découpé en machines isolées.", "revue", "Haute disponibilité"),
+        ("Conteneur", conteneur, "Une application emballée avec ce qu'il lui faut.", "revue", "Plus tard"),
+        ("Base de données", base_de_donnees, "Là où le site range ses contenus.", "validée", "Visite d'un site, sauvegarde"),
+        ("Disque", disque, "Un support de stockage.", "validée", "RAID"),
+        ("Grappe de disques", grappe_disques, "Plusieurs disques travaillant ensemble.", "revue", "RAID"),
         ("Sauvegarde", sauvegarde, "Une copie mise à l'abri, ailleurs.", "proposée", "Sauvegarde, snapshot, réplication"),
-        ("Snapshot", snapshot, "Une photo de l'état d'un disque à un instant.", "proposée", "Sauvegarde, snapshot, réplication"),
-        ("Réplication", replication, "Deux copies tenues à jour en continu.", "proposée", "Sauvegarde, snapshot, réplication"),
+        ("Snapshot", snapshot, "Une photo de l'état d'un disque à un instant.", "validée", "Sauvegarde, snapshot, réplication"),
+        ("Réplication", replication, "Deux copies tenues à jour en continu.", "validée", "Sauvegarde, snapshot, réplication"),
     ]),
     ("Réseau et intermédiaires", [
         ("Internet", internet, "Le réseau public, quand il faut le nommer.", "proposée", "Visite d'un site"),
         ("Serveur DNS", dns, "L'annuaire (glyphe DNS du site).", "proposée", "DNS"),
-        ("Routeur", routeur, "Relie des réseaux entre eux.", "proposée", "VLAN, visite d'un site"),
+        ("Routeur", routeur, "Relie des réseaux entre eux.", "revue", "VLAN, visite d'un site"),
         ("Switch", switch, "Relie les appareils d'un même réseau local.", "proposée", "VLAN"),
         ("Proxy", proxy, "Un intermédiaire (forward ou reverse proxy).", "utilisée en capsule", "Proxys, HTTPS"),
         ("Load balancer", load_balancer, "Un intermédiaire qui répartit.", "utilisée en capsule", "Load balancer"),
@@ -246,7 +275,7 @@ def planche(path):
         cards = []
         for nom, fn, role, statut, articles in items:
             total += 1
-            cls = "used" if statut.startswith("utilisée") else "new"
+            cls = {"validée": "used", "revue": "rev"}.get(statut, "used" if statut.startswith("utilisée") else "new")
             cards.append(f'<li class="card"><div class="tile">{icon_svg(fn, 72)}</div><div class="meta">'
                          f'<p class="name">{total}. {nom}</p><p class="role">{role}</p>'
                          f'<p class="foot"><span class="chip {cls}">{statut}</span><span class="use">{articles}</span></p></div></li>')
@@ -273,9 +302,10 @@ h2{{font-size:18px;margin:28px 0 12px;padding-bottom:6px;border-bottom:1.5px sol
 .chip{{border-radius:99px;padding:1px 8px;font-weight:600}}
 .chip.used{{background:#DCEFE3;color:{OK}}}
 .chip.new{{background:{VER_TINT};color:{VER_INK}}}
+.chip.rev{{background:{WARN_TINT};color:{WARN}}}
 </style></head><body><main>
 <h1>Planche des icônes des schémas</h1>
-<p class="intro">Une icône par acteur, pour reconnaître d'un coup d'œil qui est qui. Les icônes « utilisées » sont déjà dans les schémas ; les autres sont des propositions, à garder, modifier ou retirer. Chaque carte est numérotée pour en parler facilement.</p>
+<p class="intro">Une icône par acteur, pour reconnaître d'un coup d'œil qui est qui. « validée » : retenue. « revue » : redessinée après tes retours, à revoir. « proposée » : pas encore commentée. Chaque carte est numérotée pour en parler facilement.</p>
 <p class="rules">Règles communes : carré de 64 px, trait encre de 1,5 px, aplats blancs ou ivoire, un seul accent de couleur. Vermillon pour un intermédiaire ou une action, vert pour un état normal, ambre pour un problème.</p>
 {"".join(sections)}
 </main></body></html>'''
