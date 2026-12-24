@@ -17,6 +17,7 @@
 <rect x="216" y="108" width="480" height="226" rx="18" fill="#fff" fill-opacity="0.7" stroke="#8A8983" stroke-width="1.2" stroke-dasharray="5 5"/>
 <text x="232" y="132" font-size="12.5" fill="#171717" font-weight="600">Hébergement du site</text>
 <text x="232" y="148" font-size="10.5" fill="#5C5B56" font-family="IBM Plex Mono, Menlo, Consolas, monospace">votre-site.fr → 203.0.113.10</text>
+<circle cx="96" cy="174.5" r="12.5" fill="#fff" stroke="#171717" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M72.2 214.5H119.8a3.8 3.8 0 0 0 2.5-4.4C122.2 195.8 108.5 190.8 103.5 190.8H88.5C83.5 190.8 69.8 195.8 69.8 210.1a3.8 3.8 0 0 0 2.5 4.4Z" fill="#fff" stroke="#171717" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="66" y="201" width="60" height="40" rx="8" fill="#fff" stroke="#171717" stroke-width="1.5"/>
 <rect x="72" y="207" width="48" height="28" rx="4" fill="#EFEDE6"/>
 <rect x="78" y="213" width="22" height="4" rx="2" fill="#B7B7B2"/><rect x="78" y="221" width="30" height="4" rx="2" fill="#B7B7B2"/>

@@ -116,9 +116,12 @@ def grappe_disques():
 
 
 def sauvegarde():
-    return (f'<path d="M12 24h40v26a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4Z" fill="#fff" {S}/>'
-            f'<rect x="9" y="15" width="46" height="10" rx="3" fill="{IVORY}" {S}/>'
-            f'<path d="M32 31v14M26 39l6 6 6-6" fill="none" stroke="{VER_INK}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
+    """Sauvegarde : la disquette, symbole connu d'« enregistrer »."""
+    return (f'<path d="M14 10H44L54 20V50a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" fill="#fff" {S}/>'
+            f'<path d="M20 10V20a2 2 0 0 0 2 2H40a2 2 0 0 0 2-2V10" fill="{IVORY}" {S}/>'
+            f'<rect x="33" y="13" width="4" height="6" rx="1" fill="{INK}"/>'
+            f'<rect x="17" y="32" width="30" height="22" rx="2" fill="{IVORY}" {S}/>'
+            f'<path d="M22 39H42M22 44H42M22 49H36" stroke="{MUTED}" stroke-width="1.5" stroke-linecap="round"/>')
 
 
 def snapshot():
@@ -250,11 +253,11 @@ CATALOGUE = [
         ("Serveur en panne", serveur_panne, "Le même serveur, quand il est en cause.", "utilisée", "Load balancer, HTTPS"),
         ("Hébergement", hebergement, "L'environnement complet chez l'hébergeur (glyphe du site).", "validée", "DNS, visite d'un site"),
         ("Machine virtuelle", machine_virtuelle, "Un serveur découpé en machines isolées.", "validée", "Haute disponibilité"),
-        ("Conteneur", conteneur, "Une application emballée avec ce qu'il lui faut.", "revue", "Plus tard"),
+        ("Conteneur", conteneur, "Une application emballée avec ce qu'il lui faut.", "validée", "Plus tard"),
         ("Base de données", base_de_donnees, "Là où le site range ses contenus.", "validée", "Visite d'un site, sauvegarde"),
         ("Disque", disque, "Un support de stockage.", "validée", "RAID"),
         ("Grappe de disques", grappe_disques, "Plusieurs disques travaillant ensemble.", "validée", "RAID"),
-        ("Sauvegarde", sauvegarde, "Une copie mise à l'abri, ailleurs.", "proposée", "Sauvegarde, snapshot, réplication"),
+        ("Sauvegarde", sauvegarde, "Une copie mise à l'abri, ailleurs.", "revue", "Sauvegarde, snapshot, réplication"),
         ("Snapshot", snapshot, "Une photo de l'état d'un disque à un instant.", "validée", "Sauvegarde, snapshot, réplication"),
         ("Réplication", replication, "Deux copies tenues à jour en continu.", "validée", "Sauvegarde, snapshot, réplication"),
     ]),

@@ -2,6 +2,8 @@
 """Schémas pédagogiques des articles (voir docs/CHARTE-SCHEMAS.md). Usage : python3 scripts/schemas/gen_schemas.py assets/img/blog"""
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from icones import buste  # noqa: E402
 
 INK = "#171717"; GREY = "#5C5B56"; LINE = "#DCDAD3"; IVORY = "#F8F7F3"; DEEP = "#EFEDE6"
 VER = "#F05B3F"; VER_INK = "#B8391F"; VER_TINT = "#FBE3DC"
@@ -51,6 +53,8 @@ class Svg:
         self.text(x + 16, y + 40, sub, 10.5, GREY, mono=True)
 
     def laptop(self, cx, cy, name, ip):
+        # La personne derrière son ordinateur, comme l'icône « Poste de travail » de la planche.
+        self.add(buste(cx, cy - 66, 1.25))
         self.add(f'<rect x="{cx - 30}" y="{cy - 27}" width="60" height="40" rx="8" fill="#fff" stroke="{INK}" stroke-width="1.5"/>')
         self.add(f'<rect x="{cx - 24}" y="{cy - 21}" width="48" height="28" rx="4" fill="{DEEP}"/>')
         self.add(f'<rect x="{cx - 18}" y="{cy - 15}" width="22" height="4" rx="2" fill="#B7B7B2"/><rect x="{cx - 18}" y="{cy - 7}" width="30" height="4" rx="2" fill="#B7B7B2"/>')
@@ -254,7 +258,7 @@ def boucle(path):
     s.zone(240, 456, "Votre serveur", "Nginx devant Apache")
     s.laptop(96, CY + 2, "Visiteur", None)
     s.text(96, CY + 60, "ERR_TOO_MANY_REDIRECTS", 10, WARN, anchor="middle", mono=True)
-    s.add(f'<path d="M74 {CY - 34}a24 18 0 1 1 46 0" fill="none" stroke="{WARN}" stroke-width="1.5" marker-end="url(#aw)"/>')
+    s.add(f'<path d="M60 {CY - 30}C50 {CY - 84} 142 {CY - 84} 132 {CY - 30}" fill="none" stroke="{WARN}" stroke-width="1.5" marker-end="url(#aw)"/>')
     s.capsule(290, CY, 140, "Nginx", "certificat HTTPS")
     s.server(548, CY, "Apache", ".htaccess", down=True)
     s.arrow(f"M128 {RQ}H289")
@@ -271,7 +275,7 @@ def boucle(path):
     s.badge(184, RQ - 24, 1)
     s.badge(486, RQ - 24, 2)
     s.badge(486, RS + 24, 3)
-    s.badge(140, CY - 52, 4)
+    s.badge(152, CY - 50, 4)
     s.footer("Le même mécanisme se produit avec Cloudflare réglé en mode « Flexible ».")
     s.save(path)
 
