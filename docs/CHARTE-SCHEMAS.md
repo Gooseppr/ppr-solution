@@ -26,10 +26,12 @@ Règles communes à tous les schémas des articles (Formation, Guide pratique, A
 | Intermédiaire (proxy, résolveur, Nginx) | Capsule rose `#FBE3DC`, bord vermillon `#B8391F` |
 | Serveur | Boîte blanche avec deux tiroirs et leurs voyants verts |
 | Service ou site distant | Boîte blanche à coins arrondis |
-| Poste, visiteur | Ordinateur portable, socle arrondi à peine plus large que l'écran |
+| Acteur (poste, visiteur, navigateur, hébergement…) | L'icône de la planche qui porte son nom, à 80 px |
 | Élément en panne ou en cause | Fond ambre `#F6E7C4`, bord `#8A5A00`, pastille « ! » |
 
 Le vermillon ne signifie jamais « erreur » ; l'ambre signale le problème.
+
+**Un acteur, l'icône à son nom.** Chaque acteur nommé dans un schéma utilise l'icône de la planche (`scripts/schemas/icones.py`) qui porte ce nom : « Navigateur » prend l'icône Navigateur, « Poste » l'icône Poste de travail, « Visiteurs » l'icône Visiteurs. Si aucune icône ne convient, on en propose une nouvelle sur la planche avant de l'utiliser.
 
 ## 4. Flux et flèches
 
