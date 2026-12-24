@@ -86,22 +86,32 @@ def base_de_donnees():
             f'<path d="M14 27c0 4.4 8 8 18 8s18-3.6 18-8M14 38c0 4.4 8 8 18 8s18-3.6 18-8" fill="none" stroke="{MUTED}" stroke-width="1.3"/>')
 
 
+def facade(x, y, w, h=8):
+    """Face avant d'un disque : bandeau gris clair, étiquette grise à gauche, voyant vert à droite."""
+    return (f'<path d="M{x} {y}H{x + w}V{y + h - 3}a3 3 0 0 1-3 3H{x + 3}a3 3 0 0 1-3-3Z" fill="{DEEP}" {S}/>'
+            f'<rect x="{x + 5}" y="{y + h / 2 - 1}" width="10" height="2" rx="1" fill="{MUTED}"/>'
+            f'<circle cx="{x + w - 6}" cy="{y + h / 2}" r="1.6" fill="{OK}"/>')
+
+
+def dessus(x, y, w, h):
+    """Dessus d'un disque vu en légère perspective : capot et plateau."""
+    cx, cy = x + w / 2, y + h / 2
+    return (f'<path d="M{x} {y + h}V{y + 4}a4 4 0 0 1 4-4H{x + w - 4}a4 4 0 0 1 4 4V{y + h}Z" fill="#fff" {S}/>'
+            f'<ellipse cx="{cx}" cy="{cy + 1}" rx="{w / 2 - 7}" ry="{h / 2 - 5}" fill="{IVORY}" {S}/>'
+            f'<circle cx="{cx}" cy="{cy + 1}" r="2" fill="{INK}"/>'
+            f'<path d="M{cx} {cy + 1}l{w / 5} {h / 6}" stroke="{INK}" stroke-width="1.4" stroke-linecap="round"/>')
+
+
 def disque():
-    return (f'<rect x="12" y="10" width="40" height="44" rx="6" fill="#fff" {S}/>'
-            f'<circle cx="32" cy="29" r="12" fill="{IVORY}" {S}/><circle cx="32" cy="29" r="2.5" fill="{INK}"/>'
-            f'<path d="M32 29 41 38" stroke="{INK}" stroke-width="1.5" stroke-linecap="round"/>'
-            f'<rect x="18" y="46" width="10" height="3" rx="1.5" fill="{MUTED}"/><circle cx="45" cy="47.5" r="1.8" fill="{OK}"/>')
+    """Un disque : le dessus avec son plateau, la face avant avec étiquette et voyant."""
+    return dessus(12, 12, 40, 30) + facade(12, 42, 40, 10)
 
 
 def grappe_disques():
-    """Plusieurs disques empilés : le plateau du dessus, les tranches en dessous."""
-    out = ""
-    for y in (44, 37, 30):
-        out += (f'<rect x="10" y="{y}" width="44" height="9" rx="3" fill="#fff" {S}/>'
-                f'<circle cx="47" cy="{y + 4.5}" r="1.5" fill="{OK}"/><rect x="15" y="{y + 3.5}" width="10" height="2" rx="1" fill="{MUTED}"/>')
-    out += (f'<rect x="10" y="8" width="44" height="24" rx="4" fill="#fff" {S}/>'
-            f'<ellipse cx="32" cy="20" rx="13" ry="8" fill="{IVORY}" {S}/><circle cx="32" cy="20" r="2" fill="{INK}"/>'
-            f'<path d="M32 20l8 5" stroke="{INK}" stroke-width="1.4" stroke-linecap="round"/>')
+    """Plusieurs disques empilés : le même disque, avec d'autres faces avant en dessous."""
+    out = dessus(10, 6, 44, 24) + facade(10, 30, 44)
+    for y in (38, 46):
+        out += facade(10, y, 44)
     return out
 
 
@@ -203,7 +213,7 @@ def conteneur():
     """Conteneur maritime : montants de coin qui dépassent, nervures toutes identiques."""
     shape = "M6 16H12L14 18.5H50L52 16H58V48H52L50 45.5H14L12 48H6Z"
     out = f'<path d="{shape}" fill="#fff" {S} stroke-linejoin="round"/>'
-    out += "".join(f'<path d="M{x} 23v18" stroke="{MUTED}" stroke-width="1.5" stroke-linecap="round"/>' for x in (16, 21, 26, 32, 38, 43, 48))
+    out += "".join(f'<path d="M{x} 24v16" stroke="{INK}" stroke-width="1.5" stroke-linecap="round"/>' for x in (14, 20, 26, 32, 38, 44, 50))
     return out
 
 
